@@ -2197,7 +2197,7 @@ BUGS = dict(
         "Pure CRT phosphor and chiptune: four glow palettes",
     ],
     b_codex_h="The Codex",
-    b_codex_p="Every third wave brings a handmade flagship. A boss is a structure, not a health bar: shoot off its wing pylons to cut the lasers and missile racks — or drill a tunnel through the armour straight into the glowing <code>@</code> core.",
+    b_codex_p="Every third wave brings a unique flagship. A boss is a structure, not a health bar: shoot off its wing pylons to cut the lasers and missile racks — or drill a tunnel through the armour straight into the glowing <code>@</code> core.",
     b_codex_note="100 multi-part bosses · 300 waves · 10 Salon Floors",
     b_bosses=["#001 Hive Mother", "#002 Spider Queen", "#003 Mainframe", "#004 Gilded Mantis", "#005 Vesper Manta", "#010 Sovereign Khepri"],
     b_feat_h="What is inside",
