@@ -34,6 +34,16 @@ style=/встроенных скриптов/голых адресов/внеш�
 - `bugs_icon.png` — `~/invaders/bugs/assets/app_icon.png`; `bshot1…6.png` — `~/invaders/build/store_media/screenshots_69/en-US/01…06.png`;
 - `bboss1…6.png` — карточки Кодекса из `05.png` того же каталога (434×292, без рамки; #001–#005, #010); `bmode_classic.png` — `01.png -crop 800x500+245+1545`,
   `bmode_arena.png` — `03.png -crop 800x500+250+1140`. Тип «ascii» в `IMAGES` — мягче сжатие, чтобы тонкие символы не плыли.
+**Главная** (аудит и переделка 02.12.2026, таблица утверждений — в отчёте того дня; правки строк — `IZMENENIYA_TEKSTOV.md`):
+- Koselig вышел в App Store 23.11.2026 (живая 1.0.14) — значок ведёт на `KOSELIG_APP_STORE` в `build.py` (без витрины страны);
+  в ЕС-27 игры пока нет (DSA) — это сказано под значком (`hk_store_note`); снять, когда игра появится в ЕС. Google Play — не публичный (404), значка нет.
+- значки «Download on the App Store» — `src/badges/app-store-<язык>.svg`, официальные файлы Apple Marketing Tools
+  (`https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/<en-us|ru-ru|de-de|es-es|fr-fr|it-it|pl-pl>`), без правок;
+- кадры телефонов `k14_<язык>_{1,3}.png` — кадры App Store 1.0.14 `art/appstore_listing/screens_1014/1206x2622/<локаль>/01.png, 03.png` в репозитории игры;
+- список и «Новое в Koselig» (`hk_feats`, `hn_*`) — только то, что есть в карточке App Store живой версии; функции невыпущенной версии не писать.
+- подвал главной — ссылки обеих игр группами (`footer(..., "home")`); на остальных страницах подвал прежний.
+**Политика BUGS** (`/bugs/privacy/`, 02.12.2026) — по образцу политики Koselig (ст. 13 GDPR: основания по целям, сроки, жалоба в UODO с адресом,
+почтовый адрес `ADDRESS`); откуда факты — комментарий над `BUGS` в `content.py`. Включили в BUGS Firebase или другую сеть — СНАЧАЛА правка политики.
 OG-картинки: `src/og.html` + `work/og.mjs` (Playwright, Chrome) → `docs/assets/og-*.jpg`.
 
 ## Языки

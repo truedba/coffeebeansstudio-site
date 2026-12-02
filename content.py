@@ -23,27 +23,31 @@ L["en"] = dict(
     nav_koselig="Koselig", nav_support="Support", skip="Skip to content", lang_label="Language",
     foot_legal="Privacy", foot_terms="Terms", foot_support="Support", foot_delete="Delete data",
     soon_stores="Coming soon to the App Store and Google Play",
-    home_title="Coffee Beans Studio — cozy, clever games",
-    home_desc="Coffee Beans Studio is a small independent studio making cozy, clever games. Our first game, Koselig, is a wooden tray puzzle for iPhone and Android.",
+    home_title="Coffee Beans Studio — independent mobile games",
+    home_desc="Coffee Beans Studio is a small independent studio. Koselig, a cozy wooden tray puzzle, is out on the App Store for iPhone and iPad. Next: BUGS: Arcade Salon, a retro CRT space shooter.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Quiet games<br>for warm evenings",
-    hero_p="We make cozy, clever games — the kind you play slowly, with a cup of tea, by candlelight.",
+    hero_h1="Small games,<br>made with care",
+    hero_p="We are Coffee Beans Studio. Our first game, Koselig, is out on the App Store; the second, BUGS, is on its way.",
     hero_cta="Meet Koselig",
     ch1_h="Brewed slowly",
-    ch1_p="Coffee Beans Studio is a small independent studio. We care about calm puzzles, warm materials and honest design: things you can touch with your eyes — wood, linen, candlelight — and rules you can learn in a minute.",
+    ch1_p="Coffee Beans Studio is a small independent studio. We care about rules you can learn in a minute and honest design. Koselig is a calm puzzle of wood, linen and candlelight; BUGS is a bright arcade shooter drawn in glowing characters.",
     ch2_h="Koselig",
     ch2_sub="A wooden tray puzzle",
-    ch2_p="Fit every piece into the wooden tray. Change the table, the tray and the pieces to suit your mood: oak or linen, walnut or brass, paint or stone. When you are stuck, a small bonsai can tell you whether the position can still be solved.",
+    ch2_p="Fit every piece into the wooden tray. A winter path of 24 levels leads from small 4×4 trays to 8×8, and a boy carries a little fir tree home: every level you solve hangs a new ornament on it.",
     ch2_cta="About the game",
     hb_sub="A retro CRT space shooter",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Two space shooters in one glowing terminal: 300 waves and 100 bosses drawn in ASCII characters.",
     hb_note="Coming soon to the App Store · in English",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["Up to three stars on every tray", "Hints only when you ask: check the tray, fix a near miss or place one piece", "Seven trays, three tables, five piece materials", "No banners and no pop-up ads"],
+    hk_store_alt="Download on the App Store",
+    hk_store_note="iPhone and iPad · not yet available in EU countries",
+    hn_h="New in Koselig",
+    hn_p="Version 1.0.14 brings the winter path with 24 levels, stars and a hint menu. Spend a day away, and a gift box waits on the map when you come back.",
     word_q="koselig",
     word_def="<em>Norwegian</em> — cozy, warm, pleasantly intimate. The feeling of a candle, a blanket and good company.",
-    soon_h="Almost wrapped",
-    soon_p="Koselig is getting ready for the App Store and Google Play. This page will have the links on release day.",
     end_h="Say hello",
-    end_p="Questions, ideas or a bug in a puzzle? We read every letter.",
+    end_p="Questions, ideas or a bug in one of our games? We read every letter.",
     # Koselig
     k_title="Koselig — a cozy wooden tray puzzle for iPhone and Android",
     k_desc="Koselig is a calm wooden tray puzzle: fit every piece into the tray, choose your table, tray and pieces, and let a small bonsai blossom when you solve it. Coming soon to the App Store and Google Play.",
@@ -306,27 +310,31 @@ L["ru"] = dict(
     nav_koselig="Koselig", nav_support="Поддержка", skip="К содержанию", lang_label="Язык",
     foot_legal="Конфиденциальность", foot_terms="Условия", foot_support="Поддержка", foot_delete="Удаление данных",
     soon_stores="Скоро в App Store и Google Play",
-    home_title="Coffee Beans Studio — уютные умные игры",
-    home_desc="Coffee Beans Studio — маленькая независимая студия уютных умных игр. Первая игра — Koselig, деревянный лоток-головоломка для iPhone и Android.",
+    home_title="Coffee Beans Studio — независимые мобильные игры",
+    home_desc="Coffee Beans Studio — маленькая независимая студия. Koselig, уютная головоломка с деревянным лотком, уже в App Store для iPhone и iPad. Следующая — BUGS: Arcade Salon, ретро-космический шутер на экране ЭЛТ.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Тихие игры<br>для тёплых вечеров",
-    hero_p="Мы делаем уютные умные игры — в такие играют не спеша, с чашкой чая, при свече.",
-    hero_cta="Знакомьтесь: Koselig",
+    hero_h1="Маленькие игры,<br>сделанные с заботой",
+    hero_p="Мы — Coffee Beans Studio. Наша первая игра, Koselig, уже в App Store; вторая, BUGS, на подходе.",
+    hero_cta="Знакомься: Koselig",
     ch1_h="Завариваем не спеша",
-    ch1_p="Coffee Beans Studio — маленькая независимая студия. Нам важны спокойные головоломки, тёплые материалы и честный дизайн: то, что хочется потрогать глазами — дерево, лён, свет свечи, — и правила, которые понятны за минуту.",
+    ch1_p="Coffee Beans Studio — маленькая независимая студия. Нам важны правила, понятные за минуту, и честный дизайн. Koselig — спокойная головоломка из дерева, льна и света свечи; BUGS — яркий аркадный шутер, нарисованный светящимися символами.",
     ch2_h="Koselig",
     ch2_sub="Деревянный лоток-головоломка",
-    ch2_p="Уложите все фигуры в деревянный лоток. Стол, лоток и фигуры — под настроение: дуб или лён, орех или латунь, краска или камень. А если зашли в тупик, маленький бонсай подскажет, можно ли ещё собрать.",
+    ch2_p="Уложи все фигуры в деревянный лоток. Зимняя тропа из 24 уровней ведёт от маленьких лотков 4×4 к 8×8, а мальчик несёт домой ёлку: за каждый пройденный уровень на ней появляется новая игрушка.",
     ch2_cta="Об игре",
     hb_sub="Ретро-космический шутер на экране ЭЛТ",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Два космических шутера в одном светящемся терминале: 300 волн и 100 боссов, нарисованных символами ASCII.",
     hb_note="Скоро в App Store · на английском",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["До трёх звёзд за каждый лоток", "Подсказки — только когда просишь: проверить лоток, поправить раскладку или поставить одну фигуру", "Семь лотков, три стола, пять материалов фигур", "Без баннеров и всплывающей рекламы"],
+    hk_store_alt="Загрузите в App Store",
+    hk_store_note="iPhone и iPad · в странах ЕС пока недоступна",
+    hn_h="Новое в Koselig",
+    hn_p="В версии 1.0.14 — зимняя тропа из 24 уровней, звёзды и меню подсказок. Пропусти день — и когда вернёшься, на карте будет ждать подарок.",
     word_q="koselig",
     word_def="<em>норв.</em> — уютный, тёплый, душевный. Чувство свечи, пледа и хорошей компании.",
-    soon_h="Почти упаковано",
-    soon_p="Koselig готовится к выходу в App Store и Google Play. В день выхода здесь появятся ссылки.",
-    end_h="Напишите нам",
-    end_p="Вопрос, идея или ошибка в головоломке? Мы читаем каждое письмо.",
+    end_h="Напиши нам",
+    end_p="Вопрос, идея или ошибка в одной из наших игр? Мы читаем каждое письмо.",
     k_title="Koselig — уютная деревянная головоломка для iPhone и Android",
     k_desc="Koselig — спокойная головоломка с деревянным лотком: уложите все фигуры, выберите стол, лоток и фигуры, и бонсай зацветёт, когда соберёте. Скоро в App Store и Google Play.",
     k_eyebrow="Игра Coffee Beans Studio",
@@ -574,27 +582,31 @@ L["pl"] = dict(
     nav_koselig="Koselig", nav_support="Pomoc", skip="Przejdź do treści", lang_label="Język",
     foot_legal="Prywatność", foot_terms="Warunki", foot_support="Pomoc", foot_delete="Usuwanie danych",
     soon_stores="Wkrótce w App Store i Google Play",
-    home_title="Coffee Beans Studio — przytulne, mądre gry",
-    home_desc="Coffee Beans Studio to małe niezależne studio, które tworzy przytulne, mądre gry. Nasza pierwsza gra, Koselig, to drewniana łamigłówka z tacką na iPhone’a i Androida.",
+    home_title="Coffee Beans Studio — niezależne gry mobilne",
+    home_desc="Coffee Beans Studio to małe niezależne studio. Koselig, przytulna łamigłówka z drewnianą tacką, jest już w App Store na iPhone’a i iPada. Następna gra: BUGS: Arcade Salon, retro kosmiczna strzelanka w stylu CRT.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Ciche gry<br>na ciepłe wieczory",
-    hero_p="Tworzymy przytulne, mądre gry — takie, w które gra się powoli, z kubkiem herbaty, przy świecy.",
+    hero_h1="Małe gry,<br>robione z troską",
+    hero_p="Jesteśmy Coffee Beans Studio. Nasza pierwsza gra, Koselig, jest już w App Store; druga, BUGS, jest w drodze.",
     hero_cta="Poznaj Koselig",
     ch1_h="Parzone powoli",
-    ch1_p="Coffee Beans Studio to małe niezależne studio. Zależy nam na spokojnych łamigłówkach, ciepłych materiałach i uczciwym projektowaniu: na tym, czego chce się dotknąć wzrokiem — drewno, len, światło świecy — i na zasadach, które da się zrozumieć w minutę.",
+    ch1_p="Coffee Beans Studio to małe niezależne studio. Zależy nam na zasadach, które da się zrozumieć w minutę, i na uczciwym projektowaniu. Koselig to spokojna łamigłówka z drewna, lnu i światła świecy; BUGS to jasna strzelanka zręcznościowa narysowana świecącymi znakami.",
     ch2_h="Koselig",
     ch2_sub="Drewniana łamigłówka z tacką",
-    ch2_p="Ułóż wszystkie klocki w drewnianej tacce. Stół, tackę i klocki dobierz do nastroju: dąb albo len, orzech albo mosiądz, farba albo kamień. A gdy utkniesz, małe bonsai podpowie, czy da się to jeszcze ułożyć.",
+    ch2_p="Ułóż wszystkie klocki w drewnianej tacce. Zimowa ścieżka 24 poziomów prowadzi od małych tacek 4×4 do 8×8, a chłopiec niesie do domu choinkę: za każdy ułożony poziom pojawia się na niej nowa ozdoba.",
     ch2_cta="O grze",
     hb_sub="Retro kosmiczna strzelanka w stylu CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Dwie kosmiczne strzelanki w jednym świecącym terminalu: 300 fal i 100 bossów narysowanych znakami ASCII.",
     hb_note="Wkrótce w App Store · po angielsku",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["Do trzech gwiazdek za każdą tackę", "Podpowiedzi tylko na prośbę: sprawdzić tackę, poprawić układ albo położyć jeden klocek", "Siedem tacek, trzy stoły, pięć materiałów klocków", "Bez banerów i wyskakujących reklam"],
+    hk_store_alt="Pobierz w App Store",
+    hk_store_note="iPhone i iPad · w krajach UE jeszcze niedostępna",
+    hn_h="Nowości w Koselig",
+    hn_p="Wersja 1.0.14 to zimowa ścieżka z 24 poziomami, gwiazdki i menu podpowiedzi. Zrób sobie dzień przerwy, a po powrocie na mapie będzie czekać prezent.",
     word_q="koselig",
     word_def="<em>norw.</em> — przytulny, ciepły, swojski. Uczucie świecy, koca i dobrego towarzystwa.",
-    soon_h="Prawie zapakowane",
-    soon_p="Koselig szykuje się do premiery w App Store i Google Play. W dniu premiery pojawią się tu linki.",
     end_h="Napisz do nas",
-    end_p="Pytanie, pomysł albo błąd w łamigłówce? Czytamy każdą wiadomość.",
+    end_p="Pytanie, pomysł albo błąd w jednej z naszych gier? Czytamy każdą wiadomość.",
     k_title="Koselig — przytulna drewniana łamigłówka na iPhone’a i Androida",
     k_desc="Koselig to spokojna łamigłówka z drewnianą tacką: ułóż wszystkie klocki, wybierz stół, tackę i klocki, a bonsai zakwitnie, gdy ułożysz poziom. Wkrótce w App Store i Google Play.",
     k_eyebrow="Gra Coffee Beans Studio",
@@ -843,27 +855,31 @@ L["es"] = dict(
     nav_koselig="Koselig", nav_support="Soporte", skip="Saltar al contenido", lang_label="Idioma",
     foot_legal="Privacidad", foot_terms="Condiciones", foot_support="Soporte", foot_delete="Eliminar datos",
     soon_stores="Próximamente en el App Store y Google Play",
-    home_title="Coffee Beans Studio — juegos acogedores e ingeniosos",
-    home_desc="Coffee Beans Studio es un pequeño estudio independiente que hace juegos acogedores e ingeniosos. Nuestro primer juego, Koselig, es un rompecabezas con bandeja de madera para iPhone y Android.",
+    home_title="Coffee Beans Studio — juegos independientes para móvil",
+    home_desc="Coffee Beans Studio es un pequeño estudio independiente. Koselig, un acogedor rompecabezas con bandeja de madera, ya está en el App Store para iPhone y iPad. El siguiente: BUGS: Arcade Salon, un shooter espacial retro en pantalla CRT.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Juegos tranquilos<br>para veladas cálidas",
-    hero_p="Hacemos juegos acogedores e ingeniosos, de esos que se juegan despacio, con una taza de té y a la luz de una vela.",
+    hero_h1="Juegos pequeños,<br>hechos con cariño",
+    hero_p="Somos Coffee Beans Studio. Nuestro primer juego, Koselig, ya está en el App Store; el segundo, BUGS, está en camino.",
     hero_cta="Conoce Koselig",
     ch1_h="A fuego lento",
-    ch1_p="Coffee Beans Studio es un pequeño estudio independiente. Nos importan los rompecabezas tranquilos, los materiales cálidos y el diseño honesto: las cosas que se acarician con la mirada —madera, lino, luz de vela— y las reglas que se aprenden en un minuto.",
+    ch1_p="Coffee Beans Studio es un pequeño estudio independiente. Nos importan las reglas que se aprenden en un minuto y el diseño honesto. Koselig es un rompecabezas tranquilo de madera, lino y luz de vela; BUGS es un shooter arcade luminoso dibujado con caracteres que brillan.",
     ch2_h="Koselig",
     ch2_sub="Un rompecabezas con bandeja de madera",
-    ch2_p="Encaja todas las piezas en la bandeja de madera. Cambia la mesa, la bandeja y las piezas según tu estado de ánimo: roble o lino, nogal o latón, pintura o piedra. Y si te atascas, un pequeño bonsái puede decirte si la posición aún tiene solución.",
+    ch2_p="Encaja todas las piezas en la bandeja de madera. Un camino invernal de 24 niveles va de bandejas pequeñas de 4×4 a 8×8, y un niño lleva a casa un pequeño abeto: cada nivel que resuelves le cuelga un adorno nuevo.",
     ch2_cta="Sobre el juego",
     hb_sub="Un shooter espacial retro en pantalla CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Dos shooters espaciales en un mismo terminal luminoso: 300 oleadas y 100 jefes dibujados con caracteres ASCII.",
     hb_note="Próximamente en la App Store · en inglés",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["Hasta tres estrellas en cada bandeja", "Pistas solo cuando las pides: comprobar la bandeja, arreglar una disposición casi correcta o colocar una pieza", "Siete bandejas, tres mesas, cinco materiales de piezas", "Sin banners ni anuncios emergentes"],
+    hk_store_alt="Consíguelo en el App Store",
+    hk_store_note="iPhone y iPad · aún no disponible en los países de la UE",
+    hn_h="Novedades de Koselig",
+    hn_p="La versión 1.0.14 trae el camino invernal con 24 niveles, estrellas y un menú de pistas. Si pasas un día fuera, al volver te espera un regalo en el mapa.",
     word_q="koselig",
     word_def="<em>noruego</em> — acogedor, cálido, entrañable. La sensación de una vela, una manta y buena compañía.",
-    soon_h="Casi a punto",
-    soon_p="Koselig se prepara para llegar al App Store y a Google Play. El día del lanzamiento encontrarás aquí los enlaces.",
     end_h="Escríbenos",
-    end_p="¿Preguntas, ideas o un fallo en algún rompecabezas? Leemos todos los mensajes.",
+    end_p="¿Preguntas, ideas o un fallo en alguno de nuestros juegos? Leemos todos los mensajes.",
     # Koselig
     k_title="Koselig — un acogedor rompecabezas con bandeja de madera para iPhone y Android",
     k_desc="Koselig es un rompecabezas tranquilo con bandeja de madera: encaja todas las piezas, elige tu mesa, tu bandeja y tus piezas, y deja que un pequeño bonsái florezca cuando lo resuelvas. Próximamente en el App Store y Google Play.",
@@ -1129,27 +1145,31 @@ L["de"] = dict(
     nav_koselig="Koselig", nav_support="Hilfe", skip="Zum Inhalt springen", lang_label="Sprache",
     foot_legal="Datenschutz", foot_terms="Nutzungsbedingungen", foot_support="Hilfe", foot_delete="Daten löschen",
     soon_stores="Bald im App Store und bei Google Play",
-    home_title="Coffee Beans Studio – gemütliche, kluge Spiele",
-    home_desc="Coffee Beans Studio ist ein kleines unabhängiges Studio für gemütliche, kluge Spiele. Unser erstes Spiel, Koselig, ist ein Legespiel im Holzrahmen für iPhone und Android.",
+    home_title="Coffee Beans Studio – unabhängige Spiele fürs Handy",
+    home_desc="Coffee Beans Studio ist ein kleines unabhängiges Studio. Koselig, ein gemütliches Legespiel im Holzrahmen, ist im App Store für iPhone und iPad erschienen. Als Nächstes: BUGS: Arcade Salon, ein Retro-Weltraumshooter im CRT-Look.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Ruhige Spiele<br>für warme Abende",
-    hero_p="Wir machen gemütliche, kluge Spiele – solche, die man in aller Ruhe spielt, bei einer Tasse Tee und Kerzenschein.",
+    hero_h1="Kleine Spiele,<br>mit Sorgfalt gemacht",
+    hero_p="Wir sind Coffee Beans Studio. Unser erstes Spiel, Koselig, ist im App Store erschienen; das zweite, BUGS, ist unterwegs.",
     hero_cta="Koselig kennenlernen",
     ch1_h="In Ruhe aufgebrüht",
-    ch1_p="Coffee Beans Studio ist ein kleines unabhängiges Studio. Uns liegen ruhige Rätsel, warme Materialien und ehrliches Design am Herzen: Dinge, die man mit den Augen berühren kann – Holz, Leinen, Kerzenschein – und Regeln, die man in einer Minute versteht.",
+    ch1_p="Coffee Beans Studio ist ein kleines unabhängiges Studio. Uns liegen Regeln, die man in einer Minute versteht, und ehrliches Design am Herzen. Koselig ist ein ruhiges Rätsel aus Holz, Leinen und Kerzenschein; BUGS ist ein leuchtender Arcade-Shooter aus glühenden Zeichen.",
     ch2_h="Koselig",
     ch2_sub="Ein Legespiel im Holzrahmen",
-    ch2_p="Lege jedes Teil in den Holzrahmen. Tisch, Rahmen und Teile wählst du nach Lust und Laune: Eiche oder Leinen, Nuss oder Messing, Lack oder Stein. Und wenn du nicht weiterkommst, verrät dir ein kleiner Bonsai, ob es von hier aus noch eine Lösung gibt.",
+    ch2_p="Lege jedes Teil in den Holzrahmen. Ein Winterweg mit 24 Levels führt von kleinen 4×4-Rahmen bis zu 8×8, und ein Junge trägt einen kleinen Tannenbaum nach Hause: Für jedes gelöste Level hängt ein neuer Schmuck daran.",
     ch2_cta="Mehr zum Spiel",
     hb_sub="Ein Retro-Weltraumshooter im CRT-Look",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Zwei Weltraumshooter in einem leuchtenden Terminal: 300 Wellen und 100 Bossgegner aus ASCII-Zeichen.",
     hb_note="Bald im App Store · auf Englisch",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["Bis zu drei Sterne für jeden Rahmen", "Tipps nur, wenn du fragst: Rahmen prüfen, eine fast richtige Anordnung korrigieren oder ein Teil legen", "Sieben Rahmen, drei Tische, fünf Materialien für die Teile", "Keine Banner und keine Pop-up-Werbung"],
+    hk_store_alt="Laden im App Store",
+    hk_store_note="iPhone und iPad · in EU-Ländern noch nicht erhältlich",
+    hn_h="Neu in Koselig",
+    hn_p="Version 1.0.14 bringt den Winterweg mit 24 Levels, Sterne und ein Tipp-Menü. Bleibst du einen Tag weg, wartet bei deiner Rückkehr ein Geschenk auf der Karte.",
     word_q="koselig",
     word_def="<em>Norwegisch</em> – gemütlich, warm, angenehm vertraut. Das Gefühl von Kerzenlicht, einer Wolldecke und guter Gesellschaft.",
-    soon_h="Fast eingepackt",
-    soon_p="Koselig wird gerade für den App Store und Google Play vorbereitet. Am Tag der Veröffentlichung findest du hier die Links.",
     end_h="Schreib uns",
-    end_p="Fragen, Ideen oder ein Fehler in einem Rätsel? Wir lesen jede Nachricht.",
+    end_p="Fragen, Ideen oder ein Fehler in einem unserer Spiele? Wir lesen jede Nachricht.",
     # Koselig
     k_title="Koselig – ein gemütliches Legespiel im Holzrahmen für iPhone und Android",
     k_desc="Koselig ist ein ruhiges Legespiel im Holzrahmen: Lege jedes Teil in den Rahmen, wähle Tisch, Rahmen und Teile – und ist das Level gelöst, blüht ein kleiner Bonsai auf. Bald im App Store und bei Google Play.",
@@ -1415,27 +1435,31 @@ L["fr"] = dict(
     nav_koselig="Koselig", nav_support="Aide", skip="Aller au contenu", lang_label="Langue",
     foot_legal="Confidentialité", foot_terms="Conditions", foot_support="Aide", foot_delete="Suppression des données",
     soon_stores="Bientôt sur l’App Store et Google Play",
-    home_title="Coffee Beans Studio — des jeux douillets et malins",
-    home_desc="Coffee Beans Studio est un petit studio indépendant qui crée des jeux douillets et malins. Notre premier jeu, Koselig, est un casse-tête sur plateau de bois pour iPhone et Android.",
+    home_title="Coffee Beans Studio — jeux mobiles indépendants",
+    home_desc="Coffee Beans Studio est un petit studio indépendant. Koselig, un casse-tête douillet sur plateau de bois, est disponible sur l’App Store pour iPhone et iPad. Ensuite : BUGS: Arcade Salon, un shoot’em up spatial rétro sur écran CRT.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Des jeux paisibles<br>pour les soirées au chaud",
-    hero_p="Nous créons des jeux douillets et malins — de ceux auxquels on joue sans se presser, une tasse de thé à la main, à la lueur d’une bougie.",
+    hero_h1="De petits jeux,<br>faits avec soin",
+    hero_p="Nous sommes Coffee Beans Studio. Notre premier jeu, Koselig, est disponible sur l’App Store ; le deuxième, BUGS, arrive bientôt.",
     hero_cta="Découvrir Koselig",
     ch1_h="Infusé sans hâte",
-    ch1_p="Coffee Beans Studio est un petit studio indépendant. Ce qui compte pour nous : des casse-tête paisibles, des matières chaleureuses et un design honnête — des choses qu’on touche du regard (le bois, le lin, la lueur d’une bougie) et des règles qu’on apprend en une minute.",
+    ch1_p="Coffee Beans Studio est un petit studio indépendant. Ce qui compte pour nous : des règles qu’on apprend en une minute et un design honnête. Koselig est un casse-tête paisible fait de bois, de lin et de lueur de bougie ; BUGS est un shoot’em up d’arcade lumineux, dessiné en caractères qui brillent.",
     ch2_h="Koselig",
     ch2_sub="Un casse-tête sur plateau de bois",
-    ch2_p="Placez toutes les pièces sur le plateau de bois. Changez de table, de plateau et de pièces selon votre humeur : chêne ou lin, noyer ou laiton, peinture ou pierre. Et si vous ne voyez plus d’issue, un petit bonsaï peut vous dire si la position a encore une solution.",
+    ch2_p="Placez toutes les pièces sur le plateau de bois. Un chemin d’hiver de 24 niveaux mène des petits plateaux 4×4 jusqu’au 8×8, et un garçon rapporte un petit sapin à la maison : chaque niveau réussi y accroche une nouvelle décoration.",
     ch2_cta="À propos du jeu",
     hb_sub="Un shoot’em up spatial rétro sur écran CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Deux shoot’em up spatiaux dans un même terminal lumineux : 300 vagues et 100 boss dessinés en caractères ASCII.",
     hb_note="Bientôt sur l’App Store · en anglais",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["Jusqu’à trois étoiles par plateau", "Des indices seulement quand vous les demandez : vérifier le plateau, corriger une disposition presque juste ou poser une pièce", "Sept plateaux, trois tables, cinq matières de pièces", "Ni bannières ni pubs intrusives"],
+    hk_store_alt="Télécharger dans l’App Store",
+    hk_store_note="iPhone et iPad · pas encore disponible dans les pays de l’UE",
+    hn_h="Du nouveau dans Koselig",
+    hn_p="La version 1.0.14 apporte le chemin d’hiver de 24 niveaux, les étoiles et un menu d’indices. Absentez-vous une journée : à votre retour, un cadeau vous attend sur la carte.",
     word_q="koselig",
     word_def="<em>norvégien</em> — douillet, chaleureux, d’une intimité agréable. Ce que l’on ressent près d’une bougie, sous un plaid, en bonne compagnie.",
-    soon_h="Presque dans la boîte",
-    soon_p="Koselig se prépare pour l’App Store et Google Play. Les liens apparaîtront ici le jour de la sortie.",
     end_h="Un petit mot ?",
-    end_p="Une question, une idée, un bug dans un casse-tête ? Nous lisons chaque message.",
+    end_p="Une question, une idée, un bug dans l’un de nos jeux ? Nous lisons chaque message.",
     # Koselig
     k_title="Koselig — un casse-tête douillet sur plateau de bois pour iPhone et Android",
     k_desc="Koselig est un casse-tête paisible sur plateau de bois : placez toutes les pièces sur le plateau, choisissez votre table, votre plateau et vos pièces, et un petit bonsaï fleurit quand vous réussissez. Bientôt sur l’App Store et Google Play.",
@@ -1701,27 +1725,31 @@ L["it"] = dict(
     nav_koselig="Koselig", nav_support="Assistenza", skip="Vai al contenuto", lang_label="Lingua",
     foot_legal="Privacy", foot_terms="Termini", foot_support="Assistenza", foot_delete="Elimina dati",
     soon_stores="Presto su App Store e Google Play",
-    home_title="Coffee Beans Studio — giochi accoglienti e ingegnosi",
-    home_desc="Coffee Beans Studio è un piccolo studio indipendente che crea giochi accoglienti e ingegnosi. Il nostro primo gioco, Koselig, è un rompicapo a incastro in un vassoio di legno, per iPhone e Android.",
+    home_title="Coffee Beans Studio — giochi indipendenti per smartphone",
+    home_desc="Coffee Beans Studio è un piccolo studio indipendente. Koselig, un rompicapo accogliente in un vassoio di legno, è uscito su App Store per iPhone e iPad. Il prossimo: BUGS: Arcade Salon, uno sparatutto spaziale retrò su schermo CRT.",
     hero_eyebrow="Coffee Beans Studio",
-    hero_h1="Giochi tranquilli<br>per serate al calduccio",
-    hero_p="Creiamo giochi accoglienti e ingegnosi, di quelli da giocare con calma, con una tazza di tè, a lume di candela.",
+    hero_h1="Piccoli giochi,<br>fatti con cura",
+    hero_p="Siamo Coffee Beans Studio. Il nostro primo gioco, Koselig, è uscito su App Store; il secondo, BUGS, è in arrivo.",
     hero_cta="Scopri Koselig",
     ch1_h="A fuoco lento",
-    ch1_p="Coffee Beans Studio è un piccolo studio indipendente. Ci stanno a cuore i rompicapi tranquilli, i materiali caldi e un design onesto: cose da toccare con gli occhi — legno, lino, luce di candela — e regole che si imparano in un minuto.",
+    ch1_p="Coffee Beans Studio è un piccolo studio indipendente. Ci stanno a cuore regole che si imparano in un minuto e un design onesto. Koselig è un rompicapo tranquillo fatto di legno, lino e luce di candela; BUGS è uno sparatutto arcade luminoso disegnato con caratteri che brillano.",
     ch2_h="Koselig",
     ch2_sub="Un rompicapo a incastro in un vassoio di legno",
-    ch2_p="Sistema tutti i pezzi nel vassoio di legno. Tavolo, vassoio e pezzi li scegli a seconda dell’umore: rovere o lino, noce o ottone, vernice o pietra. E quando sei bloccato, un piccolo bonsai può dirti se c’è ancora una soluzione.",
+    ch2_p="Sistema tutti i pezzi nel vassoio di legno. Un sentiero invernale di 24 livelli porta dai piccoli vassoi 4×4 fino all’8×8, e un bambino porta a casa un piccolo abete: ogni livello che risolvi ci appende un nuovo addobbo.",
     ch2_cta="Tutto sul gioco",
     hb_sub="Uno sparatutto spaziale retrò su schermo CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Due sparatutto spaziali in un unico terminale luminoso: 300 ondate e 100 boss disegnati con caratteri ASCII.",
     hb_note="Presto su App Store · in inglese",
+    # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
+    hk_feats=["Fino a tre stelle per ogni vassoio", "Aiuti solo quando li chiedi: controllare il vassoio, sistemare una disposizione quasi giusta o mettere un pezzo", "Sette vassoi, tre tavoli, cinque materiali per i pezzi", "Niente banner, niente pop-up"],
+    hk_store_alt="Scarica su App Store",
+    hk_store_note="iPhone e iPad · non ancora disponibile nei paesi dell’UE",
+    hn_h="Novità in Koselig",
+    hn_p="La versione 1.0.14 porta il sentiero invernale con 24 livelli, le stelle e un menu di aiuti. Se stai via un giorno, al ritorno trovi un regalo sulla mappa.",
     word_q="koselig",
     word_def="<em>norvegese</em> — accogliente, caldo, piacevolmente intimo. La sensazione di una candela, di una coperta e di buona compagnia.",
-    soon_h="Il pacchetto è quasi pronto",
-    soon_p="Koselig si prepara al debutto su App Store e Google Play. Il giorno dell’uscita troverai qui i link.",
     end_h="Passa a salutarci",
-    end_p="Domande, idee o un bug in un rompicapo? Leggiamo ogni messaggio.",
+    end_p="Domande, idee o un bug in uno dei nostri giochi? Leggiamo ogni messaggio.",
     # Koselig
     k_title="Koselig — un rompicapo accogliente in un vassoio di legno, per iPhone e Android",
     k_desc="Koselig è un rompicapo tranquillo a incastro: sistema tutti i pezzi nel vassoio di legno, scegli tavolo, vassoio e pezzi e, quando lo completi, guarda fiorire un piccolo bonsai. Presto su App Store e Google Play.",
@@ -1982,45 +2010,123 @@ L["it"] = dict(
 
 # ─────────────────────────────── BUGS: Arcade Salon (только английский) ───────────────────────────────
 # Вторая игра студии — com.dikur.bugs. Страницы /bugs/privacy/ и /bugs/support/ (их адреса стоят в App Store Connect).
-# Источник политики — черновик, утверждённый владельцем: ~/invaders/docs/выпуск/privacy-en.md (01.12.2026); текст перенесён
-# без изменения смысла. Факты поддержки — из сборки и App Store Connect: ~/invaders/bugs (scripts/main.gd — PRIV в строке
-# настроек главного экрана, только когда UMP требует выбора; scripts/ads_manager.gd — rewarded + interstitial; export_presets.cfg).
+# Политика (02.12.2026, слова владельца: «не хватает того, что требует ст. 13 GDPR… Сделай для bugs») — по образцу политики Koselig
+# (основания по целям, сроки хранения, жалоба в UODO с адресом, почтовый адрес контролёра ADDRESS). Исходный черновик владельца —
+# ~/invaders/docs/выпуск/privacy-en.md (01.12.2026). Факты сверены со сборкой ~/invaders/bugs: export_presets.cfg — plugins/FirebaseAnalytics=false,
+# в ios/Podfile.lock Firebase нет, GoogleService-Info.plist нет → аналитики и Crashlytics в сборке нет, диагностика — только SDK AdMob;
+# scripts/store.gd — сохранение user://bugs.json и локальный журнал user://telemetry.jsonl (≤64 КБ, никуда не уходит);
+# scripts/ads_manager.gd — UMP → ATT → запуск SDK, initialize(child=false, рейтинг «T» на iOS); scripts/main.gd — кнопка PRIV только при
+# is_privacy_options_required(). Адрес UODO — uodo.gov.pl/en/p/contact (02.12.2026): ul. Stanisława Moniuszki 1A, 00-014 Warszawa.
 # Интерфейс игры английский, поэтому страницы только на английском: переключателя языков на них нет.
-# Русский черновик privacy-ru.md расходится с английским (§ «Аналитика», нет § «Дети») — не переводим, пока владелец не сведёт.
-BUGS_DATE_ISO = "2026-12-01"
+BUGS_DATE_ISO = "2026-12-02"
 BUGS = dict(
-    date="1 December 2026",
+    date="2 December 2026",
     b_name="BUGS: Arcade Salon",
     b_nav_privacy="Privacy", b_nav_support="Support",
     bp_title="Privacy Policy — BUGS: Arcade Salon",
-    bp_desc="How BUGS: Arcade Salon handles your data: progress stays on your device, ads by Google AdMob only after consent, no accounts, no servers of our own.",
+    bp_desc="How BUGS: Arcade Salon handles your data: progress stays on your device, ads by Google AdMob after the consent step, no accounts, no analytics, no servers of our own. Legal bases, retention and your rights under the GDPR.",
     bp_h1="Privacy Policy",
     bp_sub="BUGS: Arcade Salon · <code>com.dikur.bugs</code>",
     bprivacy_html="""
-<h2>Who is responsible</h2>
-<p><strong>BUGS</strong> (<code>com.dikur.bugs</code>) is published by <strong>Coffee Beans Studio</strong>.
-The data controller under the GDPR is <strong>Dzmitry Kurtsikau</strong>, a private individual based in Poland.
-For any privacy question or request, contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>This policy explains what happens to your data when you play <strong>BUGS: Arcade Salon</strong> on iPhone or iPad. We wrote it to match what the app actually does.</p>
 
-<h2>What stays on your device</h2>
-<p>Your game progress (high scores, Codex discoveries, settings for sound, music, haptics, and screen tone) is stored locally on your device (<code>user://save.json</code>). BUGS has no user accounts and no developer-operated backend servers; deleting the app removes all local game files from your device.</p>
+<h2 id="who">Who we are</h2>
+<p>BUGS (<code>com.dikur.bugs</code>) is published by <strong>Coffee Beans Studio</strong>. The controller of your personal data under the GDPR is <strong>Dzmitry Kurtsikau</strong>, a private individual based in Poland (“we”, “us”). Postal address: {ADDRESS}. For any question about privacy, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
-<h2>Advertising, consent (GDPR / EEA / UK), and iOS App Tracking Transparency</h2>
-<p>BUGS displays optional rewarded video ads (to retry a wave) and occasional interstitial ads between waves via <strong>Google AdMob</strong> (Google Mobile Ads SDK).</p>
+<h2 id="short">In short</h2>
 <ul>
-<li><strong>Consent first:</strong> In the EEA, the UK, and Switzerland, BUGS presents Google's IAB TCF v2 consent form (Google User Messaging Platform) before requesting ads. You can change or withdraw your consent at any time via the <code>PRIV</code> switch on the title screen.</li>
-<li><strong>iOS ATT:</strong> On iOS / iPadOS, BUGS asks permission through Apple's system <strong>App Tracking Transparency (ATT)</strong> prompt before accessing the advertising identifier (IDFA). If you decline, personalized ad tracking is not used.</li>
-<li><strong>Data processed by Google AdMob (subject to your consent and ATT choice):</strong> device identifiers (such as IDFA/IDFV), coarse IP-based location, ad impressions and interactions, and diagnostic/performance telemetry required for ad delivery and fraud prevention. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's Privacy &amp; Terms</a>.</li>
+<li>There are <strong>no accounts</strong> and no sign-in. We never ask for your name, email or phone number.</li>
+<li>Your progress and settings are <strong>stored only on your device</strong>. We have no servers of our own for the game and do not receive this data.</li>
+<li>The game shows ads from <strong>Google AdMob</strong>: an optional rewarded video lets you retry a wave, and interstitial ads may appear between waves. Google processes device data and identifiers for this.</li>
+<li>Where the law requires it (for example in the EEA, the UK and Switzerland), you are asked for <strong>consent</strong> through Google’s consent form before ads are requested. On iPhone and iPad, Apple’s <strong>tracking prompt (ATT)</strong> asks before the advertising identifier can be used.</li>
+<li>BUGS has <strong>no analytics or crash reporting of its own</strong> and no in-app purchases. We do not sell personal data.</li>
 </ul>
 
-<h2>Analytics and crash diagnostics</h2>
-<p>Analytics and crash collection are disabled by default at app launch and are only enabled if permitted by your consent settings. No personal accounts, names, emails, or phone numbers are collected by the game.</p>
+<h2 id="device">1. Data stored on your device</h2>
+<p>BUGS saves the following in a file on your iPhone or iPad (<code>user://bugs.json</code>) so you can continue where you left off:</p>
+<ul>
+<li>game progress for both modes: high scores, gold earned in battle, unlocked Salon Floors, ship upgrades and Codex discoveries;</li>
+<li>settings: sound, music, haptics, screen palette and scanlines.</li>
+</ul>
+<p>Next to it, the game keeps a small log of game events (for example a wave cleared, an upgrade bought with gold, an ad shown) in <code>user://telemetry.jsonl</code>, limited to 64 KB. It is never sent to us or to anyone else.</p>
+<p>Your advertising consent choice is stored on the device by Google’s consent SDK. All of this stays on your device and is deleted when you delete the app. Like other app data, it may be included in your own device backup (iCloud Backup or a computer), which we cannot access.</p>
 
-<h2>Children</h2>
-<p>BUGS does not knowingly collect personal information from children and configures ad requests in accordance with applicable platform protections.</p>
+<h2 id="ads">2. Advertising: Google AdMob</h2>
+<p>BUGS uses the <strong>Google Mobile Ads SDK</strong> (Google AdMob) to show rewarded videos and interstitial ads. The SDK starts only after the consent step at launch (section 3). To have an ad ready, the app may load one in the background, so Google may receive data from your device <strong>even if you never see an ad</strong>.</p>
+<p>Data that Google may collect and process through the SDK includes:</p>
+<ul>
+<li>device identifiers: the identifier for vendors (IDFV) and, only if you allow tracking, Apple’s advertising identifier (IDFA);</li>
+<li>your <strong>IP address</strong>, which can be used to estimate an approximate location (country or city);</li>
+<li>device and app information: model, operating system and version, language, screen size, app version;</li>
+<li>interactions with ads: which ads were loaded, shown, watched to the end or tapped;</li>
+<li>diagnostic data about the ads SDK: performance and crash information needed to deliver ads and keep them working.</li>
+</ul>
+<p>Google uses this data to deliver and measure ads, to limit how often you see the same ad, to prevent fraud and abuse and — <strong>only with your consent where consent is required</strong> — to personalise ads. Without consent, Google may still show non-personalised or limited ads, which still use some device data for frequency capping, measurement and fraud prevention. Ad requests are not marked as directed at children, and ad content is limited to Google’s “T” (teen) rating.</p>
+<p>Learn more from Google:</p>
+<ul>
+<li><a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a></li>
+<li><a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a></li>
+<li><a href="https://www.google.com/about/company/user-consent-policy/" rel="noopener">Google EU User Consent Policy</a></li>
+<li><a href="https://myadcenter.google.com/" rel="noopener">My Ad Center — manage ad personalisation in your Google account</a></li>
+</ul>
 
-<h2>Your rights (GDPR Articles 15–21)</h2>
-<p>Depending on your region, you have the right to withdraw consent at any time (<code>PRIV</code> button on the title screen or iOS <em>Settings › Privacy &amp; Security › Tracking</em>), object to processing, and request information under GDPR Articles 15–17. Because BUGS stores no personal accounts on our servers, we cannot identify your device ourselves; if you email <a href="mailto:{EMAIL}">{EMAIL}</a>, we will assist you and delete our email correspondence upon request.</p>
+<h2 id="consent">3. Your consent and how to change it</h2>
+<p>In regions where consent is required (for example the EEA, the UK and Switzerland), BUGS shows Google’s consent form (User Messaging Platform, IAB TCF v2) before ads are requested. You can accept, refuse or choose purposes.</p>
+<p>You can change or withdraw your choice at any time with the <strong><code>PRIV</code> button</strong> in the settings row of the title screen: it opens Google’s consent form again. The <code>PRIV</code> button appears only where a consent choice is required. Deleting and reinstalling the app also resets your choice.</p>
+<p><strong>App Tracking Transparency.</strong> On iPhone and iPad, BUGS asks once, through Apple’s system prompt, for permission to track before ads are loaded. If you allow it, Google may use the IDFA to personalise and measure ads. If you refuse, the IDFA is not available to the app or to Google, and the game works the same. You can change this at any time in <em>Settings › Privacy &amp; Security › Tracking</em>, and limit Apple’s own ads in <em>Settings › Privacy &amp; Security › Apple Advertising</em>.</p>
+
+<h2 id="diagnostics">4. Analytics and crash diagnostics</h2>
+<p>BUGS has <strong>no analytics or crash reporting service of its own</strong>: the app does not include Google Firebase or any other analytics SDK, and we receive no statistics about how you play. The only diagnostic data that leaves your device is the ads SDK data described in section 2, which Google collects for ad delivery. If we ever add analytics or crash reports, we will update this policy first.</p>
+
+<h2 id="no">5. What we do not do</h2>
+<ul>
+<li>No accounts, no sign-in, no social features, no in-app purchases.</li>
+<li>No tracking by us across other companies’ apps or websites.</li>
+<li>No access to your contacts, photos, camera, microphone or precise location.</li>
+<li>No notifications.</li>
+<li>We do not sell personal data and we do not use it for anything except what is described here.</li>
+</ul>
+<p>The game works offline; it uses the internet only for ads and the consent form.</p>
+
+<h2 id="children">6. Children</h2>
+<p>BUGS is a general-audience arcade game. It is not intended for children under 16 — in Poland, 16 is the age from which you can consent to the processing of your data yourself — and it is not part of a children’s category. Ads in BUGS are not configured as child-directed. We do not knowingly collect personal information from children under 16. If you believe a child has provided us with personal data, contact us and we will delete it.</p>
+
+<h2 id="legal">7. Legal bases (GDPR)</h2>
+<ul>
+<li><strong>Consent</strong> (Art. 6(1)(a) GDPR; for storing or accessing information on your device, also Art. 5(3) of the ePrivacy Directive) — personalised advertising and storing or accessing information on your device where consent is required. On iPhone and iPad, use of the IDFA also requires your permission in Apple’s tracking prompt.</li>
+<li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — showing non-personalised or limited ads to fund the game, ad measurement, frequency capping, fraud prevention and the diagnostic data the ads SDK needs to work. You can object at any time (section 9).</li>
+<li><strong>Contract</strong> (Art. 6(1)(b)) — keeping your progress and settings on your device so that the game works as you expect. This storage is strictly necessary for the game you asked for; the data stays on your device, and we do not receive it.</li>
+<li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — answering your emails and solving your requests.</li>
+</ul>
+<p>Google acts as an independent controller for the data it collects through its ads SDK. Google may process data outside the European Economic Area; these transfers rely on the EU–US Data Privacy Framework and on Google’s standard contractual clauses.</p>
+
+<h2 id="retention">8. How long data is kept</h2>
+<ul>
+<li>Data on your device (progress, settings, the event log and your consent choice) stays there until you delete the app or change your choice.</li>
+<li>Data collected by Google for ads is kept according to <a href="https://policies.google.com/technologies/retention" rel="noopener">Google’s retention policy</a>.</li>
+<li>If you write to us, we keep your email only as long as needed to answer and solve your request, and then delete it; you can ask us to delete it earlier.</li>
+</ul>
+<p>We keep no other data about you.</p>
+
+<h2 id="rights">9. Your rights</h2>
+<p>Under the GDPR you have the right to:</p>
+<ul>
+<li><strong>access</strong> your personal data and get a copy of it (Art. 15);</li>
+<li>have inaccurate data <strong>corrected</strong> (Art. 16);</li>
+<li>have your data <strong>erased</strong> (Art. 17);</li>
+<li><strong>restrict</strong> processing (Art. 18);</li>
+<li><strong>data portability</strong> — receive data you gave us in a machine-readable format (Art. 20);</li>
+<li><strong>object</strong> to processing based on legitimate interests (Art. 21);</li>
+<li><strong>withdraw your consent</strong> at any time, without affecting processing before the withdrawal (Art. 7(3)) — with the <code>PRIV</code> button or in iOS tracking settings (section 3).</li>
+</ul>
+<p>We do not hold game data on servers. To delete everything the game stores, delete the app. Because BUGS has no accounts, we usually cannot tell which advertising data belongs to you (Article 11 GDPR); requests about advertising data can be made to Google through the links in section 2. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month.</p>
+<p>You also have the right to lodge a complaint with a supervisory authority — in Poland the <a href="https://uodo.gov.pl/en" rel="noopener">President of the Personal Data Protection Office (UODO)</a>, ul. Stanisława Moniuszki 1A, 00-014 Warszawa, Poland — or with the authority in the country where you live or work.</p>
+
+<h2 id="website">10. This website</h2>
+<p>coffeebeansstudio.eu is a static website with no cookies, no analytics and no third-party fonts or scripts. How its hosting (GitHub Pages) and domain name service (Cloudflare) handle server logs is described in section 11 of the <a href="{R}koselig/privacy/#website">studio’s privacy policy</a>.</p>
+
+<h2 id="changes">11. Changes</h2>
+<p>If the app starts doing something new with data — for example a new ad network, analytics or crash reports — we will update this page before the change reaches the app, and change the date below.</p>
 """,
     bs_title="Support — BUGS: Arcade Salon",
     bs_desc="Help with BUGS: Arcade Salon: ad consent, deleting your data, reporting a bug. No account, no purchases, works offline.",
@@ -2034,7 +2140,7 @@ For any privacy question or request, contact: <a href="mailto:{EMAIL}">{EMAIL}</
         "No in-app purchases.",
         "Ads by Google AdMob: an optional rewarded video lets you retry a wave, and interstitial ads may appear between waves.",
         "In the EEA, the UK and Switzerland the game asks for your ad consent first (Google’s consent form). On iPhone and iPad, Apple’s tracking prompt (ATT) asks before the advertising identifier is used.",
-        "Your progress is stored only on your device (<code>user://save.json</code>). Deleting the app removes it.",
+        "Your progress is stored only on your device (<code>user://bugs.json</code>). Deleting the app removes it.",
         "The game is in English.",
     ],
     bs_faq_h="Questions",

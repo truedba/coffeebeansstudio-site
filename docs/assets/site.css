@@ -282,6 +282,12 @@ p{margin:0 0 1em}
 .poly{flex:none;width:auto;height:18px}
 .poly-cream{fill:var(--cream)}.poly-sage{fill:var(--sage)}.poly-blue{fill:var(--blue)}
 .stores{color:var(--linen-2);font-size:.95rem;margin:1.6em 0 1.2em}
+/* значок App Store (официальный файл Apple): свободное поле не меньше четверти высоты, без эффектов */
+.stores .badge{display:inline-block;line-height:0;border-radius:9px}
+.stores .badge img{height:48px;width:auto;display:block}
+.stores .badge:focus-visible{outline:2px solid var(--candle);outline-offset:4px}
+.stores:has(.badge){margin:1.6em 0 .6em}
+.stores-sub{color:var(--linen-2);font-size:.9rem;margin:0 0 1.4em}
 .game-phones{position:relative;height:clamp(460px,52vw,680px)}
 .phone{margin:0;border-radius:clamp(22px,3vw,36px);overflow:hidden;background:#0c0907;border:clamp(4px,.55vw,7px) solid #0c0907;
   box-shadow:0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(236,227,211,.08)}
@@ -328,6 +334,12 @@ p{margin:0 0 1em}
 .foot-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px}
 .foot-links a{color:var(--linen-2)} .foot-links a:hover{color:var(--candle)}
 .foot-note{margin:0;color:#988a77}
+/* главная: ссылки двух игр группами */
+.foot-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 48px}
+.foot-game p{margin:0 0 8px;font:500 1.1rem/1.2 var(--display)}
+.foot-game p a{color:var(--linen)} .foot-game p a:hover{color:var(--candle)}
+.foot-mail{margin:0}
+.foot-mail a{color:var(--linen-2)} .foot-mail a:hover{color:var(--candle)}
 
 /* ── страница игры ── */
 .k-hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:center;

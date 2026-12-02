@@ -51,6 +51,10 @@ IMAGES = {
 }
 for i in range(1, 7):
     IMAGES[f"shot{i}"] = (f"shot{i}.png", [300, 600, 900], "photo")
+# Главная: кадры App Store Koselig 1.0.14 на языке страницы (01 — зимняя тропа, 03 — лоток) — откуда, см. README «Главная»
+for _l in ("en", "es", "de", "fr", "it", "pl", "ru"):
+    for _n in (1, 3):
+        IMAGES[f"k14_{_l}_{_n}"] = (f"k14_{_l}_{_n}.png", [300, 600, 900], "photo")
 # BUGS: Arcade Salon — исходники (откуда каждый — README, раздел «BUGS»): кадр Nano Banana 4K, иконка, кадры App Store, вырезки Кодекса.
 # «ascii» — мелкие символы на чёрном: сжатие мягче, иначе тонкие штрихи букв плывут.
 IMAGES.update({
@@ -174,6 +178,13 @@ def poly_svg(i):
 
 LOGO_SVG = None
 
+# Koselig в App Store (вышел 23.11.2026). Ссылка без витрины: Apple сам ведёт в магазин страны посетителя.
+# В ЕС-27 игры пока нет (статус DSA-продавца на проверке) — главная говорит это прямо (hk_store_note).
+KOSELIG_APP_STORE = "https://apps.apple.com/app/koselig/id6834856185"
+# Официальные значки «Download on the App Store» (Apple Marketing Tools, 02.12.2026) — src/badges/app-store-<язык>.svg,
+# файлы Apple без правок; ширина при высоте 40 — из viewBox каждого файла (французский шире).
+BADGE_W40 = {"fr": 126.50751}
+
 # Почта без голого адреса в HTML: части в data-атрибутах, собирает site.js; без JS видна подпись «support [at] … [dot] eu»
 # (читается человеком и читалкой), а ссылка ведёт на страницу поддержки. Сборщики адресов ищут «x@y.z» регуляркой — здесь его нет.
 MAIL_U, MAIL_D, MAIL_T = EMAIL.split("@")[0], EMAIL.split("@")[1].rsplit(".", 1)[0], EMAIL.rsplit(".", 1)[1]
@@ -264,6 +275,28 @@ def header(lang, key, R, T, solid=False):
 
 
 def footer(lang, R, T, key=""):
+    if key == "home":  # главная студии: ссылки обеих игр группами (страницы BUGS — только английские)
+        k = [f'<a href="{R}{lp(lang, "kprivacy")}">{T["foot_legal"]}</a>',
+             f'<a href="{R}{lp(lang, "terms")}">{T["foot_terms"]}</a>',
+             f'<a href="{R}{lp(lang, "support")}">{T["foot_support"]}</a>',
+             f'<a href="{R}{lp(lang, "delete")}">{T["foot_delete"]}</a>']
+        b = [f'<a href="{R}{lp(lang, "bprivacy")}" hreflang="en">{T["foot_legal"]}</a>',
+             f'<a href="{R}{lp(lang, "bsupport")}" hreflang="en">{T["foot_support"]}</a>']
+        grp = lambda name, href, items, hl="": (f'\n    <div class="foot-game"><p><a href="{href}"{hl}>{name}</a></p><ul class="foot-links">'
+                                                 + "".join(f"<li>{a}</li>" for a in items) + "</ul></div>")
+        return f"""<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-brand"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28" loading="lazy"> Coffee Beans Studio</p>
+    <div class="foot-games">{grp("Koselig", R + lp(lang, "koselig"), k)}{grp("BUGS: Arcade Salon", R + lp(lang, "bugs"), b, ' hreflang="en"')}
+    </div>
+    <p class="foot-mail">{mail_link(R, lang)}</p>
+    <p class="foot-note">© 2026 Coffee Beans Studio</p>
+  </div>
+</footer>
+<script src="{R}assets/site.js" defer></script>
+</body>
+</html>
+"""
     if key in BUGS_KEYS:  # BUGS: только его страницы и почта
         links = [f'<a href="{R}{lp(lang, "bugs")}">{T["b_name"]}</a>',
                  f'<a href="{R}{lp(lang, "bprivacy")}">{T["b_nav_privacy"]}</a>',
@@ -291,7 +324,10 @@ def footer(lang, R, T, key=""):
 
 def page_home(lang, R, T):
     k = R + lp(lang, "koselig")
-    feats = "".join(f"<li>{poly_svg(i)}<span>{t}</span></li>" for i, (t, _) in enumerate(T["k_feats"][:4]))
+    feats = "".join(f"<li>{poly_svg(i)}<span>{t}</span></li>" for i, t in enumerate(T["hk_feats"]))
+    bw = BADGE_W40.get(lang, 119.66407) * 1.2  # значок высотой 48 px (Apple: не меньше 40)
+    badge = (f'<a class="badge" href="{KOSELIG_APP_STORE}" rel="noopener">'
+             f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>')
     return f"""<body class="home">
 {header(lang, 'home', R, T)}
 <main id="main">
@@ -321,12 +357,13 @@ def page_home(lang, R, T):
       <p class="game-sub">{T['ch2_sub']}</p>
       <p>{T['ch2_p']}</p>
       <ul class="polys">{feats}</ul>
-      <p class="stores">{T['soon_stores']}</p>
+      <p class="stores">{badge}</p>
+      <p class="stores-sub">{T['hk_store_note']}</p>
       <a class="btn" href="{k}">{T['ch2_cta']}</a>
     </div>
     <div class="game-phones" aria-hidden="true">
-      <figure class="phone p1">{picture(R, 'shot2', '', '(max-width: 700px) 46vw, 300px')}</figure>
-      <figure class="phone p2">{picture(R, 'shot3', '', '(max-width: 700px) 46vw, 300px')}</figure>
+      <figure class="phone p1">{picture(R, f'k14_{lang}_1', '', '(max-width: 700px) 46vw, 300px')}</figure>
+      <figure class="phone p2">{picture(R, f'k14_{lang}_3', '', '(max-width: 700px) 46vw, 300px')}</figure>
     </div>
   </div>
 </section>
@@ -356,8 +393,8 @@ def page_home(lang, R, T):
 <section class="scene scene-right" data-scene="night">
   <div class="scene-img">{picture(R, 'skoro', '', '100vw')}</div>
   <div class="scene-text">
-    <h2>{T['soon_h']}</h2>
-    <p>{T['soon_p']}</p>
+    <h2>{T['hn_h']}</h2>
+    <p>{T['hn_p']}</p>
   </div>
 </section>
 
@@ -370,7 +407,7 @@ def page_home(lang, R, T):
   </div>
 </section>
 </main>
-{footer(lang, R, T)}"""
+{footer(lang, R, T, 'home')}"""
 
 
 def page_koselig(lang, R, T):
@@ -655,6 +692,9 @@ def build_pages():
     fonts = (SRC / "fonts" / "fonts.css").read_text().replace("/assets/fonts/", "fonts/")
     (OUT / "assets" / "site.css").write_text(fonts + "\n" + (SRC / "site.css").read_text(), encoding="utf-8")
     shutil.copy(SRC / "site.js", OUT / "assets" / "site.js")
+    (OUT / "assets" / "badges").mkdir(parents=True, exist_ok=True)
+    for f in (SRC / "badges").glob("*.svg"):
+        shutil.copy(f, OUT / "assets" / "badges" / f.name)
 
 
 def fix_lang_links(h, lang, key, R):
