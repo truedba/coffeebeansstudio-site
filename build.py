@@ -347,7 +347,7 @@ def page_home(lang, R, T):
   <div class="hero-text">
     <h1>{T['hero_h1']}</h1>
     <p class="lead">{T['hero_p']}</p>
-    <a class="btn" href="{k}">{T['hero_cta']}</a>
+    <div class="hero-btns"><a class="btn" href="{k}">{T['hero_cta']}</a> <a class="btn" href="{R}{lp('en', 'bugs')}" hreflang="en">{T['hero_cta_bugs']}</a></div>
   </div>
 </section>
 

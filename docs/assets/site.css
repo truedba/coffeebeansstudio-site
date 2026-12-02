@@ -473,3 +473,6 @@ body.paused *{animation-play-state:paused!important}
   .letterbox{display:none}
   .bonsai .b-bloom{opacity:1;transform:none}.bonsai .b-green{opacity:0}
 }
+
+/* Две кнопки первого экрана главной: Koselig и BUGS (владелец 02.12.2026) */
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75em}
