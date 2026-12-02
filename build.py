@@ -51,9 +51,10 @@ IMAGES = {
 }
 for i in range(1, 7):
     IMAGES[f"shot{i}"] = (f"shot{i}.png", [300, 600, 900], "photo")
-# Главная: кадры App Store Koselig 1.0.14 на языке страницы (01 — зимняя тропа, 03 — лоток) — откуда, см. README «Главная»
+# Кадры App Store Koselig 1.0.14 на языке страницы (01 — зимняя тропа, 02–06 — лотки): главная берёт 01 и 03, страница игры — все шесть.
+# Откуда — README «Главная» и «Страница игры».
 for _l in ("en", "es", "de", "fr", "it", "pl", "ru"):
-    for _n in (1, 3):
+    for _n in range(1, 7):
         IMAGES[f"k14_{_l}_{_n}"] = (f"k14_{_l}_{_n}.png", [300, 600, 900], "photo")
 # BUGS: Arcade Salon — исходники (откуда каждый — README, раздел «BUGS»): кадр Nano Banana 4K, иконка, кадры App Store, вырезки Кодекса.
 # «ascii» — мелкие символы на чёрном: сжатие мягче, иначе тонкие штрихи букв плывут.
@@ -191,6 +192,13 @@ MAIL_U, MAIL_D, MAIL_T = EMAIL.split("@")[0], EMAIL.split("@")[1].rsplit(".", 1)
 MAIL_TEXT = f"{MAIL_U} [at] {MAIL_D} [dot] {MAIL_T}"
 
 
+def store_badge(R, lang, T):
+    """Официальный значок «Download on the App Store» высотой 48 px (Apple: не меньше 40) — главная и страница игры."""
+    bw = BADGE_W40.get(lang, 119.66407) * 1.2
+    return (f'<a class="badge" href="{KOSELIG_APP_STORE}" rel="noopener">'
+            f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>')
+
+
 def mail_link(R, lang, cls="", subject="", sup="support"):
     s = f' data-s="{subject}"' if subject else ""
     c = f' class="{cls}"' if cls else ""
@@ -243,6 +251,8 @@ GLOBE_SVG = ('<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"
 
 
 def header(lang, key, R, T, solid=False):
+    # Две игры — две ссылки в каждой шапке (владелец 02.12.2026): Koselig и BUGS. Страницы BUGS — только английские, поэтому ссылка BUGS
+    # с любого языка ведёт на /bugs/; из шапки BUGS ссылка Koselig ведёт на английскую /koselig/.
     # Переключатель языков — <details>: 7 языков не встают строкой в шапку телефона 390 px. Без JS раскрывается сам,
     # site.js только закрывает его по клику мимо и Esc. Ссылки — полными именами языков на них самих (как в меню игры).
     items = "".join(
@@ -256,6 +266,7 @@ def header(lang, key, R, T, solid=False):
 <header class="top{' solid' if solid else ''}" data-top>
   <a class="brand" href="{home}" aria-label="Coffee Beans Studio"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28"><span>Coffee Beans Studio</span></a>
   <nav aria-label="Main">
+    <a href="{R}{lp(lang, 'koselig')}">{T['nav_koselig']}</a>
     <a href="{R}{lp(lang, 'bugs')}"{' aria-current="page"' if key == 'bugs' else ''}>{T['b_nav_game']}</a>
     <a href="{R}{lp(lang, 'bprivacy')}"{' aria-current="page"' if key == 'bprivacy' else ''}>{T['b_nav_privacy']}</a>
     <a href="{R}{lp(lang, 'bsupport')}"{' aria-current="page"' if key == 'bsupport' else ''}>{T['b_nav_support']}</a>
@@ -267,6 +278,7 @@ def header(lang, key, R, T, solid=False):
   <a class="brand" href="{home}" aria-label="Coffee Beans Studio"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28"><span>Coffee Beans Studio</span></a>
   <nav aria-label="Main">
     <a href="{R}{lp(lang, 'koselig')}"{' aria-current="page"' if key == 'koselig' else ''}>{T['nav_koselig']}</a>
+    <a href="{R}{lp(lang, 'bugs')}" hreflang="en">BUGS</a>
     <a href="{R}{lp(lang, 'support')}"{' aria-current="page"' if key == 'support' else ''}>{T['nav_support']}</a>
     {langs}
   </nav>
@@ -325,9 +337,7 @@ def footer(lang, R, T, key=""):
 def page_home(lang, R, T):
     k = R + lp(lang, "koselig")
     feats = "".join(f"<li>{poly_svg(i)}<span>{t}</span></li>" for i, t in enumerate(T["hk_feats"]))
-    bw = BADGE_W40.get(lang, 119.66407) * 1.2  # значок высотой 48 px (Apple: не меньше 40)
-    badge = (f'<a class="badge" href="{KOSELIG_APP_STORE}" rel="noopener">'
-             f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>')
+    badge = store_badge(R, lang, T)
     return f"""<body class="home">
 {header(lang, 'home', R, T)}
 <main id="main">
@@ -411,8 +421,9 @@ def page_home(lang, R, T):
 
 
 def page_koselig(lang, R, T):
+    # кадры App Store 1.0.14 на языке страницы (k14_<язык>_1…6); подписи — k_shot_alts по порядку кадров
     shots = "".join(
-        f'<li><figure class="phone">{picture(R, f"shot{i+1}", alt, "(max-width: 700px) 62vw, 260px")}</figure></li>'
+        f'<li><figure class="phone">{picture(R, f"k14_{lang}_{i+1}", alt, "(max-width: 700px) 62vw, 260px")}</figure></li>'
         for i, alt in enumerate(T["k_shot_alts"]))
     feats = "".join(f"<li>{poly_svg(i)}<div><h3>{t}</h3><p>{d}</p></div></li>" for i, (t, d) in enumerate(T["k_feats"]))
     about = "".join(f"<p>{p}</p>" for p in T["k_about_p"])
@@ -420,7 +431,7 @@ def page_koselig(lang, R, T):
     lk = "".join(f'<li><a href="{R}{lp(lang, k)}">{n}</a></li>' for k, n in links)
     ld = {
         "@context": "https://schema.org", "@type": "VideoGame", "name": "Koselig",
-        "description": T["k_desc"], "gamePlatform": ["iOS", "Android"], "genre": "Puzzle",
+        "description": T["k_desc"], "gamePlatform": ["iOS", "iPadOS"], "genre": "Puzzle",
         "inLanguage": ["en", "es", "de", "fr", "it", "pl", "ru"],
         "publisher": {"@type": "Organization", "name": "Coffee Beans Studio", "url": DOMAIN},
         "url": f"{DOMAIN}/koselig/",
@@ -435,7 +446,8 @@ def page_koselig(lang, R, T):
     <p class="kicker">{T['k_eyebrow']}</p>
     <h1 class="game-title">{T['k_h1']}</h1>
     <p class="lead">{T['k_lead']}</p>
-    <p class="stores-note">{T['soon_stores']}</p>
+    <p class="stores">{store_badge(R, lang, T)}</p>
+    <p class="stores-sub">{T['hk_store_note']}</p>
   </div>
 </section>
 
@@ -443,10 +455,6 @@ def page_koselig(lang, R, T):
   <div class="prose wide">
     <h2>{T['k_about_h']}</h2>
     {about}
-  </div>
-  <div class="bonsai" aria-hidden="true">
-    <img class="b-green" src="{R}assets/img/bonsaj_zel-280.webp" srcset="{R}assets/img/bonsaj_zel-560.webp 2x" alt="" width="280" height="{dims('bonsaj_zel', 280)[1]}" loading="lazy">
-    <img class="b-bloom" src="{R}assets/img/bonsaj_cvet-280.webp" srcset="{R}assets/img/bonsaj_cvet-560.webp 2x" alt="" width="280" height="{dims('bonsaj_cvet', 280)[1]}" loading="lazy">
   </div>
 </section>
 
