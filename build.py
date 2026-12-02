@@ -22,7 +22,7 @@ SRC = ROOT / "src"
 DOMAIN = "https://coffeebeansstudio.eu"
 SECURITY_EXPIRES = "2027-11-01T00:00:00.000Z"  # security.txt; продлевать раз в год
 sys.path.insert(0, str(ROOT))
-from content import L, EMAIL, DATE_ISO  # noqa: E402
+from content import L, EMAIL, DATE_ISO, BUGS, BUGS_DATE_ISO  # noqa: E402
 import content as _content  # noqa: E402
 ADDRESS = getattr(_content, "ADDRESS", "")  # пусто → {ADDRESS} остаётся в тексте и check() падает
 
@@ -118,9 +118,15 @@ PAGES = {  # ключ → путь без префикса языка
     "home": "", "koselig": "koselig/", "privacy": "privacy/", "kprivacy": "koselig/privacy/",
     "terms": "terms/", "support": "support/", "delete": "koselig/delete-data/",
 }
+# Страницы второй игры, BUGS: Arcade Salon (com.dikur.bugs) — только английский (интерфейс игры английский): без переключателя
+# языков, hreflang только en; своя шапка и подвал (ссылки на страницы BUGS, о другой игре — ни слова).
+BUGS_PAGES = {"bprivacy": "bugs/privacy/", "bsupport": "bugs/support/"}
+BUGS_KEYS = set(BUGS_PAGES)
 
 
 def lp(lang, key):
+    if key in BUGS_KEYS:
+        return BUGS_PAGES[key]  # только английский
     return ("" if lang == "en" else f"{lang}/") + PAGES[key]
 
 
@@ -154,10 +160,10 @@ MAIL_U, MAIL_D, MAIL_T = EMAIL.split("@")[0], EMAIL.split("@")[1].rsplit(".", 1)
 MAIL_TEXT = f"{MAIL_U} [at] {MAIL_D} [dot] {MAIL_T}"
 
 
-def mail_link(R, lang, cls="", subject=""):
+def mail_link(R, lang, cls="", subject="", sup="support"):
     s = f' data-s="{subject}"' if subject else ""
     c = f' class="{cls}"' if cls else ""
-    return f'<a{c} href="{R}{lp(lang, "support")}" data-u="{MAIL_U}" data-d="{MAIL_D}" data-t="{MAIL_T}"{s}>{MAIL_TEXT}</a>'
+    return f'<a{c} href="{R}{lp(lang, sup)}" data-u="{MAIL_U}" data-d="{MAIL_D}" data-t="{MAIL_T}"{s}>{MAIL_TEXT}</a>'
 
 
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; "
@@ -165,7 +171,7 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
 
 
 def head(lang, key, title, desc, R, path, og="og-studio", extra_css=""):
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{lp(l, key)}">' for l in LANGS)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{lp(l, key)}">' for l in (["en"] if key in BUGS_KEYS else LANGS))
     alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/{lp("en", key)}">'
     canon_key = "kprivacy" if key == "privacy" else key
     canonical = f"{DOMAIN}/{lp(lang, canon_key)}"
@@ -214,6 +220,16 @@ def header(lang, key, R, T, solid=False):
     langs = (f'<details class="langs" data-langs><summary aria-label="{T["lang_label"]}: {L[lang]["name"]}">{GLOBE_SVG}'
              f'<span>{T["short"]}</span></summary><ul>{items}</ul></details>')
     home = R + lp(lang, "home")
+    if key in BUGS_KEYS:  # BUGS: свои пункты, без переключателя языков (страницы только на английском)
+        return f"""<a class="skip" href="#main">{T['skip']}</a>
+<header class="top{' solid' if solid else ''}" data-top>
+  <a class="brand" href="{home}" aria-label="Coffee Beans Studio"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28"><span>Coffee Beans Studio</span></a>
+  <nav aria-label="Main">
+    <a href="{R}{lp(lang, 'bprivacy')}"{' aria-current="page"' if key == 'bprivacy' else ''}>{T['b_nav_privacy']}</a>
+    <a href="{R}{lp(lang, 'bsupport')}"{' aria-current="page"' if key == 'bsupport' else ''}>{T['b_nav_support']}</a>
+  </nav>
+</header>
+"""
     return f"""<a class="skip" href="#main">{T['skip']}</a>
 <header class="top{' solid' if solid else ''}" data-top>
   <a class="brand" href="{home}" aria-label="Coffee Beans Studio"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28"><span>Coffee Beans Studio</span></a>
@@ -226,17 +242,22 @@ def header(lang, key, R, T, solid=False):
 """
 
 
-def footer(lang, R, T):
+def footer(lang, R, T, key=""):
+    if key in BUGS_KEYS:  # BUGS: только его страницы и почта
+        links = [f'<a href="{R}{lp(lang, "bprivacy")}">{T["b_name"]} · {T["b_nav_privacy"]}</a>',
+                 f'<a href="{R}{lp(lang, "bsupport")}">{T["b_nav_support"]}</a>',
+                 mail_link(R, lang, sup="bsupport")]
+    else:
+        links = [f'<a href="{R}{lp(lang, "kprivacy")}">{T["foot_legal"]}</a>',
+                 f'<a href="{R}{lp(lang, "terms")}">{T["foot_terms"]}</a>',
+                 f'<a href="{R}{lp(lang, "support")}">{T["foot_support"]}</a>',
+                 f'<a href="{R}{lp(lang, "delete")}">{T["foot_delete"]}</a>',
+                 mail_link(R, lang)]
+    links = "".join(f"\n      <li>{a}</li>" for a in links) + "\n    "
     return f"""<footer class="foot">
   <div class="foot-in">
     <p class="foot-brand"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28" loading="lazy"> Coffee Beans Studio</p>
-    <ul class="foot-links">
-      <li><a href="{R}{lp(lang, 'kprivacy')}">{T['foot_legal']}</a></li>
-      <li><a href="{R}{lp(lang, 'terms')}">{T['foot_terms']}</a></li>
-      <li><a href="{R}{lp(lang, 'support')}">{T['foot_support']}</a></li>
-      <li><a href="{R}{lp(lang, 'delete')}">{T['foot_delete']}</a></li>
-      <li>{mail_link(R, lang)}</li>
-    </ul>
+    <ul class="foot-links">{links}</ul>
     <p class="foot-note">© 2026 Coffee Beans Studio</p>
   </div>
 </footer>
@@ -379,9 +400,10 @@ def page_koselig(lang, R, T):
 {footer(lang, R, T)}"""
 
 
-def page_legal(lang, R, T, h1, sub, body, key):
+def page_legal(lang, R, T, h1, sub, body, key, date_iso=DATE_ISO):
+    sup = "bsupport" if key in BUGS_KEYS else "support"
     body = (body.replace('<a href="mailto:{EMAIL}?subject=Delete%20my%20data">{EMAIL}</a>', mail_link(R, lang, subject="Delete%20my%20data"))
-            .replace('<a href="mailto:{EMAIL}">{EMAIL}</a>', mail_link(R, lang)).replace("{R}", R))
+            .replace('<a href="mailto:{EMAIL}">{EMAIL}</a>', mail_link(R, lang, sup=sup)).replace("{R}", R))
     addr = ADDRESS.get(lang, "") if isinstance(ADDRESS, dict) else ADDRESS   # dict: страна на языке страницы
     if addr:
         body = body.replace("{ADDRESS}", html.escape(addr))
@@ -391,14 +413,14 @@ def page_legal(lang, R, T, h1, sub, body, key):
   <header class="legal-head">
     <h1>{h1}</h1>
     <p class="legal-sub">{sub}</p>
-    <p class="legal-date">{T['legal_updated']}: <time datetime="{DATE_ISO}">{T['date']}</time></p>
+    <p class="legal-date">{T['legal_updated']}: <time datetime="{date_iso}">{T['date']}</time></p>
   </header>
   <article class="prose legal-body">
 {body}
-  <p class="legal-date end">{T['legal_updated']}: <time datetime="{DATE_ISO}">{T['date']}</time> · {mail_link(R, lang)}</p>
+  <p class="legal-date end">{T['legal_updated']}: <time datetime="{date_iso}">{T['date']}</time> · {mail_link(R, lang, sup=sup)}</p>
   </article>
 </main>
-{footer(lang, R, T)}"""
+{footer(lang, R, T, key)}"""
 
 
 def page_support(lang, R, T):
@@ -412,6 +434,24 @@ def page_support(lang, R, T):
         {"@type": "Question", "name": re.sub("<[^>]+>", "", q), "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}}
         for q, a in T["faq"]]}
     out = page_legal(lang, R, T, T["s_h1"], T["s_sub"], body, "support")
+    return out.replace("</main>", f'</main>\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 1)
+
+
+def page_bsupport(lang, R, T):
+    """Поддержка BUGS: короткие факты, почта, вопросы, ссылка на политику BUGS."""
+    facts = "".join(f"<li>{t}</li>" for t in T["bs_facts"])
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in T["bfaq"])
+    body = f"""<section class="mailbox"><h2>{T['bs_mail_h']}</h2><p>{mail_link(R, lang, "mail", subject="BUGS", sup="bsupport")}</p><p>{T['bs_mail_p']}</p></section>
+<h2>{T['bs_facts_h']}</h2>
+<ul>{facts}</ul>
+<h2>{T['bs_faq_h']}</h2>
+<div class="faq">{faq}</div>
+<h2 id="privacy">{T['bs_priv_h']}</h2>
+<p>{T['bs_priv_p']}</p>"""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": re.sub("<[^>]+>", "", q), "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}}
+        for q, a in T["bfaq"]]}
+    out = page_legal(lang, R, T, T["bs_h1"], T["bs_sub"], body, "bsupport", date_iso=BUGS_DATE_ISO)
     return out.replace("</main>", f'</main>\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 1)
 
 
@@ -462,6 +502,16 @@ def build_pages():
             write(path, h)
             if key != "privacy":
                 urls.append(f"{DOMAIN}/{path}")
+    # BUGS: Arcade Salon — только английский; тексты L["en"] + BUGS (BUGS перекрывает дату)
+    T = {**L["en"], **BUGS}
+    for key, path in BUGS_PAGES.items():
+        R = rel_root(path)
+        if key == "bprivacy":
+            h = head("en", key, T["bp_title"], T["bp_desc"], R, path) + page_legal("en", R, T, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], key, date_iso=BUGS_DATE_ISO)
+        else:
+            h = head("en", key, T["bs_title"], T["bs_desc"], R, path) + page_bsupport("en", R, T)
+        write(path, h)
+        urls.append(f"{DOMAIN}/{path}")
     # 404 — ссылки от корня
     T = L["en"]
     h = head("en", "home", T["nf_title"], T["nf_p"], "/", "") + page_404("/", T)
@@ -470,7 +520,7 @@ def build_pages():
     # служебные файлы
     (OUT / "app-ads.txt").write_text("google.com, pub-8167533003532456, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
-    sm = "".join(f"<url><loc>{u}</loc><lastmod>{DATE_ISO}</lastmod></url>\n" for u in urls)
+    sm = "".join(f"<url><loc>{u}</loc><lastmod>{BUGS_DATE_ISO if '/bugs/' in u else DATE_ISO}</lastmod></url>\n" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     (OUT / "CNAME").write_text("coffeebeansstudio.eu\n", encoding="utf-8")
     # RFC 9116: куда писать о дыре. Срок — меньше года; просрочен → check() код 1 (обновить SECURITY_EXPIRES).

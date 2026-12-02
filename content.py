@@ -1958,3 +1958,77 @@ L["it"] = dict(
     nf_p="Forse l’indirizzo è sbagliato, o la pagina è stata spostata.",
     nf_cta="Torna allo studio",
 )
+
+# ─────────────────────────────── BUGS: Arcade Salon (только английский) ───────────────────────────────
+# Вторая игра студии — com.dikur.bugs. Страницы /bugs/privacy/ и /bugs/support/ (их адреса стоят в App Store Connect).
+# Источник политики — черновик, утверждённый владельцем: ~/invaders/docs/выпуск/privacy-en.md (01.12.2026); текст перенесён
+# без изменения смысла. Факты поддержки — из сборки и App Store Connect: ~/invaders/bugs (scripts/main.gd — PRIV в строке
+# настроек главного экрана, только когда UMP требует выбора; scripts/ads_manager.gd — rewarded + interstitial; export_presets.cfg).
+# Интерфейс игры английский, поэтому страницы только на английском: переключателя языков на них нет.
+# Русский черновик privacy-ru.md расходится с английским (§ «Аналитика», нет § «Дети») — не переводим, пока владелец не сведёт.
+BUGS_DATE_ISO = "2026-12-01"
+BUGS = dict(
+    date="1 December 2026",
+    b_name="BUGS: Arcade Salon",
+    b_nav_privacy="Privacy", b_nav_support="Support",
+    bp_title="Privacy Policy — BUGS: Arcade Salon",
+    bp_desc="How BUGS: Arcade Salon handles your data: progress stays on your device, ads by Google AdMob only after consent, no accounts, no servers of our own.",
+    bp_h1="Privacy Policy",
+    bp_sub="BUGS: Arcade Salon · <code>com.dikur.bugs</code>",
+    bprivacy_html="""
+<h2>Who is responsible</h2>
+<p><strong>BUGS</strong> (<code>com.dikur.bugs</code>) is published by <strong>Coffee Beans Studio</strong>.
+The data controller under the GDPR is <strong>Dzmitry Kurtsikau</strong>, a private individual based in Poland.
+For any privacy question or request, contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+
+<h2>What stays on your device</h2>
+<p>Your game progress (high scores, Codex discoveries, settings for sound, music, haptics, and screen tone) is stored locally on your device (<code>user://save.json</code>). BUGS has no user accounts and no developer-operated backend servers; deleting the app removes all local game files from your device.</p>
+
+<h2>Advertising, consent (GDPR / EEA / UK), and iOS App Tracking Transparency</h2>
+<p>BUGS displays optional rewarded video ads (to retry a wave) and occasional interstitial ads between waves via <strong>Google AdMob</strong> (Google Mobile Ads SDK).</p>
+<ul>
+<li><strong>Consent first:</strong> In the EEA, the UK, and Switzerland, BUGS presents Google's IAB TCF v2 consent form (Google User Messaging Platform) before requesting ads. You can change or withdraw your consent at any time via the <code>PRIV</code> switch on the title screen.</li>
+<li><strong>iOS ATT:</strong> On iOS / iPadOS, BUGS asks permission through Apple's system <strong>App Tracking Transparency (ATT)</strong> prompt before accessing the advertising identifier (IDFA). If you decline, personalized ad tracking is not used.</li>
+<li><strong>Data processed by Google AdMob (subject to your consent and ATT choice):</strong> device identifiers (such as IDFA/IDFV), coarse IP-based location, ad impressions and interactions, and diagnostic/performance telemetry required for ad delivery and fraud prevention. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google's Privacy &amp; Terms</a>.</li>
+</ul>
+
+<h2>Analytics and crash diagnostics</h2>
+<p>Analytics and crash collection are disabled by default at app launch and are only enabled if permitted by your consent settings. No personal accounts, names, emails, or phone numbers are collected by the game.</p>
+
+<h2>Children</h2>
+<p>BUGS does not knowingly collect personal information from children and configures ad requests in accordance with applicable platform protections.</p>
+
+<h2>Your rights (GDPR Articles 15–21)</h2>
+<p>Depending on your region, you have the right to withdraw consent at any time (<code>PRIV</code> button on the title screen or iOS <em>Settings › Privacy &amp; Security › Tracking</em>), object to processing, and request information under GDPR Articles 15–17. Because BUGS stores no personal accounts on our servers, we cannot identify your device ourselves; if you email <a href="mailto:{EMAIL}">{EMAIL}</a>, we will assist you and delete our email correspondence upon request.</p>
+""",
+    bs_title="Support — BUGS: Arcade Salon",
+    bs_desc="Help with BUGS: Arcade Salon: ad consent, deleting your data, reporting a bug. No account, no purchases, works offline.",
+    bs_h1="Support",
+    bs_sub="BUGS: Arcade Salon · we read every letter",
+    bs_mail_h="Write to us",
+    bs_mail_p="Found a bug? Tell us your device model, your iOS version and what happened. A screenshot or a short screen recording helps a lot.",
+    bs_facts_h="The short version",
+    bs_facts=[
+        "No account and no sign-in. The game works offline.",
+        "No in-app purchases.",
+        "Ads by Google AdMob: an optional rewarded video lets you retry a wave, and interstitial ads may appear between waves.",
+        "In the EEA, the UK and Switzerland the game asks for your ad consent first (Google’s consent form). On iPhone and iPad, Apple’s tracking prompt (ATT) asks before the advertising identifier is used.",
+        "Your progress is stored only on your device (<code>user://save.json</code>). Deleting the app removes it.",
+        "The game is in English.",
+    ],
+    bs_faq_h="Questions",
+    bfaq=[
+        ("How do I change my ad consent?",
+         "On the title screen, tap <code>PRIV</code> in the settings row. It opens Google’s consent form again, where you can change or withdraw your choice. <code>PRIV</code> appears where a consent choice is required (the EEA, the UK and Switzerland). On iPhone and iPad you can also turn tracking off in <em>Settings › Privacy &amp; Security › Tracking</em>."),
+        ("How do I delete my data?",
+         "Delete the app. BUGS has no account and no servers of our own: your scores, Codex and settings live only in the game’s file on your device, and deleting the app removes them. Data that Google AdMob processes for ads is covered by Google’s policies; you can withdraw ad consent with <code>PRIV</code> at any time. If you have written to us, ask and we will delete our email correspondence."),
+        ("How do I report a bug?",
+         "Email us and include your device model (for example, iPhone 15), your iOS version (<em>Settings › General › About</em>) and what happened just before the problem. A screenshot or a screen recording helps a lot."),
+        ("Do I need an account or an internet connection?",
+         "No. There is no sign-in, and the game works offline."),
+        ("Are there in-app purchases?",
+         "No. BUGS has no in-app purchases."),
+    ],
+    bs_priv_h="Privacy",
+    bs_priv_p="What the game does with data — progress, ads, consent and your rights — is described in the <a href=\"{R}bugs/privacy/\">BUGS privacy policy</a>.",
+)
