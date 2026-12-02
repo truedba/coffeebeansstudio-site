@@ -51,6 +51,18 @@ IMAGES = {
 }
 for i in range(1, 7):
     IMAGES[f"shot{i}"] = (f"shot{i}.png", [300, 600, 900], "photo")
+# BUGS: Arcade Salon — исходники (откуда каждый — README, раздел «BUGS»): кадр Nano Banana 4K, иконка, кадры App Store, вырезки Кодекса.
+# «ascii» — мелкие символы на чёрном: сжатие мягче, иначе тонкие штрихи букв плывут.
+IMAGES.update({
+    "bugs_hero":     ("bugs_hero.png",     [960, 1600, 2400, 3200], "photo"),
+    "bugs_hero_tel": ("bugs_hero_tel.png", [480, 828, 1242],        "photo"),
+    "bugs_icon":     ("bugs_icon.png",     [160, 320],              "photo"),
+    "bmode_classic": ("bmode_classic.png", [400, 800],              "ascii"),
+    "bmode_arena":   ("bmode_arena.png",   [400, 800],              "ascii"),
+})
+for i in range(1, 7):
+    IMAGES[f"bshot{i}"] = (f"bshot{i}.png", [300, 600, 900], "ascii")
+    IMAGES[f"bboss{i}"] = (f"bboss{i}.png", [434], "ascii")
 
 
 def run(cmd):
@@ -59,22 +71,30 @@ def run(cmd):
         print("ОШИБКА:", " ".join(map(str, cmd)), r.stderr[-400:]); sys.exit(1)
 
 
+def convert(name, out, tmp):
+    """Одна картинка → webp+avif всех ширин. Готовые не пересобираются; исходник нужен, только если чего-то не хватает
+    (src/img не в git: в чужой копии без исходника, но с готовыми файлами сборка не падает)."""
+    src, widths, kind = IMAGES[name]
+    s = SRC / "img" / src
+    todo = [w for w in widths if not ((out / f"{name}-{w}.webp").exists() and (out / f"{name}-{w}.avif").exists())]
+    if not todo:
+        return
+    if not s.exists():
+        print(f"нет исходника {s} (исходники: assets/sait, nb, en3x в репозитории игры — см. README)"); sys.exit(2)
+    for w in todo:
+        webp, avif = out / f"{name}-{w}.webp", out / f"{name}-{w}.avif"
+        png = tmp / f"{name}-{w}.png"
+        run(["magick", str(s), "-resize", f"{w}x", "-strip", str(png)])
+        q = {"alpha": "82", "ascii": "88"}.get(kind, "74")
+        run(["cwebp", "-quiet", "-q", q, "-m", "6"] + (["-exact", "-alpha_q", "90"] if kind == "alpha" else []) + [str(png), "-o", str(webp)])
+        run(["avifenc", "-q", {"photo": "58", "ascii": "72"}.get(kind, "70"), "-s", "6", str(png), str(avif)])
+
+
 def build_images():
     out = OUT / "assets" / "img"; out.mkdir(parents=True, exist_ok=True)
     tmp = ROOT / "work"; tmp.mkdir(exist_ok=True)
-    for name, (src, widths, kind) in IMAGES.items():
-        s = SRC / "img" / src
-        if not s.exists():
-            print(f"нет исходника {s} (исходники: assets/sait, nb, en3x в репозитории игры — см. README)"); sys.exit(2)
-        for w in widths:
-            webp, avif = out / f"{name}-{w}.webp", out / f"{name}-{w}.avif"
-            if webp.exists() and avif.exists():
-                continue
-            png = tmp / f"{name}-{w}.png"
-            run(["magick", str(s), "-resize", f"{w}x", "-strip", str(png)])
-            q = "82" if kind == "alpha" else "74"
-            run(["cwebp", "-quiet", "-q", q, "-m", "6"] + (["-exact", "-alpha_q", "90"] if kind == "alpha" else []) + [str(png), "-o", str(webp)])
-            run(["avifenc", "-q", "58" if kind == "photo" else "70", "-s", "6", str(png), str(avif)])
+    for name in IMAGES:
+        convert(name, out, tmp)
     # favicon и иконки
     logo = SRC / "img" / "logo_zerno.png"
     sq = tmp / "logo_sq.png"
@@ -120,7 +140,7 @@ PAGES = {  # ключ → путь без префикса языка
 }
 # Страницы второй игры, BUGS: Arcade Salon (com.dikur.bugs) — только английский (интерфейс игры английский): без переключателя
 # языков, hreflang только en; своя шапка и подвал (ссылки на страницы BUGS, о другой игре — ни слова).
-BUGS_PAGES = {"bprivacy": "bugs/privacy/", "bsupport": "bugs/support/"}
+BUGS_PAGES = {"bugs": "bugs/", "bprivacy": "bugs/privacy/", "bsupport": "bugs/support/"}
 BUGS_KEYS = set(BUGS_PAGES)
 
 
@@ -225,6 +245,7 @@ def header(lang, key, R, T, solid=False):
 <header class="top{' solid' if solid else ''}" data-top>
   <a class="brand" href="{home}" aria-label="Coffee Beans Studio"><img src="{R}assets/img/logo_zerno-64.webp" alt="" width="22" height="28"><span>Coffee Beans Studio</span></a>
   <nav aria-label="Main">
+    <a href="{R}{lp(lang, 'bugs')}"{' aria-current="page"' if key == 'bugs' else ''}>{T['b_nav_game']}</a>
     <a href="{R}{lp(lang, 'bprivacy')}"{' aria-current="page"' if key == 'bprivacy' else ''}>{T['b_nav_privacy']}</a>
     <a href="{R}{lp(lang, 'bsupport')}"{' aria-current="page"' if key == 'bsupport' else ''}>{T['b_nav_support']}</a>
   </nav>
@@ -244,7 +265,8 @@ def header(lang, key, R, T, solid=False):
 
 def footer(lang, R, T, key=""):
     if key in BUGS_KEYS:  # BUGS: только его страницы и почта
-        links = [f'<a href="{R}{lp(lang, "bprivacy")}">{T["b_name"]} · {T["b_nav_privacy"]}</a>',
+        links = [f'<a href="{R}{lp(lang, "bugs")}">{T["b_name"]}</a>',
+                 f'<a href="{R}{lp(lang, "bprivacy")}">{T["b_nav_privacy"]}</a>',
                  f'<a href="{R}{lp(lang, "bsupport")}">{T["b_nav_support"]}</a>',
                  mail_link(R, lang, sup="bsupport")]
     else:
@@ -305,6 +327,23 @@ def page_home(lang, R, T):
     <div class="game-phones" aria-hidden="true">
       <figure class="phone p1">{picture(R, 'shot2', '', '(max-width: 700px) 46vw, 300px')}</figure>
       <figure class="phone p2">{picture(R, 'shot3', '', '(max-width: 700px) 46vw, 300px')}</figure>
+    </div>
+  </div>
+</section>
+
+<section class="game game-bugs" data-scene="walnut" aria-labelledby="gb-h">
+  <div class="game-grid">
+    <div class="game-phones" aria-hidden="true">
+      <figure class="phone p1">{picture(R, 'bshot1', '', '(max-width: 700px) 46vw, 300px')}</figure>
+      <figure class="phone p2">{picture(R, 'bshot5', '', '(max-width: 700px) 46vw, 300px')}</figure>
+    </div>
+    <div class="game-copy">
+      <img class="game-icon" src="{R}assets/img/bugs_icon-160.webp" srcset="{R}assets/img/bugs_icon-320.webp 2x" alt="" width="80" height="80" loading="lazy">
+      <h2 id="gb-h" class="game-title" lang="en">BUGS</h2>
+      <p class="game-sub">{T['hb_sub']}</p>
+      <p>{T['hb_p']}</p>
+      <p class="stores">{T['hb_note']}</p>
+      <a class="btn" href="{R}{lp(lang, 'bugs')}" hreflang="en">{T['ch2_cta']}</a>
     </div>
   </div>
 </section>
@@ -398,6 +437,81 @@ def page_koselig(lang, R, T):
 </main>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {footer(lang, R, T)}"""
+
+
+def page_bugs(lang, R, T):
+    """Страница игры BUGS: Arcade Salon — по макету Nano Banana «C» (02.12.2026): ЭЛТ-монитор светит, как свеча; два режима;
+    кадры App Store; Кодекс боссов (вырезки настоящих карточек игры); что внутри; честно о рекламе. Только английский."""
+    modes = "".join(
+        f'<li class="b-mode"><figure class="b-crt">{picture(R, img, alt, "(max-width: 760px) 40vw, 260px")}</figure>'
+        f'<div><h3>{t}</h3><p>{d}</p></div></li>' for img, t, d, alt in T["b_modes"])
+    shots = "".join(
+        f'<li><figure class="phone">{picture(R, f"bshot{i+1}", alt, "(max-width: 700px) 62vw, 260px")}</figure></li>'
+        for i, alt in enumerate(T["b_shot_alts"]))
+    bosses = "".join(
+        f'<li><figure class="b-crt">{picture(R, f"bboss{i+1}", name, "(max-width: 600px) 92vw, 360px")}</figure></li>'
+        for i, name in enumerate(T["b_bosses"]))
+    feats = "".join(f'<li><span class="b-glyph" aria-hidden="true">{g}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for g, t, d in T["b_feats"])
+    lk = "".join(f'<li><a href="{R}{lp(lang, k)}">{n}</a></li>' for k, n in (("bprivacy", T["b_nav_privacy"]), ("bsupport", T["b_nav_support"])))
+    ld = {
+        "@context": "https://schema.org", "@type": "VideoGame", "name": T["b_name"],
+        "description": T["b_desc"], "gamePlatform": ["iOS", "iPadOS"], "genre": ["Shooter", "Arcade"],
+        "inLanguage": ["en"], "publisher": {"@type": "Organization", "name": "Coffee Beans Studio", "url": DOMAIN},
+        "url": f"{DOMAIN}/bugs/",
+    }
+    return f"""<body class="bugs">
+{header(lang, 'bugs', R, T)}
+<main id="main">
+<section class="hero b-hero" data-scene="night">
+  <div class="hero-img">{picture(R, 'bugs_hero', '', '100vw', eager=True, mobile=('bugs_hero_tel', '(max-width: 760px)'))}</div>
+  <div class="letterbox" aria-hidden="true"><i></i><i></i></div>
+  <div class="hero-text">
+    <img class="game-icon" src="{R}assets/img/bugs_icon-160.webp" srcset="{R}assets/img/bugs_icon-320.webp 2x" alt="" width="80" height="80">
+    <p class="kicker">{T['b_kicker']}</p>
+    <h1>{T['b_h1']} <span>{T['b_h1_sub']}</span></h1>
+    <p class="lead">{T['b_lead']}</p>
+    <p class="stores-note">{T['b_soon']}</p>
+  </div>
+</section>
+
+<section class="b-modes" data-scene="brown" aria-labelledby="m-h">
+  <h2 id="m-h">{T['b_modes_h']}</h2>
+  <ul>{modes}</ul>
+</section>
+
+<section class="k-shots b-shots" data-scene="walnut" aria-labelledby="s-h">
+  <h2 id="s-h" class="sr">{T['b_shots_h']}</h2>
+  <ul class="strip" tabindex="0" aria-label="{T['b_shots_h']}">{shots}</ul>
+</section>
+
+<section class="b-codex" data-scene="ember" aria-labelledby="c-h">
+  <div class="prose wide">
+    <h2 id="c-h">{T['b_codex_h']}</h2>
+    <p>{T['b_codex_p']}</p>
+  </div>
+  <ul class="b-bosses">{bosses}</ul>
+  <p class="b-codex-note">{T['b_codex_note']}</p>
+</section>
+
+<section class="k-feats b-feats" data-scene="linen-dark">
+  <div class="prose wide">
+    <h2>{T['b_feat_h']}</h2>
+    <ul class="feats">{feats}</ul>
+  </div>
+</section>
+
+<section class="k-ads" data-scene="night">
+  <div class="prose">
+    <h2>{T['b_ads_h']}</h2>
+    <p>{T['b_ads_p']}</p>
+    <p class="platforms">{T['b_platforms']}</p>
+    <h3>{T['b_links_h']}</h3>
+    <ul class="links">{lk}</ul>
+  </div>
+</section>
+</main>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{footer(lang, R, T, 'bugs')}"""
 
 
 def page_legal(lang, R, T, h1, sub, body, key, date_iso=DATE_ISO):
@@ -506,7 +620,9 @@ def build_pages():
     T = {**L["en"], **BUGS}
     for key, path in BUGS_PAGES.items():
         R = rel_root(path)
-        if key == "bprivacy":
+        if key == "bugs":
+            h = head("en", key, T["b_title"], T["b_desc"], R, path, og="og-bugs") + page_bugs("en", R, T)
+        elif key == "bprivacy":
             h = head("en", key, T["bp_title"], T["bp_desc"], R, path) + page_legal("en", R, T, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], key, date_iso=BUGS_DATE_ISO)
         else:
             h = head("en", key, T["bs_title"], T["bs_desc"], R, path) + page_bsupport("en", R, T)

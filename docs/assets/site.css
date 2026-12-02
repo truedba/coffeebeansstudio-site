@@ -372,6 +372,53 @@ p{margin:0 0 1em}
 .k-ads h3{font-size:1.6rem;margin:1.6em 0 .6em}
 .links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 24px}
 
+/* ── BUGS: Arcade Salon (макет Nano Banana «C», 02.12.2026): тот же сайт, акцент — тёплый янтарь ЭЛТ-люминофора ── */
+.bugs{--bg:#161d26;--phosphor:#f2b866;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.b-hero .hero-img img{object-position:28% 55%;transform-origin:30% 50%}
+.b-hero::after{background:linear-gradient(270deg,rgba(14,18,26,.9) 0%,rgba(14,18,26,.62) 34%,rgba(14,18,26,0) 58%),
+  linear-gradient(0deg,rgba(14,18,26,.55) 0%,rgba(14,18,26,0) 30%)}
+.b-hero .hero-text{left:auto;right:var(--gut);bottom:auto;top:50%;transform:translateY(-46%);max-width:min(34rem,44vw)}
+.b-hero .game-icon{width:72px;height:72px;border-radius:18px;margin-bottom:22px}
+.b-hero h1{font-size:clamp(4.4rem,10vw,9.6rem);line-height:.86;margin:0 0 .28em}
+.b-hero h1 span{display:block;font-size:.34em;line-height:1.1;color:var(--phosphor);letter-spacing:0;margin-top:.1em}
+.b-hero .lead{margin-bottom:.4em}
+.b-hero .game-icon,.b-hero .kicker{animation-delay:1.2s}.b-hero .stores-note{animation-delay:2.2s}
+@media (max-width:760px){
+  .b-hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .b-hero .hero-img{position:relative;inset:auto;aspect-ratio:1/1;height:auto}
+  .b-hero .hero-img::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:1;background:linear-gradient(0deg,#161d26,rgba(22,29,38,0))}
+  .b-hero .hero-img img{object-position:50% 40%}
+  .b-hero::after{display:none}
+  .b-hero .hero-text{position:relative;inset:auto;transform:none;max-width:none;margin-top:-56px;padding:0 var(--gut) 56px}
+}
+/* экран ЭЛТ: настоящий кадр игры в тонкой золотой рамке, неподвижные строки развёртки (без анимации) */
+.b-crt{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#050403;border:1px solid rgba(242,184,102,.5);
+  box-shadow:0 0 0 4px rgba(242,184,102,.06),0 24px 50px -24px rgba(0,0,0,.8)}
+.b-crt img{width:100%}
+.b-crt::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,rgba(0,0,0,0) 1px 3px),radial-gradient(120% 90% at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+.b-modes{background:var(--brown);padding:clamp(80px,14vh,150px) var(--gut) clamp(40px,7vh,80px)}
+.b-modes h2,.b-codex h2{font-size:clamp(2.4rem,5vw,4.2rem);text-align:center;margin-bottom:.8em}
+.b-modes ul{list-style:none;margin:0 auto;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(20px,3vw,36px)}
+.b-mode{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:22px;align-items:center;padding:18px;border:1px solid rgba(242,184,102,.4);border-radius:20px;background:rgba(18,12,9,.35)}
+.b-mode h3{font-size:2.1rem;margin-bottom:.3em}
+.b-mode p{margin:0;color:var(--linen-2)}
+@media (max-width:560px){.b-mode{grid-template-columns:1fr}}
+.b-shots{padding-top:0;background:linear-gradient(180deg,var(--brown),var(--walnut))}
+.b-shots .phone{background:#000;border-color:#000}
+.b-codex{background:linear-gradient(180deg,#120d0a,#0b0908 40%,#120d0a);padding:clamp(80px,14vh,150px) var(--gut)}
+.b-codex .prose{margin:0 auto;text-align:center}
+.b-codex .prose p{color:var(--linen-2)}
+.b-codex code,.k-ads code{font-family:var(--mono);color:var(--phosphor);font-size:.95em}
+.b-bosses{list-style:none;margin:2.4em auto 0;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px)}
+@media (max-width:600px){.b-bosses{grid-template-columns:1fr 1fr;gap:10px}.b-crt{border-radius:8px}}
+.b-codex-note{text-align:center;margin:2em 0 0;font:500 clamp(1.3rem,2.4vw,1.8rem)/1.3 var(--display);color:var(--phosphor)}
+.b-glyph{flex:none;min-width:2.6em;margin-top:.35em;font:600 1.05rem/1 var(--mono);color:var(--phosphor);text-shadow:0 0 10px rgba(242,184,102,.55)}
+.game-bugs{background:linear-gradient(180deg,#2c2119 0%,#1c1714 40%,#161d26 100%)}
+.game-bugs .game-icon{border-radius:20px}
+.game-bugs .phone{background:#000;border-color:#000}
+@media (max-width:860px){.game-bugs .game-copy{order:-1}}
+
 /* ── правовые и поддержка ── */
 .legal{--bg:var(--night)}
 .legal-main{padding:120px var(--gut) 100px;max-width:calc(44rem + 2*var(--gut));margin:0 auto}

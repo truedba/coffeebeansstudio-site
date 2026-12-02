@@ -25,6 +25,15 @@ style=/встроенных скриптов/голых адресов/внеш�
 - бонсай и логотип с пурпура: `bash ~/tooling/claude-rig/rig.sh prep_key.py <src> <out> [--no-crop]` (розовые лепестки сохраняются);
 - иконка и заставка игры: `game/assets/icon.png`, `nb/zs_fon_a.png` в репозитории игры;
 - кадры игры 1170×2084 (англ.): `SHOT_TOLKO=yazyki SHOT_YAZYKI=en … engine.sh run --resolution 1170x2532 --script tools/shot.gd` в папке `game/` репозитория игры.
+Сборка картинок пересобирает только недостающие webp/avif; исходник нужен, лишь если чего-то не хватает (копия без `src/img`, но с готовым `docs/` не падает).
+**BUGS: Arcade Salon** (`/bugs/`, `/bugs/privacy/`, `/bugs/support/` — только английский; тексты `BUGS` в `content.py`, шаблон `page_bugs`):
+- макет страницы — Nano Banana, вариант «C» из трёх (02.12.2026): `~/lotok/art/sait_bugs/maket/bugs_maket_{a,b,c}.png`, референс — один коллаж
+  «сайт + игра» `~/lotok/art/sait_bugs/ref/ref_collage.jpg`; учёт трат — `~/lotok/art/GEN-LEDGER.md`;
+- `bugs_hero.png` — кадр Nano Banana 4K `~/lotok/art/sait_bugs/maket/bugs_hero_crt.png` (на экране — настоящий босс #001 Hive Mother по вырезке из кадра магазина);
+  `bugs_hero_tel.png` — его вырезка `-crop 2900x3072+60+0`; `docs/assets/og-bugs.jpg` — он же 1200×630;
+- `bugs_icon.png` — `~/invaders/bugs/assets/app_icon.png`; `bshot1…6.png` — `~/invaders/build/store_media/screenshots_69/en-US/01…06.png`;
+- `bboss1…6.png` — карточки Кодекса из `05.png` того же каталога (434×292, без рамки; #001–#005, #010); `bmode_classic.png` — `01.png -crop 800x500+245+1545`,
+  `bmode_arena.png` — `03.png -crop 800x500+250+1140`. Тип «ascii» в `IMAGES` — мягче сжатие, чтобы тонкие символы не плыли.
 OG-картинки: `src/og.html` + `work/og.mjs` (Playwright, Chrome) → `docs/assets/og-*.jpg`.
 
 ## Языки
