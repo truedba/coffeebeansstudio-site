@@ -185,3 +185,10 @@ MENU_SLOTS, GIFT_DAY_IN_*; «три сохранения» — YACHEEK = 3 в ga
 - it: «come se fosse» → «che sembra posato»; «vale la vittoria» → «è una vittoria»; «in vernice» → «verniciati»; «Torna sempre» → «Il pezzo torna sempre»; «al ritorno» → «quando torni»; «senza.» → «senza video.»;
 - pl: «na swoim miejscu» → «na właściwym miejscu»; «zmienia się razem z materiałem» → «zależy od materiału».
 Машинная проверка редактора: во fr стоит U+00A0; в новых строках нет «бесплатно» и аналогов, «Lotok», Android и Google Play.
+
+## bprivacy_html · en — право на жалобу (раздел 9 «Your rights»)
+
+Владелец 02.12.2026: «Просто сообщи что он может пожаловаться в надзорный орган, зачем контакты?». Только политика BUGS; политика Koselig не тронута.
+
+- **en**: You also have the right to lodge a complaint with a supervisory authority — in Poland the <a href="https://uodo.gov.pl/en" rel="noopener">President of the Personal Data Protection Office (UODO)</a>, ul. Stanisława Moniuszki 1A, 00-014 Warszawa, Poland — or with the authority in the country where you live or work.  
+  → You also have the right to lodge a complaint with a data protection supervisory authority.

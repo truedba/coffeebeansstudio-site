@@ -2018,12 +2018,13 @@ L["it"] = dict(
 # ─────────────────────────────── BUGS: Arcade Salon (только английский) ───────────────────────────────
 # Вторая игра студии — com.dikur.bugs. Страницы /bugs/privacy/ и /bugs/support/ (их адреса стоят в App Store Connect).
 # Политика (02.12.2026, слова владельца: «не хватает того, что требует ст. 13 GDPR… Сделай для bugs») — по образцу политики Koselig
-# (основания по целям, сроки хранения, жалоба в UODO с адресом, почтовый адрес контролёра ADDRESS). Исходный черновик владельца —
+# (основания по целям, сроки хранения, право на жалобу в надзорный орган, почтовый адрес контролёра ADDRESS). Исходный черновик владельца —
 # ~/invaders/docs/выпуск/privacy-en.md (01.12.2026). Факты сверены со сборкой ~/invaders/bugs: export_presets.cfg — plugins/FirebaseAnalytics=false,
 # в ios/Podfile.lock Firebase нет, GoogleService-Info.plist нет → аналитики и Crashlytics в сборке нет, диагностика — только SDK AdMob;
 # scripts/store.gd — сохранение user://bugs.json и локальный журнал user://telemetry.jsonl (≤64 КБ, никуда не уходит);
 # scripts/ads_manager.gd — UMP → ATT → запуск SDK, initialize(child=false, рейтинг «T» на iOS); scripts/main.gd — кнопка PRIV только при
-# is_privacy_options_required(). Адрес UODO — uodo.gov.pl/en/p/contact (02.12.2026): ul. Stanisława Moniuszki 1A, 00-014 Warszawa.
+# is_privacy_options_required().
+# Жалоба — одной фразой, без названия органа, адреса и ссылок (владелец 02.12.2026: «Просто сообщи что он может пожаловаться в надзорный орган, зачем контакты?»).
 # Интерфейс игры английский, поэтому страницы только на английском: переключателя языков на них нет.
 BUGS_DATE_ISO = "2026-12-02"
 BUGS = dict(
@@ -2127,7 +2128,7 @@ BUGS = dict(
 <li><strong>withdraw your consent</strong> at any time, without affecting processing before the withdrawal (Art. 7(3)) — with the <code>PRIV</code> button or in iOS tracking settings (section 3).</li>
 </ul>
 <p>We do not hold game data on servers. To delete everything the game stores, delete the app. Because BUGS has no accounts, we usually cannot tell which advertising data belongs to you (Article 11 GDPR); requests about advertising data can be made to Google through the links in section 2. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month.</p>
-<p>You also have the right to lodge a complaint with a supervisory authority — in Poland the <a href="https://uodo.gov.pl/en" rel="noopener">President of the Personal Data Protection Office (UODO)</a>, ul. Stanisława Moniuszki 1A, 00-014 Warszawa, Poland — or with the authority in the country where you live or work.</p>
+<p>You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 
 <h2 id="website">10. This website</h2>
 <p>coffeebeansstudio.eu is a static website with no cookies, no analytics and no third-party fonts or scripts. How its hosting (GitHub Pages) and domain name service (Cloudflare) handle server logs is described in section 11 of the <a href="{R}koselig/privacy/#website">studio’s privacy policy</a>.</p>
