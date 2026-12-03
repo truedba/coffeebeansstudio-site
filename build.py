@@ -180,7 +180,7 @@ def poly_svg(i):
 LOGO_SVG = None
 
 # Koselig в App Store (вышел 23.11.2026). Ссылка без витрины: Apple сам ведёт в магазин страны посетителя.
-# В ЕС-27 игры пока нет (статус DSA-продавца на проверке) — главная говорит это прямо (hk_store_note).
+# С 03.12.2026 (1.0.15) игра доступна и в ЕС-27 (DSA активен); Android — в закрытом тесте, на сайте «скоро» (hk_store_note).
 KOSELIG_APP_STORE = "https://apps.apple.com/app/koselig/id6834856185"
 # Официальные значки «Download on the App Store» (Apple Marketing Tools, 02.12.2026) — src/badges/app-store-<язык>.svg,
 # файлы Apple без правок; ширина при высоте 40 — из viewBox каждого файла (французский шире).

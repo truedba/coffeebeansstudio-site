@@ -41,16 +41,16 @@ L["en"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["Up to three stars on every tray", "Hints only when you ask: check the tray, fix a near miss or place one piece", "Seven trays, three tables, five piece materials", "No banners and no pop-up ads"],
     hk_store_alt="Download on the App Store",
-    hk_store_note="iPhone and iPad · not yet available in EU countries",
+    hk_store_note="iPhone and iPad · Android coming soon",
     hn_h="New in Koselig",
-    hn_p="Version 1.0.14 brings the winter path with 24 levels, stars and a hint menu. Spend a day away, and a gift box waits on the map when you come back.",
+    hn_p="Version 1.0.15: the first 7 levels are open right away, then one new level opens every day — or the next one at once for a short video. The <em>Full version, no ads</em> opens the whole winter path straight away.",
     word_q="koselig",
     word_def="<em>Norwegian</em> — cozy, warm, pleasantly intimate. The feeling of a candle, a blanket and good company.",
     end_h="Say hello",
     end_p="Questions, ideas or a bug in one of our games? We read every letter.",
     # Koselig
     k_title="Koselig — a cozy wooden tray puzzle for iPhone and iPad",
-    k_desc="Koselig is a calm wooden tray puzzle for iPhone and iPad: 24 levels on a winter path, up to three stars on every tray and hints only when you ask. Out now on the App Store; not yet available in EU countries.",
+    k_desc="Koselig is a calm wooden tray puzzle for iPhone and iPad: 24 levels on a winter path, up to three stars on every tray and hints only when you ask. Out now on the App Store; Android coming soon.",
     k_eyebrow="A game by Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="A cozy wooden tray puzzle. Fit every piece into the tray and help a boy carry his little tree home.",
@@ -62,9 +62,10 @@ L["en"] = dict(
     ],
     k_feat_h="What is inside",
     k_feats=[
+        ("At your pace", "The first 7 levels are open right away. After that, one new level opens every day, or the next one opens at once for a short video. The <em>Full version, no ads</em> opens all levels and the finale straight away."),
         ("A winter path", "24 levels, from 4×4 trays to 8×8. At the end, the little tree waits by the fireplace with the ornaments you collected."),
         ("Stars", "Up to three stars on every tray. Checking whether the tray can still be filled never costs a star; the stronger hints cost one."),
-        ("A gift when you come back", "Spend a day away, and a gift box waits on the map: an ornament for the tree, a magic piece, a level rule, a mistake finder or a star charm. The game can remind you, but only if you allow it."),
+        ("A gift when you come back", "Spend a day away, and a gift box waits on the map: an ornament for the tree, a magic piece, a level rule, a mistake finder or a star charm. Open it with a short video, or without one in the <em>Full version, no ads</em>. The game can remind you, but only if you allow it."),
         ("Three tables", "Oak, linen and walnut — each with its own quiet life: a candle, steam over tea, lavender in the breeze."),
         ("Trays and pieces", "Trays in pine, walnut, stone, steel, brass, olive and cherry. Pieces in paint, wood, stone, metal and terrazzo — and the knock of the pieces changes with the material."),
         ("The cat", "Sit idle for a while and a cat’s paw may steal a piece from the table. It always comes back, and you can switch the cat off in Settings."),
@@ -72,7 +73,7 @@ L["en"] = dict(
         ("Seven languages", "English, Español, Deutsch, Français, Italiano, Polski and Русский."),
     ],
     k_ads_h="Fair about ads",
-    k_ads_p="No banners and no pop-up ads. A short video plays only when you ask for a hint or a gift and choose to watch it. One optional purchase, <em>No ads</em>, removes the videos: hints and gifts then come without them.",
+    k_ads_p="No banners and no pop-up ads. A short video plays only when you choose one: for a hint or the <em>Stuck?</em> check, to skip a level, for the gift of the day or to open the next level right away. One optional purchase, <em>Full version, no ads</em>, opens all levels and the finale at once and removes the videos.",
     k_shots_h="Screenshots",
     k_shot_alts=[
         "The winter map: a boy carries a fir tree along a snowy, lantern-lit path",
@@ -193,7 +194,7 @@ L["en"] = dict(
 <p>Data on your device stays there until you delete the app. The iCloud copy of your progress stays in your iCloud account. The Google Play Games copy stays in your Google account until you delete it. Analytics data and crash reports are kept only as long as needed to understand how the game is played and to fix errors, and are then deleted automatically, in accordance with Article 5(1)(e) GDPR. Data collected by Google for ads is kept according to Google’s policies. If you write to us, we keep your email only as long as needed to answer and solve your request.</p>
 
 <h2 id="rights">10. Your rights</h2>
-<p>You have the right to access, correct and delete your personal data, to restrict or object to processing, to data portability and to withdraw consent at any time. We do not hold game data on our servers. To delete your data, follow the steps on the <a href="{R}koselig/delete-data/">data deletion page</a> (in the game, <strong>Settings → Delete my data</strong> opens it): delete the app, delete the cloud copy in your Google Play Games profile, and on iPhone stop the iCloud copy in iOS Settings. In the game, <strong>Settings → Reset my statistics</strong> erases the statistics and unsent crash reports kept on your device, and new statistics are no longer tied to the old ones. Statistics already sent are not linked to you and are deleted automatically as described in section 9; you can also ask us by email to delete them, but since they are not linked to you, we usually cannot tell which data is yours (Article 11 GDPR). Requests about advertising data can be made to Google through the links above. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month. You also have the right to lodge a complaint with a supervisory authority — in Poland the <a href="https://uodo.gov.pl/" rel="noopener">President of the Personal Data Protection Office (UODO)</a> — or with the authority in your country.</p>
+<p>You have the right to access, correct and delete your personal data, to restrict or object to processing, to data portability and to withdraw consent at any time. These rights are set out in Articles 15 to 21 GDPR (the right to have your data deleted, the right to erasure, is in Article 17), and the right to withdraw consent is in Article 7(3) GDPR. We do not hold game data on our servers. To delete your data, follow the steps on the <a href="{R}koselig/delete-data/">data deletion page</a> (in the game, <strong>Settings → Delete my data</strong> opens it): delete the app, delete the cloud copy in your Google Play Games profile, and on iPhone stop the iCloud copy in iOS Settings. In the game, <strong>Settings → Reset my statistics</strong> erases the statistics and unsent crash reports kept on your device, and new statistics are no longer tied to the old ones. Statistics already sent are not linked to you and are deleted automatically as described in section 9; you can also ask us by email to delete them, but since they are not linked to you, we usually cannot tell which data is yours (Article 11 GDPR). Requests about advertising data can be made to Google through the links above. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month. You also have the right to lodge a complaint with a supervisory authority — in Poland the <a href="https://uodo.gov.pl/" rel="noopener">President of the Personal Data Protection Office (UODO)</a> — or with the authority in your country.</p>
 
 <h2 id="website">11. This website</h2>
 <p>coffeebeansstudio.eu is a static website. It uses <strong>no cookies, no analytics and no third-party fonts or scripts</strong>. It is hosted on <strong>GitHub Pages</strong> (GitHub, Inc.), and it reaches you through <strong>Cloudflare</strong>, which provides its domain name service and delivers its pages. These providers may process your IP address and technical request data in server logs for security and delivery. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a> and the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.</p>
@@ -335,15 +336,15 @@ L["ru"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["До трёх звёзд за каждый лоток", "Подсказки — только когда просишь: проверить лоток, поправить раскладку или поставить одну фигуру", "Семь лотков, три стола, пять материалов фигур", "Без баннеров и всплывающей рекламы"],
     hk_store_alt="Загрузите в App Store",
-    hk_store_note="iPhone и iPad · в странах ЕС пока недоступна",
+    hk_store_note="iPhone и iPad · Android — скоро",
     hn_h="Новое в Koselig",
-    hn_p="В версии 1.0.14 — зимняя тропа из 24 уровней, звёзды и меню подсказок. Пропусти день — и когда вернёшься, на карте будет ждать подарок.",
+    hn_p="В версии 1.0.15 первые 7 уровней открыты сразу, дальше каждый день открывается новый уровень — а следующий можно открыть сразу за короткий ролик. <em>«Полная версия без рекламы»</em> открывает всю зимнюю тропу сразу.",
     word_q="koselig",
     word_def="<em>норв.</em> — уютный, тёплый, душевный. Чувство свечи, пледа и хорошей компании.",
     end_h="Напиши нам",
     end_p="Вопрос, идея или ошибка в одной из наших игр? Мы читаем каждое письмо.",
     k_title="Koselig — уютная деревянная головоломка для iPhone и iPad",
-    k_desc="Koselig — спокойная головоломка с деревянным лотком для iPhone и iPad: 24 уровня на зимней тропе, до трёх звёзд за каждый лоток и подсказки, только когда просишь. Уже в App Store; в странах ЕС пока недоступна.",
+    k_desc="Koselig — спокойная головоломка с деревянным лотком для iPhone и iPad: 24 уровня на зимней тропе, до трёх звёзд за каждый лоток и подсказки, только когда просишь. Уже в App Store; Android — скоро.",
     k_eyebrow="Игра Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="Уютная деревянная головоломка. Уложи все фигуры в лоток и помоги мальчику донести ёлку домой.",
@@ -355,9 +356,10 @@ L["ru"] = dict(
     ],
     k_feat_h="Что внутри",
     k_feats=[
+        ("В своём темпе", "Первые 7 уровней открыты сразу. Дальше каждый день открывается один новый уровень, а следующий можно открыть сразу за короткий ролик. <em>«Полная версия без рекламы»</em> сразу открывает все уровни и финал."),
         ("Зимняя тропа", "24 уровня, от лотков 4×4 до 8×8. В конце ёлка ждёт у камина — с игрушками, собранными по пути."),
         ("Звёзды", "До трёх звёзд за каждый лоток. Проверка «Можно ли собрать?» звезду не отнимает никогда, подсказки посильнее отнимают одну."),
-        ("Подарок за возвращение", "Пропусти день — и на карте будет ждать коробка с подарком: игрушка на ёлку, волшебная фигура, правило уровня, поиск ошибки или оберег звезды. Игра может напомнить о подарке, но только если ты разрешишь."),
+        ("Подарок за возвращение", "Пропусти день — и на карте будет ждать коробка с подарком: игрушка на ёлку, волшебная фигура, правило уровня, поиск ошибки или оберег звезды. Открыть её можно за короткий ролик, а с покупкой <em>«Полная версия без рекламы»</em> — без него. Игра может напомнить о подарке, но только если ты разрешишь."),
         ("Три стола", "Дуб, лён и орех — у каждого своя тихая жизнь: горит свеча, пар над чаем, лаванда на ветру."),
         ("Лотки и фигуры", "Лотки из сосны, ореха, камня, стали, латуни, оливы и вишни. Фигуры — краска, дерево, камень, металл и терраццо, и у каждого материала свой стук."),
         ("Кот", "Если долго не трогать экран, кошачья лапа может утащить фигуру со стола. Фигура всегда возвращается, а кота можно выключить в Настройках."),
@@ -365,7 +367,7 @@ L["ru"] = dict(
         ("Семь языков", "Русский, English, Español, Deutsch, Français, Italiano и Polski."),
     ],
     k_ads_h="Честно о рекламе",
-    k_ads_p="Ни баннеров, ни всплывающей рекламы. Короткий ролик идёт, только когда ты просишь подсказку или подарок и соглашаешься его посмотреть. Одна необязательная покупка, <em>«Без рекламы»</em>, убирает ролики: подсказки и подарки тогда приходят без них.",
+    k_ads_p="Ни баннеров, ни всплывающей рекламы. Короткий ролик идёт, только когда ты сам его выбираешь: за подсказку или проверку <em>«Застрял?»</em>, за пропуск уровня, за подарок дня или чтобы сразу открыть следующий уровень. Одна необязательная покупка, <em>«Полная версия без рекламы»</em>, сразу открывает все уровни и финал и убирает ролики.",
     k_shots_h="Кадры из игры",
     k_shot_alts=[
         "Зимняя карта: мальчик несёт ёлку по заснеженной тропе с фонарями",
@@ -485,7 +487,7 @@ L["ru"] = dict(
 <p>Данные на устройстве хранятся, пока вы не удалите приложение. Копия прогресса в iCloud остаётся в вашем iCloud. Копия в Google Play Games остаётся в вашем аккаунте Google, пока вы её не удалите. Данные аналитики и отчёты о сбоях хранятся только столько, сколько нужно, чтобы понять, как играют в игру, и исправить ошибки, а затем удаляются автоматически — в соответствии со статьёй 5(1)(e) GDPR. Рекламные данные Google хранятся по правилам Google. Если вы нам написали, мы храним вашу почту, пока это нужно для ответа и решения вопроса.</p>
 
 <h2 id="rights">10. Ваши права</h2>
-<p>Вы вправе получить доступ к своим данным, исправить и удалить их, ограничить обработку или возразить против неё, получить данные в переносимом виде и в любой момент отозвать согласие. Игровых данных на наших серверах нет. Чтобы удалить свои данные, воспользуйтесь шагами на <a href="{R}ru/koselig/delete-data/">странице об удалении данных</a> (в игре её открывает пункт <strong>Настройки → Удалить мои данные</strong>): удалите приложение, удалите копию в профиле Google Play Games, а на iPhone остановите копирование в iCloud в настройках iOS. В игре пункт <strong>Настройки → Сбросить мою статистику</strong> стирает статистику и неотправленные отчёты о сбоях на устройстве, и новая статистика больше не связана с прежней. Уже отправленная статистика не связана с вами и удаляется автоматически, как описано в разделе 9; можно и попросить нас по почте удалить её, но раз она не связана с вами, мы, как правило, не можем понять, какие данные ваши (ст. 11 GDPR). Запросы о рекламных данных — к Google по ссылкам выше. Нам всегда можно написать: <a href="mailto:{EMAIL}">{EMAIL}</a>; мы отвечаем в течение месяца. Вы также вправе подать жалобу в надзорный орган — в Польше это <a href="https://uodo.gov.pl/" rel="noopener">Председатель Управления по защите персональных данных (UODO)</a> — или в орган своей страны.</p>
+<p>Вы вправе получить доступ к своим данным, исправить и удалить их, ограничить обработку или возразить против неё, получить данные в переносимом виде и в любой момент отозвать согласие. Эти права закреплены в ст. 15–21 GDPR (право на удаление данных — в ст. 17), а право отозвать согласие — в ст. 7(3) GDPR. Игровых данных на наших серверах нет. Чтобы удалить свои данные, воспользуйтесь шагами на <a href="{R}ru/koselig/delete-data/">странице об удалении данных</a> (в игре её открывает пункт <strong>Настройки → Удалить мои данные</strong>): удалите приложение, удалите копию в профиле Google Play Games, а на iPhone остановите копирование в iCloud в настройках iOS. В игре пункт <strong>Настройки → Сбросить мою статистику</strong> стирает статистику и неотправленные отчёты о сбоях на устройстве, и новая статистика больше не связана с прежней. Уже отправленная статистика не связана с вами и удаляется автоматически, как описано в разделе 9; можно и попросить нас по почте удалить её, но раз она не связана с вами, мы, как правило, не можем понять, какие данные ваши (ст. 11 GDPR). Запросы о рекламных данных — к Google по ссылкам выше. Нам всегда можно написать: <a href="mailto:{EMAIL}">{EMAIL}</a>; мы отвечаем в течение месяца. Вы также вправе подать жалобу в надзорный орган — в Польше это <a href="https://uodo.gov.pl/" rel="noopener">Председатель Управления по защите персональных данных (UODO)</a> — или в орган своей страны.</p>
 
 <h2 id="website">11. Этот сайт</h2>
 <p>coffeebeansstudio.eu — статический сайт. На нём <strong>нет cookie, аналитики, сторонних шрифтов и скриптов</strong>. Он размещён на <strong>GitHub Pages</strong> (GitHub, Inc.), а до вас он доходит через <strong>Cloudflare</strong>: эта компания обслуживает DNS домена и доставляет страницы. Эти провайдеры могут обрабатывать ваш IP-адрес и технические данные запросов в журналах серверов для безопасности и доставки. См. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">заявление GitHub о конфиденциальности</a> и <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">политику Cloudflare</a>.</p>
@@ -614,15 +616,15 @@ L["pl"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["Do trzech gwiazdek za każdą tackę", "Podpowiedzi tylko na prośbę: sprawdzić tackę, poprawić układ albo położyć jeden klocek", "Siedem tacek, trzy stoły, pięć materiałów klocków", "Bez banerów i wyskakujących reklam"],
     hk_store_alt="Pobierz w App Store",
-    hk_store_note="iPhone i iPad · w krajach UE jeszcze niedostępna",
+    hk_store_note="iPhone i iPad · Android już wkrótce",
     hn_h="Nowości w Koselig",
-    hn_p="Wersja 1.0.14 to zimowa ścieżka z 24 poziomami, gwiazdki i menu podpowiedzi. Zrób sobie dzień przerwy, a po powrocie na mapie będzie czekać prezent.",
+    hn_p="W wersji 1.0.15 pierwsze 7 poziomów jest otwartych od razu, potem każdego dnia otwiera się nowy poziom — albo następny od razu za krótki filmik. <em>Pełna wersja bez reklam</em> od razu otwiera całą zimową ścieżkę.",
     word_q="koselig",
     word_def="<em>norw.</em> — przytulny, ciepły, swojski. Uczucie świecy, koca i dobrego towarzystwa.",
     end_h="Napisz do nas",
     end_p="Pytanie, pomysł albo błąd w jednej z naszych gier? Czytamy każdą wiadomość.",
     k_title="Koselig — przytulna drewniana łamigłówka na iPhone’a i iPada",
-    k_desc="Koselig to spokojna łamigłówka z drewnianą tacką na iPhone’a i iPada: 24 poziomy na zimowej ścieżce, do trzech gwiazdek za każdą tackę i podpowiedzi tylko na prośbę. Już w App Store; w krajach UE jeszcze niedostępna.",
+    k_desc="Koselig to spokojna łamigłówka z drewnianą tacką na iPhone’a i iPada: 24 poziomy na zimowej ścieżce, do trzech gwiazdek za każdą tackę i podpowiedzi tylko na prośbę. Już w App Store; Android wkrótce.",
     k_eyebrow="Gra Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="Przytulna drewniana łamigłówka. Ułóż wszystkie klocki w tacce i pomóż chłopcu donieść choinkę do domu.",
@@ -634,9 +636,10 @@ L["pl"] = dict(
     ],
     k_feat_h="Co w środku",
     k_feats=[
+        ("W swoim tempie", "Pierwsze 7 poziomów jest otwartych od razu. Potem każdego dnia otwiera się jeden nowy poziom, a następny możesz otworzyć od razu za krótki filmik. <em>Pełna wersja bez reklam</em> od razu otwiera wszystkie poziomy i finał."),
         ("Zimowa ścieżka", "24 poziomy, od tacek 4×4 do 8×8. Na końcu choinka czeka przy kominku, ubrana w ozdoby zebrane po drodze."),
         ("Gwiazdki", "Do trzech gwiazdek za każdą tackę. Sprawdzenie, czy tackę da się jeszcze ułożyć, nigdy nie kosztuje gwiazdki; mocniejsze podpowiedzi kosztują jedną."),
-        ("Prezent po powrocie", "Zrób sobie dzień przerwy, a po powrocie na mapie będzie czekać pudełko z prezentem: ozdoba na choinkę, magiczny klocek, reguła poziomu, szukanie błędu albo amulet gwiazdki. Gra może ci o nim przypomnieć, ale tylko jeśli na to pozwolisz."),
+        ("Prezent po powrocie", "Zrób sobie dzień przerwy, a po powrocie na mapie będzie czekać pudełko z prezentem: ozdoba na choinkę, magiczny klocek, reguła poziomu, szukanie błędu albo amulet gwiazdki. Otworzysz je za krótki filmik, a po zakupie <em>Pełna wersja bez reklam</em> — bez filmiku. Gra może ci o tym przypomnieć, ale tylko jeśli na to pozwolisz."),
         ("Trzy stoły", "Dąb, len i orzech — każdy z własnym cichym życiem: płonie świeca, nad herbatą unosi się para, lawenda kołysze się na wietrze."),
         ("Tacki i klocki", "Tacki z sosny, orzecha, kamienia, stali, mosiądzu, oliwki i wiśni. Klocki: farba, drewno, kamień, metal i lastryko — a ich stukot zależy od materiału."),
         ("Kot", "Jeśli przez chwilę nie dotykasz ekranu, kocia łapa może podkraść klocek ze stołu. Klocek zawsze wraca, a kota można wyłączyć w Ustawieniach."),
@@ -644,7 +647,7 @@ L["pl"] = dict(
         ("Siedem języków", "Polski, English, Español, Deutsch, Français, Italiano i Русский."),
     ],
     k_ads_h="Uczciwie o reklamach",
-    k_ads_p="Bez banerów i wyskakujących reklam. Krótki filmik pojawia się tylko wtedy, gdy prosisz o podpowiedź lub prezent i zgadzasz się go obejrzeć. Jeden opcjonalny zakup, <em>Bez reklam</em>, usuwa filmiki: podpowiedzi i prezenty przychodzą wtedy bez nich.",
+    k_ads_p="Bez banerów i wyskakujących reklam. Krótki filmik pojawia się tylko wtedy, gdy sam go wybierzesz: za podpowiedź lub sprawdzenie <em>Impas?</em>, za pominięcie poziomu, za prezent dnia albo żeby od razu otworzyć następny poziom. Jeden opcjonalny zakup, <em>Pełna wersja bez reklam</em>, od razu otwiera wszystkie poziomy i finał oraz usuwa filmiki.",
     k_shots_h="Zrzuty ekranu",
     k_shot_alts=[
         "Zimowa mapa: chłopiec niesie choinkę zaśnieżoną ścieżką z latarniami",
@@ -764,7 +767,7 @@ L["pl"] = dict(
 <p>Dane na urządzeniu pozostają tam do usunięcia aplikacji. Kopia postępu w iCloud pozostaje na Twoim koncie iCloud. Kopia w Google Play Games pozostaje na Twoim koncie Google, dopóki jej nie usuniesz. Dane analityczne i raporty awarii są przechowywane tylko tak długo, jak to potrzebne, aby zrozumieć, jak gra jest używana, i naprawiać błędy, a następnie są automatycznie usuwane zgodnie z art. 5 ust. 1 lit. e RODO. Dane reklamowe zebrane przez Google są przechowywane zgodnie z zasadami Google. Jeśli do nas napiszesz, przechowujemy Twój e-mail tak długo, jak to potrzebne do odpowiedzi i rozwiązania sprawy.</p>
 
 <h2 id="rights">10. Twoje prawa</h2>
-<p>Masz prawo dostępu do swoich danych, ich sprostowania i usunięcia, ograniczenia przetwarzania, sprzeciwu, przenoszenia danych oraz wycofania zgody w dowolnym momencie. Nie przechowujemy danych gry na serwerach. Aby usunąć swoje dane, skorzystaj z kroków na <a href="{R}pl/koselig/delete-data/">stronie o usuwaniu danych</a> (w grze otwiera ją pozycja <strong>Ustawienia → Usuń moje dane</strong>): usuń aplikację, usuń kopię w profilu Google Play Games, a na iPhonie zatrzymaj kopiowanie do iCloud w ustawieniach iOS. W grze pozycja <strong>Ustawienia → Zresetuj moje statystyki</strong> usuwa statystyki i niewysłane raporty awarii zapisane na urządzeniu, a nowe statystyki nie są już powiązane z poprzednimi. Już wysłane statystyki nie są powiązane z Tobą i są usuwane automatycznie, jak opisano w sekcji 9; możesz też poprosić nas e-mailem o ich usunięcie, ale skoro nie są powiązane z Tobą, zwykle nie jesteśmy w stanie ustalić, które dane są Twoje (art. 11 RODO). Żądania dotyczące danych reklamowych kieruj do Google przez powyższe linki. Zawsze możesz napisać do nas: <a href="mailto:{EMAIL}">{EMAIL}</a>; odpowiadamy w ciągu miesiąca. Masz też prawo wnieść skargę do <a href="https://uodo.gov.pl/" rel="noopener">Prezesa Urzędu Ochrony Danych Osobowych (UODO)</a> lub do organu nadzorczego w swoim kraju.</p>
+<p>Masz prawo dostępu do swoich danych, ich sprostowania i usunięcia, ograniczenia przetwarzania, sprzeciwu, przenoszenia danych oraz wycofania zgody w dowolnym momencie. Prawa te określają art. 15–21 RODO (prawo do usunięcia danych — art. 17), a prawo do wycofania zgody — art. 7 ust. 3 RODO. Nie przechowujemy danych gry na serwerach. Aby usunąć swoje dane, skorzystaj z kroków na <a href="{R}pl/koselig/delete-data/">stronie o usuwaniu danych</a> (w grze otwiera ją pozycja <strong>Ustawienia → Usuń moje dane</strong>): usuń aplikację, usuń kopię w profilu Google Play Games, a na iPhonie zatrzymaj kopiowanie do iCloud w ustawieniach iOS. W grze pozycja <strong>Ustawienia → Zresetuj moje statystyki</strong> usuwa statystyki i niewysłane raporty awarii zapisane na urządzeniu, a nowe statystyki nie są już powiązane z poprzednimi. Już wysłane statystyki nie są powiązane z Tobą i są usuwane automatycznie, jak opisano w sekcji 9; możesz też poprosić nas e-mailem o ich usunięcie, ale skoro nie są powiązane z Tobą, zwykle nie jesteśmy w stanie ustalić, które dane są Twoje (art. 11 RODO). Żądania dotyczące danych reklamowych kieruj do Google przez powyższe linki. Zawsze możesz napisać do nas: <a href="mailto:{EMAIL}">{EMAIL}</a>; odpowiadamy w ciągu miesiąca. Masz też prawo wnieść skargę do <a href="https://uodo.gov.pl/" rel="noopener">Prezesa Urzędu Ochrony Danych Osobowych (UODO)</a> lub do organu nadzorczego w swoim kraju.</p>
 
 <h2 id="website">11. Ta strona</h2>
 <p>coffeebeansstudio.eu to strona statyczna. Nie używa <strong>plików cookie, analityki ani zewnętrznych czcionek i skryptów</strong>. Jest hostowana w <strong>GitHub Pages</strong> (GitHub, Inc.), a do Ciebie trafia przez <strong>Cloudflare</strong>, który obsługuje DNS domeny i dostarcza strony. Ci dostawcy mogą przetwarzać Twój adres IP i dane techniczne żądań w logach serwerów w celach bezpieczeństwa i dostarczania strony. Zobacz <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">oświadczenie GitHub o prywatności</a> i <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">politykę prywatności Cloudflare</a>.</p>
@@ -894,16 +897,16 @@ L["es"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["Hasta tres estrellas en cada bandeja", "Pistas solo cuando las pides: comprobar la bandeja, arreglar una disposición casi correcta o colocar una pieza", "Siete bandejas, tres mesas, cinco materiales de piezas", "Sin banners ni anuncios emergentes"],
     hk_store_alt="Consíguelo en el App Store",
-    hk_store_note="iPhone y iPad · aún no disponible en los países de la UE",
+    hk_store_note="iPhone y iPad · Android, próximamente",
     hn_h="Novedades de Koselig",
-    hn_p="La versión 1.0.14 trae el camino invernal con 24 niveles, estrellas y un menú de pistas. Si pasas un día fuera, al volver te espera un regalo en el mapa.",
+    hn_p="En la versión 1.0.15, los 7 primeros niveles están abiertos desde el principio; después se abre un nivel nuevo cada día, o el siguiente al momento con un video corto. La <em>Versión completa sin anuncios</em> abre de inmediato todo el camino invernal.",
     word_q="koselig",
     word_def="<em>noruego</em> — acogedor, cálido, entrañable. La sensación de una vela, una manta y buena compañía.",
     end_h="Escríbenos",
     end_p="¿Preguntas, ideas o un fallo en alguno de nuestros juegos? Leemos todos los mensajes.",
     # Koselig
     k_title="Koselig — un acogedor rompecabezas con bandeja de madera para iPhone y iPad",
-    k_desc="Koselig es un rompecabezas tranquilo con bandeja de madera para iPhone y iPad: 24 niveles en un camino invernal, hasta tres estrellas en cada bandeja y pistas solo cuando las pides. Ya en el App Store; aún no disponible en los países de la UE.",
+    k_desc="Koselig es un rompecabezas tranquilo con bandeja de madera para iPhone y iPad: 24 niveles en un camino invernal, hasta tres estrellas en cada bandeja y pistas solo cuando las pides. Ya en el App Store; Android, próximamente.",
     k_eyebrow="Un juego de Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="Un acogedor rompecabezas con bandeja de madera. Encaja todas las piezas en la bandeja y ayuda a un niño a llevar su arbolito a casa.",
@@ -915,9 +918,10 @@ L["es"] = dict(
     ],
     k_feat_h="Qué hay dentro",
     k_feats=[
+        ("A tu ritmo", "Los 7 primeros niveles están abiertos desde el principio. Después se abre un nivel nuevo cada día, o el siguiente al momento con un video corto. La <em>Versión completa sin anuncios</em> abre de inmediato todos los niveles y el final."),
         ("Un camino invernal", "24 niveles, de bandejas de 4×4 a 8×8. Al final, el arbolito te espera junto a la chimenea con los adornos que has reunido."),
         ("Estrellas", "Hasta tres estrellas en cada bandeja. Comprobar si la bandeja aún tiene solución nunca cuesta una estrella; las pistas más potentes cuestan una."),
-        ("Un regalo a tu vuelta", "Pasa un día fuera y, al volver, te espera una caja de regalo en el mapa: un adorno para el árbol, una pieza mágica, una regla del nivel, un buscaerrores o un amuleto estrella. El juego puede avisarte, pero solo si se lo permites."),
+        ("Un regalo a tu vuelta", "Pasa un día fuera y, al volver, te espera una caja de regalo en el mapa: un adorno para el árbol, una pieza mágica, una regla del nivel, un buscaerrores o un amuleto estrella. Se abre con un video corto, o sin él con la <em>Versión completa sin anuncios</em>. El juego puede avisarte, pero solo si se lo permites."),
         ("Tres mesas", "Roble, lino y nogal, cada una con su propia vida tranquila: una vela, el vapor sobre el té, lavanda mecida por la brisa."),
         ("Bandejas y piezas", "Bandejas de pino, nogal, piedra, acero, latón, olivo y cerezo. Piezas pintadas, de madera, piedra, metal y terrazo, y su sonido cambia según el material."),
         ("El gato", "Si dejas el juego quieto un rato, una pata de gato puede llevarse una pieza de la mesa. Siempre la devuelve, y puedes desactivar el gato en Ajustes."),
@@ -925,7 +929,7 @@ L["es"] = dict(
         ("Siete idiomas", "Español, English, Deutsch, Français, Italiano, Polski y Русский."),
     ],
     k_ads_h="Juego limpio con los anuncios",
-    k_ads_p="Ni banners ni anuncios emergentes. Un video corto solo se reproduce cuando pides una pista o un regalo y decides verlo. Una compra opcional, <em>Sin anuncios</em>, quita los videos: las pistas y los regalos llegan entonces sin ellos.",
+    k_ads_p="Ni banners ni anuncios emergentes. Un video corto solo se reproduce cuando tú lo eliges: para una pista o la comprobación <em>¿Atascado?</em>, para saltar un nivel, para el regalo del día o para abrir ya el siguiente nivel. Una compra opcional, <em>Versión completa sin anuncios</em>, abre de inmediato todos los niveles y el final y quita los videos.",
     k_shots_h="Capturas de pantalla",
     k_shot_alts=[
         "El mapa de invierno: un niño lleva un abeto por un camino nevado con faroles",
@@ -1047,7 +1051,7 @@ L["es"] = dict(
 <p>Los datos de tu dispositivo permanecen allí hasta que eliminas la aplicación. La copia del progreso en iCloud permanece en tu cuenta de iCloud. La copia en Google Play Games permanece en tu cuenta de Google hasta que la elimines. Los datos de analítica y los informes de fallos se conservan solo el tiempo necesario para entender cómo se juega y corregir errores, y después se borran automáticamente, de conformidad con el artículo 5.1.e) del RGPD. Los datos publicitarios recopilados por Google se conservan según las políticas de Google. Si nos escribes, conservamos tu correo electrónico solo el tiempo necesario para responderte y resolver tu solicitud.</p>
 
 <h2 id="rights">10. Tus derechos</h2>
-<p>Tienes derecho a acceder a tus datos personales, rectificarlos y suprimirlos, a limitar su tratamiento u oponerte a él, a la portabilidad de los datos y a retirar tu consentimiento en cualquier momento. No guardamos datos del juego en nuestros servidores. Para borrar tus datos, sigue los pasos de la <a href="{R}es/koselig/delete-data/">página sobre la eliminación de datos</a> (en el juego la abre <strong>Ajustes → Borrar mis datos</strong>): elimina la aplicación, borra la copia en tu perfil de Google Play Games y, en iPhone, detén la copia en iCloud en los ajustes de iOS. En el juego, <strong>Ajustes → Restablecer mis estadísticas</strong> borra las estadísticas y los informes de fallos sin enviar guardados en tu dispositivo, y las nuevas estadísticas ya no se vinculan con las anteriores. Las estadísticas ya enviadas no están vinculadas a ti y se eliminan automáticamente como se describe en la sección 9; también puedes pedirnos por correo que las eliminemos, aunque, como no están vinculadas a ti, normalmente no podemos saber qué datos son tuyos (artículo 11 del RGPD). Las solicitudes sobre datos publicitarios pueden dirigirse a Google a través de los enlaces anteriores. Siempre puedes escribirnos a <a href="mailto:{EMAIL}">{EMAIL}</a>; respondemos en el plazo de un mes. También tienes derecho a presentar una reclamación ante una autoridad de control —en Polonia, el <a href="https://uodo.gov.pl/" rel="noopener">Presidente de la Oficina de Protección de Datos Personales (UODO)</a>— o ante la autoridad de tu país.</p>
+<p>Tienes derecho a acceder a tus datos personales, rectificarlos y suprimirlos, a limitar su tratamiento u oponerte a él, a la portabilidad de los datos y a retirar tu consentimiento en cualquier momento. Estos derechos figuran en los artículos 15 a 21 del RGPD (el derecho de supresión de tus datos, en el artículo 17), y el derecho a retirar el consentimiento, en el artículo 7.3 del RGPD. No guardamos datos del juego en nuestros servidores. Para borrar tus datos, sigue los pasos de la <a href="{R}es/koselig/delete-data/">página sobre la eliminación de datos</a> (en el juego la abre <strong>Ajustes → Borrar mis datos</strong>): elimina la aplicación, borra la copia en tu perfil de Google Play Games y, en iPhone, detén la copia en iCloud en los ajustes de iOS. En el juego, <strong>Ajustes → Restablecer mis estadísticas</strong> borra las estadísticas y los informes de fallos sin enviar guardados en tu dispositivo, y las nuevas estadísticas ya no se vinculan con las anteriores. Las estadísticas ya enviadas no están vinculadas a ti y se eliminan automáticamente como se describe en la sección 9; también puedes pedirnos por correo que las eliminemos, aunque, como no están vinculadas a ti, normalmente no podemos saber qué datos son tuyos (artículo 11 del RGPD). Las solicitudes sobre datos publicitarios pueden dirigirse a Google a través de los enlaces anteriores. Siempre puedes escribirnos a <a href="mailto:{EMAIL}">{EMAIL}</a>; respondemos en el plazo de un mes. También tienes derecho a presentar una reclamación ante una autoridad de control —en Polonia, el <a href="https://uodo.gov.pl/" rel="noopener">Presidente de la Oficina de Protección de Datos Personales (UODO)</a>— o ante la autoridad de tu país.</p>
 
 <h2 id="website">11. Este sitio web</h2>
 <p>coffeebeansstudio.eu es un sitio web estático. No usa <strong>cookies, analítica ni fuentes o scripts de terceros</strong>. Está alojado en <strong>GitHub Pages</strong> (GitHub, Inc.), y te llega a través de <strong>Cloudflare</strong>, que presta el servicio de nombres de dominio y entrega las páginas. Estos proveedores pueden tratar tu dirección IP y datos técnicos de las solicitudes en los registros de sus servidores, por motivos de seguridad y para servir el sitio. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Declaración de privacidad de GitHub</a> y la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Política de privacidad de Cloudflare</a>.</p>
@@ -1191,16 +1195,16 @@ L["de"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["Bis zu drei Sterne für jeden Rahmen", "Tipps nur, wenn du fragst: Rahmen prüfen, eine fast richtige Anordnung korrigieren oder ein Teil legen", "Sieben Rahmen, drei Tische, fünf Materialien für die Teile", "Keine Banner und keine Pop-up-Werbung"],
     hk_store_alt="Laden im App Store",
-    hk_store_note="iPhone und iPad · in EU-Ländern noch nicht erhältlich",
+    hk_store_note="iPhone und iPad · Android folgt bald",
     hn_h="Neu in Koselig",
-    hn_p="Version 1.0.14 bringt den Winterweg mit 24 Levels, Sterne und ein Tipp-Menü. Bleibst du einen Tag weg, wartet bei deiner Rückkehr ein Geschenk auf der Karte.",
+    hn_p="In Version 1.0.15 sind die ersten 7 Level sofort offen, danach öffnet sich jeden Tag ein neues Level – oder das nächste sofort mit einem kurzen Video. Die <em>Vollversion ohne Werbung</em> öffnet sofort den ganzen Winterweg.",
     word_q="koselig",
     word_def="<em>Norwegisch</em> – gemütlich, warm, angenehm vertraut. Das Gefühl von Kerzenlicht, einer Wolldecke und guter Gesellschaft.",
     end_h="Schreib uns",
     end_p="Fragen, Ideen oder ein Fehler in einem unserer Spiele? Wir lesen jede Nachricht.",
     # Koselig
     k_title="Koselig – ein gemütliches Legespiel im Holzrahmen für iPhone und iPad",
-    k_desc="Koselig ist ein ruhiges Legespiel im Holzrahmen für iPhone und iPad: 24 Level auf einem Winterweg, bis zu drei Sterne für jeden Rahmen und Tipps nur, wenn du danach fragst. Jetzt im App Store; in EU-Ländern noch nicht erhältlich.",
+    k_desc="Koselig ist ein ruhiges Legespiel im Holzrahmen für iPhone und iPad: 24 Level auf einem Winterweg, bis zu drei Sterne für jeden Rahmen und Tipps nur, wenn du danach fragst. Jetzt im App Store; Android folgt bald.",
     k_eyebrow="Ein Spiel von Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="Ein gemütliches Legespiel im Holzrahmen. Lege jedes Teil in den Rahmen und hilf einem Jungen, seinen kleinen Baum nach Hause zu tragen.",
@@ -1212,9 +1216,10 @@ L["de"] = dict(
     ],
     k_feat_h="Was drinsteckt",
     k_feats=[
+        ("In deinem Tempo", "Die ersten 7 Level sind sofort offen. Danach öffnet sich jeden Tag ein neues Level, oder du öffnest das nächste sofort mit einem kurzen Video. Die <em>Vollversion ohne Werbung</em> öffnet sofort alle Level und das Finale."),
         ("Ein Winterweg", "24 Level, von 4×4-Rahmen bis zu 8×8. Am Ende wartet der kleine Baum am Kamin – mit dem Schmuck, den du gesammelt hast."),
         ("Sterne", "Bis zu drei Sterne für jeden Rahmen. Zu prüfen, ob der Rahmen noch lösbar ist, kostet nie einen Stern; die stärkeren Tipps kosten einen."),
-        ("Ein Geschenk, wenn du zurückkommst", "Bleib einen Tag weg, und bei deiner Rückkehr wartet auf der Karte eine Geschenkbox: Schmuck für den Baum, ein magisches Teil, eine Levelregel, die Fehlersuche oder ein Sternamulett. Das Spiel kann dich erinnern, aber nur, wenn du es erlaubst."),
+        ("Ein Geschenk, wenn du zurückkommst", "Bleib einen Tag weg, und bei deiner Rückkehr wartet auf der Karte eine Geschenkbox: Schmuck für den Baum, ein magisches Teil, eine Levelregel, die Fehlersuche oder ein Sternamulett. Du öffnest sie mit einem kurzen Video, mit der <em>Vollversion ohne Werbung</em> ganz ohne. Das Spiel kann dich daran erinnern, aber nur, wenn du es erlaubst."),
         ("Drei Tische", "Eiche, Leinen und Nuss – auf jedem regt sich leise etwas: eine Kerze, Dampf über dem Tee, Lavendel im Wind."),
         ("Rahmen und Teile", "Rahmen aus Kiefer, Nuss, Stein, Stahl, Messing, Olive und Kirsche. Teile in Lack, Holz, Stein, Metall und Terrazzo – und ihr Klacken klingt je nach Material anders."),
         ("Die Katze", "Lässt du das Spiel eine Weile liegen, stibitzt vielleicht eine Katzenpfote ein Teil vom Tisch. Es kommt immer zurück, und die Katze lässt sich in den Einstellungen abschalten."),
@@ -1222,7 +1227,7 @@ L["de"] = dict(
         ("Sieben Sprachen", "Deutsch, English, Español, Français, Italiano, Polski und Русский."),
     ],
     k_ads_h="Fair in Sachen Werbung",
-    k_ads_p="Keine Banner und keine Pop-up-Werbung. Ein kurzes Video läuft nur, wenn du um einen Tipp oder ein Geschenk bittest und dich dafür entscheidest, es anzusehen. Ein optionaler Kauf, <em>Werbefrei</em>, entfernt die Videos: Tipps und Geschenke gibt es dann ohne sie.",
+    k_ads_p="Keine Banner und keine Pop-up-Werbung. Ein kurzes Video läuft nur, wenn du es selbst wählst: für einen Tipp oder die Prüfung mit <em>Verrannt?</em>, um ein Level zu überspringen, für das Geschenk des Tages oder um das nächste Level sofort zu öffnen. Ein optionaler Kauf, <em>Vollversion ohne Werbung</em>, öffnet sofort alle Level und das Finale und entfernt die Videos.",
     k_shots_h="Screenshots",
     k_shot_alts=[
         "Die Winterkarte: Ein Junge trägt einen Tannenbaum über einen verschneiten Weg mit Laternen",
@@ -1344,7 +1349,7 @@ L["de"] = dict(
 <p>Daten auf deinem Gerät bleiben dort, bis du die App löschst. Die iCloud-Kopie deines Fortschritts bleibt in deinem iCloud. Die Kopie in Google Play Games bleibt in deinem Google-Konto, bis du sie löschst. Analysedaten und Absturzberichte werden nur so lange aufbewahrt, wie es nötig ist, um zu verstehen, wie das Spiel gespielt wird, und Fehler zu beheben, und danach automatisch gelöscht – gemäß Art. 5 Abs. 1 lit. e DSGVO. Von Google für Werbung erhobene Daten werden nach den Richtlinien von Google aufbewahrt. Wenn du uns schreibst, bewahren wir deine E-Mail nur so lange auf, wie es nötig ist, um dir zu antworten und dein Anliegen zu klären.</p>
 
 <h2 id="rights">10. Deine Rechte</h2>
-<p>Du hast das Recht auf Auskunft über deine personenbezogenen Daten, auf ihre Berichtigung und Löschung, auf Einschränkung der Verarbeitung und Widerspruch gegen sie, auf Datenübertragbarkeit sowie das Recht, deine Einwilligung jederzeit zu widerrufen. Wir speichern keine Spieldaten auf unseren Servern. Um deine Daten zu löschen, folge den Schritten auf der <a href="{R}de/koselig/delete-data/">Seite zum Löschen von Daten</a> (im Spiel öffnet sie <strong>Einstellungen → Meine Daten löschen</strong>): Lösche die App, lösche die Kopie in deinem Google-Play-Games-Profil und beende auf dem iPhone das Kopieren in iCloud in den iOS-Einstellungen. Im Spiel löscht <strong>Einstellungen → Meine Statistik zurücksetzen</strong> die Statistik und noch nicht gesendete Absturzberichte auf deinem Gerät; neue Statistik ist danach nicht mehr mit der bisherigen verknüpft. Bereits gesendete Statistik ist nicht mit dir verknüpft und wird automatisch gelöscht, wie in Abschnitt 9 beschrieben; du kannst uns auch per E-Mail bitten, sie zu löschen, doch da sie nicht mit dir verknüpft ist, können wir in der Regel nicht erkennen, welche Daten deine sind (Art. 11 DSGVO). Anfragen zu Werbedaten kannst du über die oben genannten Links an Google richten. Du kannst uns jederzeit unter <a href="mailto:{EMAIL}">{EMAIL}</a> schreiben; wir antworten innerhalb eines Monats. Außerdem hast du das Recht, dich bei einer Aufsichtsbehörde zu beschweren – in Polen beim <a href="https://uodo.gov.pl/" rel="noopener">Präsidenten des Amtes für den Schutz personenbezogener Daten (UODO)</a> – oder bei der Behörde in deinem Land.</p>
+<p>Du hast das Recht auf Auskunft über deine personenbezogenen Daten, auf ihre Berichtigung und Löschung, auf Einschränkung der Verarbeitung und Widerspruch gegen sie, auf Datenübertragbarkeit sowie das Recht, deine Einwilligung jederzeit zu widerrufen. Diese Rechte ergeben sich aus Art. 15 bis 21 DSGVO (das Recht auf Löschung deiner Daten aus Art. 17); das Recht auf Widerruf der Einwilligung ergibt sich aus Art. 7 Abs. 3 DSGVO. Wir speichern keine Spieldaten auf unseren Servern. Um deine Daten zu löschen, folge den Schritten auf der <a href="{R}de/koselig/delete-data/">Seite zum Löschen von Daten</a> (im Spiel öffnet sie <strong>Einstellungen → Meine Daten löschen</strong>): Lösche die App, lösche die Kopie in deinem Google-Play-Games-Profil und beende auf dem iPhone das Kopieren in iCloud in den iOS-Einstellungen. Im Spiel löscht <strong>Einstellungen → Meine Statistik zurücksetzen</strong> die Statistik und noch nicht gesendete Absturzberichte auf deinem Gerät; neue Statistik ist danach nicht mehr mit der bisherigen verknüpft. Bereits gesendete Statistik ist nicht mit dir verknüpft und wird automatisch gelöscht, wie in Abschnitt 9 beschrieben; du kannst uns auch per E-Mail bitten, sie zu löschen, doch da sie nicht mit dir verknüpft ist, können wir in der Regel nicht erkennen, welche Daten deine sind (Art. 11 DSGVO). Anfragen zu Werbedaten kannst du über die oben genannten Links an Google richten. Du kannst uns jederzeit unter <a href="mailto:{EMAIL}">{EMAIL}</a> schreiben; wir antworten innerhalb eines Monats. Außerdem hast du das Recht, dich bei einer Aufsichtsbehörde zu beschweren – in Polen beim <a href="https://uodo.gov.pl/" rel="noopener">Präsidenten des Amtes für den Schutz personenbezogener Daten (UODO)</a> – oder bei der Behörde in deinem Land.</p>
 
 <h2 id="website">11. Diese Website</h2>
 <p>coffeebeansstudio.eu ist eine statische Website. Sie verwendet <strong>keine Cookies, keine Analysedienste und keine Schriften oder Skripte von Dritten</strong>. Sie wird bei <strong>GitHub Pages</strong> (GitHub, Inc.) gehostet und erreicht dich über <strong>Cloudflare</strong>, das den DNS-Dienst der Domain bereitstellt und die Seiten ausliefert. Diese Anbieter können deine IP-Adresse und technische Daten deiner Anfragen zu Sicherheits- und Auslieferungszwecken in Serverprotokollen verarbeiten. Siehe die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a> und die <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Datenschutzrichtlinie von Cloudflare</a>.</p>
@@ -1488,16 +1493,16 @@ L["fr"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["Jusqu’à trois étoiles par plateau", "Des indices seulement quand vous les demandez : vérifier le plateau, corriger une disposition presque juste ou poser une pièce", "Sept plateaux, trois tables, cinq matières de pièces", "Pas de bannières ni de pubs en pop-up"],
     hk_store_alt="Télécharger dans l’App Store",
-    hk_store_note="iPhone et iPad · pas encore disponible dans les pays de l’UE",
+    hk_store_note="iPhone et iPad · Android bientôt",
     hn_h="Du nouveau dans Koselig",
-    hn_p="La version 1.0.14 apporte le chemin d’hiver de 24 niveaux, les étoiles et un menu d’indices. Absentez-vous une journée : à votre retour, un cadeau vous attend sur la carte.",
+    hn_p="Dans la version 1.0.15, les 7 premiers niveaux sont ouverts tout de suite, puis un nouveau niveau s’ouvre chaque jour — ou le suivant aussitôt avec une courte vidéo. La <em>Version complète sans pub</em> ouvre d’emblée tout le chemin d’hiver.",
     word_q="koselig",
     word_def="<em>norvégien</em> — douillet, chaleureux, d’une intimité agréable. Ce que l’on ressent près d’une bougie, sous un plaid, en bonne compagnie.",
     end_h="Un petit mot ?",
     end_p="Une question, une idée, un bug dans l’un de nos jeux ? Nous lisons chaque message.",
     # Koselig
     k_title="Koselig — un casse-tête douillet sur plateau de bois pour iPhone et iPad",
-    k_desc="Koselig est un casse-tête paisible sur plateau de bois pour iPhone et iPad : 24 niveaux sur un chemin d’hiver, jusqu’à trois étoiles par plateau et des indices seulement quand vous les demandez. Disponible sur l’App Store ; pas encore dans les pays de l’UE.",
+    k_desc="Koselig est un casse-tête paisible sur plateau de bois pour iPhone et iPad : 24 niveaux sur un chemin d’hiver, jusqu’à trois étoiles par plateau et des indices seulement quand vous les demandez. Disponible sur l’App Store ; Android bientôt.",
     k_eyebrow="Un jeu de Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="Un casse-tête douillet sur plateau de bois. Placez toutes les pièces sur le plateau et aidez un garçon à rapporter son petit sapin à la maison.",
@@ -1509,9 +1514,10 @@ L["fr"] = dict(
     ],
     k_feat_h="Ce que vous y trouverez",
     k_feats=[
+        ("À votre rythme", "Les 7 premiers niveaux sont ouverts tout de suite. Ensuite, un nouveau niveau s’ouvre chaque jour, ou le suivant s’ouvre aussitôt avec une courte vidéo. La <em>Version complète sans pub</em> ouvre d’emblée tous les niveaux et la finale."),
         ("Un chemin d’hiver", "24 niveaux, des plateaux 4×4 jusqu’au 8×8. À la fin, le petit sapin vous attend près de la cheminée, paré des décorations que vous avez gagnées."),
         ("Des étoiles", "Jusqu’à trois étoiles par plateau. Vérifier si le plateau peut encore être rempli ne coûte jamais d’étoile ; les indices plus forts en coûtent une."),
-        ("Un cadeau à votre retour", "Absentez-vous une journée : à votre retour, une boîte cadeau vous attend sur la carte — une décoration pour le sapin, une pièce magique, une règle du niveau, la chasse à l’erreur ou un talisman d’étoile. Le jeu peut vous le rappeler, mais seulement si vous l’y autorisez."),
+        ("Un cadeau à votre retour", "Absentez-vous une journée : à votre retour, une boîte cadeau vous attend sur la carte — une décoration pour le sapin, une pièce magique, une règle du niveau, la chasse à l’erreur ou un talisman d’étoile. Elle s’ouvre avec une courte vidéo, ou sans vidéo avec la <em>Version complète sans pub</em>. Le jeu peut vous le rappeler, mais seulement si vous l’y autorisez."),
         ("Trois tables", "Chêne, lin et noyer — chacune avec sa petite vie tranquille : une bougie, le thé qui fume, la lavande dans la brise."),
         ("Plateaux et pièces", "Plateaux en pin, noyer, pierre, acier, laiton, olivier et cerisier. Pièces peintes, en bois, pierre, métal et terrazzo — et leur son change selon la matière."),
         ("Le chat", "Laissez le jeu un moment sans y toucher, et une patte de chat risque de chiper une pièce sur la table. Elle revient toujours, et vous pouvez désactiver le chat dans les Réglages."),
@@ -1519,7 +1525,7 @@ L["fr"] = dict(
         ("Sept langues", "Français, English, Español, Deutsch, Italiano, Polski et Русский."),
     ],
     k_ads_h="Franc jeu sur la pub",
-    k_ads_p="Ni bannière ni publicité qui surgit à l’écran. Une courte vidéo n’est diffusée que si vous demandez un indice ou un cadeau et choisissez de la regarder. Un seul achat facultatif, <em>Sans pub</em>, supprime les vidéos : indices et cadeaux arrivent alors sans elles.",
+    k_ads_p="Ni bannière ni publicité qui surgit à l’écran. Une courte vidéo n’est diffusée que si vous la choisissez : pour un indice ou la vérification <em>Sans issue ?</em>, pour passer un niveau, pour le cadeau du jour ou pour ouvrir tout de suite le niveau suivant. Un seul achat facultatif, <em>Version complète sans pub</em>, ouvre d’emblée tous les niveaux et la finale et supprime les vidéos.",
     k_shots_h="Captures d’écran",
     k_shot_alts=[
         "La carte d’hiver : un garçon porte un sapin sur un chemin enneigé éclairé de lanternes",
@@ -1641,7 +1647,7 @@ L["fr"] = dict(
 <p>Les données stockées sur votre appareil y restent jusqu’à ce que vous supprimiez l’application. La copie de votre progression dans iCloud reste dans votre iCloud. La copie dans Google Play Games reste dans votre compte Google jusqu’à ce que vous la supprimiez. Les données d’analyse et les rapports de plantage ne sont conservés que le temps nécessaire pour comprendre comment le jeu est utilisé et corriger les erreurs, puis sont supprimés automatiquement, conformément à l’article 5.1.e du RGPD. Les données publicitaires collectées par Google sont conservées conformément aux règles de Google. Si vous nous écrivez, nous ne conservons votre adresse e-mail que le temps nécessaire pour vous répondre et traiter votre demande.</p>
 
 <h2 id="rights">10. Vos droits</h2>
-<p>Vous disposez d’un droit d’accès, de rectification et d’effacement de vos données personnelles, du droit de demander la limitation du traitement ou de vous y opposer, du droit à la portabilité des données et du droit de retirer votre consentement à tout moment. Nous ne conservons pas de données de jeu sur nos serveurs. Pour supprimer vos données, suivez les étapes de la <a href="{R}fr/koselig/delete-data/">page sur la suppression des données</a> (dans le jeu, <strong>Réglages → Supprimer mes données</strong> l’ouvre) : supprimez l’application, supprimez la copie dans votre profil Google Play Games et, sur iPhone, arrêtez la copie iCloud dans les réglages d’iOS. Dans le jeu, <strong>Réglages → Réinitialiser mes statistiques</strong> efface de votre appareil les statistiques et les rapports de plantage pas encore envoyés ; les nouvelles statistiques ne sont alors plus liées aux précédentes. Les statistiques déjà envoyées ne sont pas liées à vous et sont supprimées automatiquement comme décrit à la section 9 ; vous pouvez aussi nous demander par e-mail de les supprimer, mais comme elles ne sont pas liées à vous, nous ne pouvons généralement pas savoir quelles données sont les vôtres (article 11 du RGPD). Les demandes concernant les données publicitaires peuvent être adressées à Google via les liens ci-dessus. Vous pouvez toujours nous écrire à <a href="mailto:{EMAIL}">{EMAIL}</a> ; nous répondons dans un délai d’un mois. Vous avez également le droit d’introduire une réclamation auprès d’une autorité de contrôle — en Pologne, le <a href="https://uodo.gov.pl/" rel="noopener">Président de l’Office de protection des données personnelles (UODO)</a> — ou auprès de l’autorité de votre pays.</p>
+<p>Vous disposez d’un droit d’accès, de rectification et d’effacement de vos données personnelles, du droit de demander la limitation du traitement ou de vous y opposer, du droit à la portabilité des données et du droit de retirer votre consentement à tout moment. Ces droits sont prévus aux articles 15 à 21 du RGPD (le droit à l’effacement de vos données à l’article 17), et le droit de retirer votre consentement à l’article 7, paragraphe 3, du RGPD. Nous ne conservons pas de données de jeu sur nos serveurs. Pour supprimer vos données, suivez les étapes de la <a href="{R}fr/koselig/delete-data/">page sur la suppression des données</a> (dans le jeu, <strong>Réglages → Supprimer mes données</strong> l’ouvre) : supprimez l’application, supprimez la copie dans votre profil Google Play Games et, sur iPhone, arrêtez la copie iCloud dans les réglages d’iOS. Dans le jeu, <strong>Réglages → Réinitialiser mes statistiques</strong> efface de votre appareil les statistiques et les rapports de plantage pas encore envoyés ; les nouvelles statistiques ne sont alors plus liées aux précédentes. Les statistiques déjà envoyées ne sont pas liées à vous et sont supprimées automatiquement comme décrit à la section 9 ; vous pouvez aussi nous demander par e-mail de les supprimer, mais comme elles ne sont pas liées à vous, nous ne pouvons généralement pas savoir quelles données sont les vôtres (article 11 du RGPD). Les demandes concernant les données publicitaires peuvent être adressées à Google via les liens ci-dessus. Vous pouvez toujours nous écrire à <a href="mailto:{EMAIL}">{EMAIL}</a> ; nous répondons dans un délai d’un mois. Vous avez également le droit d’introduire une réclamation auprès d’une autorité de contrôle — en Pologne, le <a href="https://uodo.gov.pl/" rel="noopener">Président de l’Office de protection des données personnelles (UODO)</a> — ou auprès de l’autorité de votre pays.</p>
 
 <h2 id="website">11. Ce site</h2>
 <p>Le site coffeebeansstudio.eu est statique. Il n’utilise <strong>ni cookies, ni outil d’analyse, ni polices ou scripts tiers</strong>. Il est hébergé sur <strong>GitHub Pages</strong> (GitHub, Inc.), et il vous parvient par l’intermédiaire de <strong>Cloudflare</strong>, qui assure son service de noms de domaine (DNS) et la livraison de ses pages. Ces prestataires peuvent traiter votre adresse IP et des données techniques relatives aux requêtes dans les journaux de leurs serveurs, à des fins de sécurité et d’acheminement. Voir la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Déclaration de confidentialité de GitHub</a> et la <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Politique de confidentialité de Cloudflare</a>.</p>
@@ -1785,16 +1791,16 @@ L["it"] = dict(
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=["Fino a tre stelle per ogni vassoio", "Aiuti solo quando li chiedi: controllare il vassoio, sistemare una disposizione quasi giusta o mettere un pezzo", "Sette vassoi, tre tavoli, cinque materiali per i pezzi", "Niente banner, niente pop-up"],
     hk_store_alt="Scarica su App Store",
-    hk_store_note="iPhone e iPad · non ancora disponibile nei paesi dell’UE",
+    hk_store_note="iPhone e iPad · Android in arrivo",
     hn_h="Novità in Koselig",
-    hn_p="La versione 1.0.14 porta il sentiero invernale con 24 livelli, le stelle e un menu di aiuti. Se stai via un giorno, al ritorno trovi un regalo sulla mappa.",
+    hn_p="Nella versione 1.0.15 i primi 7 livelli sono aperti da subito, poi si apre un nuovo livello ogni giorno, oppure il successivo subito con un breve video. La <em>Versione completa senza annunci</em> apre subito tutto il sentiero invernale.",
     word_q="koselig",
     word_def="<em>norvegese</em> — accogliente, caldo, piacevolmente intimo. La sensazione di una candela, di una coperta e di buona compagnia.",
     end_h="Passa a salutarci",
     end_p="Domande, idee o un bug in uno dei nostri giochi? Leggiamo ogni messaggio.",
     # Koselig
     k_title="Koselig — un rompicapo accogliente in un vassoio di legno, per iPhone e iPad",
-    k_desc="Koselig è un rompicapo tranquillo in un vassoio di legno per iPhone e iPad: 24 livelli su un sentiero invernale, fino a tre stelle per ogni vassoio e aiuti solo quando li chiedi. Ora su App Store; non ancora disponibile nei paesi dell’UE.",
+    k_desc="Koselig è un rompicapo tranquillo in un vassoio di legno per iPhone e iPad: 24 livelli su un sentiero invernale, fino a tre stelle per ogni vassoio e aiuti solo quando li chiedi. Ora su App Store; Android in arrivo.",
     k_eyebrow="Un gioco di Coffee Beans Studio",
     k_h1="Koselig",
     k_lead="Un rompicapo accogliente in un vassoio di legno. Sistema tutti i pezzi nel vassoio e aiuta un bambino a portare a casa il suo alberello.",
@@ -1806,9 +1812,10 @@ L["it"] = dict(
     ],
     k_feat_h="Cosa c’è dentro",
     k_feats=[
+        ("Al tuo ritmo", "I primi 7 livelli sono aperti da subito. Poi si apre un nuovo livello ogni giorno, oppure il successivo subito con un breve video. La <em>Versione completa senza annunci</em> apre subito tutti i livelli e il finale."),
         ("Un sentiero invernale", "24 livelli, dai vassoi 4×4 fino all’8×8. Alla fine l’alberello ti aspetta accanto al camino, con gli addobbi che hai raccolto."),
         ("Stelle", "Fino a tre stelle per ogni vassoio. Controllare se il vassoio ha ancora soluzione non costa mai una stella; gli aiuti più forti ne costano una."),
-        ("Un regalo al tuo ritorno", "Stai via un giorno e, quando torni, sulla mappa ti aspetta una scatola regalo: un addobbo per l’albero, un pezzo magico, una regola del livello, la caccia all’errore o un amuleto stella. Il gioco può ricordartelo, ma solo se glielo permetti."),
+        ("Un regalo al tuo ritorno", "Stai via un giorno e, quando torni, sulla mappa ti aspetta una scatola regalo: un addobbo per l’albero, un pezzo magico, una regola del livello, la caccia all’errore o un amuleto stella. Si apre con un breve video, oppure senza con la <em>Versione completa senza annunci</em>. Il gioco può ricordartelo, ma solo se glielo permetti."),
         ("Tre tavoli", "Rovere, lino e noce, ognuno con la sua vita quieta: una candela, il vapore del tè, la lavanda mossa dalla brezza."),
         ("Vassoi e pezzi", "Vassoi in pino, noce, pietra, acciaio, ottone, ulivo e ciliegio. Pezzi verniciati, in legno, pietra, metallo e terrazzo, e il loro suono cambia con il materiale."),
         ("Il gatto", "Se lasci il gioco fermo per un po’, una zampa di gatto può rubare un pezzo dal tavolo. Il pezzo torna sempre, e puoi disattivare il gatto nelle Impostazioni."),
@@ -1816,7 +1823,7 @@ L["it"] = dict(
         ("Sette lingue", "Italiano, English, Español, Deutsch, Français, Polski e Русский."),
     ],
     k_ads_h="Pubblicità onesta",
-    k_ads_p="Niente banner e niente pop-up. Un breve video parte solo quando chiedi un aiuto o un regalo e scegli di guardarlo. Un unico acquisto facoltativo, <em>Senza annunci</em>, toglie i video: aiuti e regali arrivano poi senza video.",
+    k_ads_p="Niente banner e niente pop-up. Un breve video parte solo quando lo scegli tu: per un aiuto o il controllo <em>Bloccato?</em>, per saltare un livello, per il regalo del giorno o per aprire subito il livello successivo. Un unico acquisto facoltativo, <em>Versione completa senza annunci</em>, apre subito tutti i livelli e il finale e toglie i video.",
     k_shots_h="Screenshot",
     k_shot_alts=[
         "La mappa invernale: un bambino porta un abete lungo un sentiero innevato con le lanterne",
@@ -1938,7 +1945,7 @@ L["it"] = dict(
 <p>I dati sul tuo dispositivo restano lì finché non elimini l’app. La copia dei progressi in iCloud resta nel tuo iCloud. La copia in Google Play Games resta nel tuo account Google finché non la elimini. I dati di analisi e le segnalazioni degli arresti anomali sono conservati solo per il tempo necessario a capire come si gioca e a correggere gli errori, e poi vengono eliminati automaticamente, ai sensi dell’art. 5, par. 1, lett. e, GDPR. I dati pubblicitari raccolti da Google vengono conservati secondo le norme di Google. Se ci scrivi, conserviamo il tuo indirizzo email solo per il tempo necessario a risponderti e a risolvere la tua richiesta.</p>
 
 <h2 id="rights">10. I tuoi diritti</h2>
-<p>Hai il diritto di accesso, di rettifica e di cancellazione dei tuoi dati personali, di limitazione del trattamento, di opposizione al trattamento, alla portabilità dei dati e di revocare il consenso in qualsiasi momento. Non conserviamo dati di gioco sui nostri server. Per eliminare i tuoi dati, segui i passaggi della <a href="{R}it/koselig/delete-data/">pagina sull’eliminazione dei dati</a> (nel gioco la apre <strong>Impostazioni → Elimina i miei dati</strong>): elimina l’app, elimina la copia nel tuo profilo Google Play Games e, su iPhone, interrompi la copia in iCloud nelle impostazioni di iOS. Nel gioco, <strong>Impostazioni → Azzera le mie statistiche</strong> cancella dal dispositivo le statistiche e le segnalazioni degli arresti anomali non ancora inviate; da lì in poi le nuove statistiche non sono più collegate alle precedenti. Le statistiche già inviate non sono collegate a te e vengono eliminate automaticamente come descritto nella sezione 9; puoi anche chiederci via email di eliminarle, ma poiché non sono collegate a te, di norma non possiamo capire quali dati siano tuoi (articolo 11 del GDPR). Le richieste sui dati pubblicitari si possono rivolgere a Google tramite i link qui sopra. Puoi sempre scriverci a <a href="mailto:{EMAIL}">{EMAIL}</a>; rispondiamo entro un mese. Hai anche il diritto di proporre reclamo a un’autorità di controllo — in Polonia il <a href="https://uodo.gov.pl/" rel="noopener">Presidente dell’Ufficio per la protezione dei dati personali (UODO)</a> — o all’autorità del tuo Paese.</p>
+<p>Hai il diritto di accesso, di rettifica e di cancellazione dei tuoi dati personali, di limitazione del trattamento, di opposizione al trattamento, alla portabilità dei dati e di revocare il consenso in qualsiasi momento. Questi diritti sono previsti dagli articoli da 15 a 21 del GDPR (il diritto alla cancellazione dei tuoi dati dall’articolo 17), e il diritto di revocare il consenso dall’articolo 7, paragrafo 3, del GDPR. Non conserviamo dati di gioco sui nostri server. Per eliminare i tuoi dati, segui i passaggi della <a href="{R}it/koselig/delete-data/">pagina sull’eliminazione dei dati</a> (nel gioco la apre <strong>Impostazioni → Elimina i miei dati</strong>): elimina l’app, elimina la copia nel tuo profilo Google Play Games e, su iPhone, interrompi la copia in iCloud nelle impostazioni di iOS. Nel gioco, <strong>Impostazioni → Azzera le mie statistiche</strong> cancella dal dispositivo le statistiche e le segnalazioni degli arresti anomali non ancora inviate; da lì in poi le nuove statistiche non sono più collegate alle precedenti. Le statistiche già inviate non sono collegate a te e vengono eliminate automaticamente come descritto nella sezione 9; puoi anche chiederci via email di eliminarle, ma poiché non sono collegate a te, di norma non possiamo capire quali dati siano tuoi (articolo 11 del GDPR). Le richieste sui dati pubblicitari si possono rivolgere a Google tramite i link qui sopra. Puoi sempre scriverci a <a href="mailto:{EMAIL}">{EMAIL}</a>; rispondiamo entro un mese. Hai anche il diritto di proporre reclamo a un’autorità di controllo — in Polonia il <a href="https://uodo.gov.pl/" rel="noopener">Presidente dell’Ufficio per la protezione dei dati personali (UODO)</a> — o all’autorità del tuo Paese.</p>
 
 <h2 id="website">11. Questo sito</h2>
 <p>coffeebeansstudio.eu è un sito statico. Non usa <strong>né cookie, né strumenti di analisi, né font o script di terze parti</strong>. È ospitato su <strong>GitHub Pages</strong> (GitHub, Inc.) e ti arriva tramite <strong>Cloudflare</strong>, che fornisce il servizio DNS del dominio e consegna le pagine. Questi fornitori possono trattare il tuo indirizzo IP e i dati tecnici delle richieste nei log dei server, per la sicurezza e per l’erogazione del sito. Consulta l’<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Informativa sulla privacy di GitHub</a> e l’<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Informativa sulla privacy di Cloudflare</a>.</p>

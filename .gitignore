@@ -3,3 +3,4 @@ work/
 src/img/
 .DS_Store
 BEZOPASNOST.md
+__pycache__/
