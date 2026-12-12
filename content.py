@@ -2272,3 +2272,78 @@ BUGS = dict(
     bs_priv_h="Privacy",
     bs_priv_p="What the game does with data — progress, ads, consent and your rights — is described in the <a href=\"{R}bugs/privacy/\">BUGS privacy policy</a>.",
 )
+
+
+# ── «Реклама в Koselig» (koselig/ads/; тикет игры #86, Apple App Review 2.5.18; решение владельца 12.12) ──
+# Страницу открывает ссылка меню игры «Пожаловаться на рекламу» (igra.gd url_zhaloby) с ?v=<версия>&p=<ios|android> —
+# site.js показывает строку a_ver и дописывает её в письмо; других параметров страница не берёт. Тексты — слепой редактор
+# 12.12 на 7 языков (термины игры сверены с tools/teksty_gen.py: подсказка/Tipp/aiuto, «Geschenk des Tages», «Werbefrei»).
+# Факты: только ролики за награду (reklama_kanon.gd: межстраничная и баннер выключены), потолок max_ad_content_rating
+# по платформам в project.godot игры, покупка koselig.no_ads снимает предзагрузку (kupleno_bez_reklamy).
+ADS = {
+    "en": dict(
+        a_title='Ads in Koselig — Coffee Beans Studio',
+        a_desc='How to report an inappropriate ad in Koselig, and what we do with every report.',
+        a_h1='Ads in Koselig',
+        a_sub="Saw an ad in the game that doesn't belong there? Tell us and we'll look into it.",
+        a_ver='Your game: Koselig {v}, {p}',
+        a_subject='Koselig: ad report',
+        ads_html='<h2>How to report an ad</h2><p>Email us at {MAIL}. To help us find the ad quickly, tell us:</p><ul><li>what the ad showed, and which app or company it was for;</li><li>why you think it’s inappropriate;</li><li>when and where it appeared in the game — for example, when you asked for a hint or opened the daily gift;</li><li>a screenshot, if you managed to take one.</li></ul><p>If you opened this page from the game, your game version and platform are already in the email and shown at the top of this page. If not, just tell us whether you play on iOS or Android.</p><p>You don’t need to send any personal information.</p><h2>What we do with your report</h2><p>We find the ad in the Google AdMob Ad review center and block it. If needed, we also block the advertiser or the whole ad category. And we reply to your email.</p><h2>Ads in Koselig</h2><ul><li>The only ads are videos you choose to watch for a reward, such as a hint or the daily gift.</li><li>No banners, and no ads between levels.</li><li>Ad content is limited to what suits the game’s age rating in the store.</li><li>The “No ads” purchase removes ads completely.</li></ul><p>Thank you for helping keep Koselig cozy.</p>',
+    ),
+    "es": dict(
+        a_title='Anuncios en Koselig — Coffee Beans Studio',
+        a_desc='Cómo denunciar un anuncio inapropiado en Koselig y qué hacemos con cada denuncia.',
+        a_h1='Anuncios en Koselig',
+        a_sub='¿Has visto en el juego un anuncio que no debería estar ahí? Escríbenos y lo revisaremos.',
+        a_ver='Tu juego: Koselig {v}, {p}',
+        a_subject='Koselig: denuncia de un anuncio',
+        ads_html='<h2>Cómo denunciar un anuncio</h2><p>Escríbenos a {MAIL}. Para que encontremos el anuncio rápido, cuéntanos:</p><ul><li>qué salía en el anuncio y qué app o empresa se anunciaba;</li><li>por qué te parece inapropiado;</li><li>cuándo y dónde apareció en el juego (por ejemplo, al pedir una pista o al abrir el regalo del día);</li><li>una captura de pantalla, si te dio tiempo a hacerla.</li></ul><p>Si has abierto esta página desde el juego, la versión y la plataforma ya van en el correo y aparecen arriba en esta página. Si no, dinos si juegas en iOS o en Android.</p><p>No hace falta que nos envíes datos personales.</p><h2>Qué hacemos con tu denuncia</h2><p>Buscamos el anuncio en el Centro de revisión de anuncios de Google AdMob y lo bloqueamos. Si hace falta, bloqueamos también al anunciante o toda la categoría de anuncios. Y respondemos a tu correo.</p><h2>Los anuncios en Koselig</h2><ul><li>Solo hay vídeos que tú decides ver a cambio de una recompensa, como una pista o el regalo del día.</li><li>No hay banners ni anuncios entre niveles.</li><li>El contenido de los anuncios se limita a la clasificación por edades del juego en la tienda.</li><li>La compra «Sin anuncios» quita los anuncios por completo.</li></ul><p>Gracias por ayudarnos a que Koselig siga siendo un rincón acogedor.</p>',
+    ),
+    "de": dict(
+        a_title='Werbung in Koselig — Coffee Beans Studio',
+        a_desc='So meldest du unpassende Werbung in Koselig – und das machen wir mit jeder Meldung.',
+        a_h1='Werbung in Koselig',
+        a_sub='Du hast im Spiel Werbung gesehen, die da nicht hingehört? Schreib uns – wir kümmern uns darum.',
+        a_ver='Dein Spiel: Koselig {v}, {p}',
+        a_subject='Koselig: Beschwerde über Werbung',
+        ads_html='<h2>So meldest du Werbung</h2><p>Schreib uns an {MAIL}. Damit wir die Werbung schnell finden, erzähl uns:</p><ul><li>was in der Werbung zu sehen war und für welche App oder Firma geworben wurde;</li><li>warum du sie unpassend findest;</li><li>wann und wo im Spiel sie kam – zum Beispiel, als du einen Tipp wolltest oder das Geschenk des Tages geöffnet hast;</li><li>einen Screenshot, falls du einen machen konntest.</li></ul><p>Wenn du diese Seite aus dem Spiel geöffnet hast, stehen Spielversion und Plattform schon in der E-Mail und oben auf dieser Seite. Falls nicht, schreib uns einfach, ob du auf iOS oder Android spielst.</p><p>Persönliche Daten brauchst du uns nicht zu schicken.</p><h2>Was wir mit deiner Meldung machen</h2><p>Wir suchen die Anzeige im Anzeigenprüfungscenter von Google AdMob und sperren sie. Wenn nötig, sperren wir auch den Werbetreibenden oder die ganze Werbekategorie. Und wir antworten auf deine E-Mail.</p><h2>Werbung in Koselig</h2><ul><li>Es gibt nur Videos, die du dir selbst für eine Belohnung ansiehst – etwa für einen Tipp oder das Geschenk des Tages.</li><li>Keine Banner, keine Werbung zwischen den Levels.</li><li>Die Inhalte der Werbung sind auf die Altersfreigabe des Spiels im Store begrenzt.</li><li>Mit dem Kauf „Werbefrei“ verschwindet die Werbung ganz.</li></ul><p>Danke, dass du hilfst, Koselig gemütlich zu halten.</p>',
+    ),
+    "fr": dict(
+        a_title='La publicité dans Koselig — Coffee Beans Studio',
+        a_desc='Comment signaler une publicité inappropriée dans Koselig, et ce que nous faisons de chaque signalement.',
+        a_h1='La publicité dans Koselig',
+        a_sub="Vous avez vu dans le jeu une publicité qui n'a rien à y faire ? Écrivez-nous, nous nous en occupons.",
+        a_ver='Votre jeu : Koselig {v}, {p}',
+        a_subject="Koselig : signalement d'une publicité",
+        ads_html='<h2>Comment signaler une publicité</h2><p>Écrivez-nous à {MAIL}. Pour nous aider à retrouver la publicité rapidement, indiquez-nous&nbsp;:</p><ul><li>ce que montrait la publicité, et pour quelle appli ou quelle entreprise elle était&nbsp;;</li><li>pourquoi elle vous semble inappropriée&nbsp;;</li><li>quand et où elle est apparue dans le jeu (par exemple en demandant un indice ou en ouvrant le cadeau du jour)&nbsp;;</li><li>une capture d’écran, si vous avez eu le temps d’en faire une.</li></ul><p>Si vous avez ouvert cette page depuis le jeu, la version et la plateforme figurent déjà dans l’e-mail et en haut de cette page. Sinon, dites-nous simplement si vous jouez sur iOS ou sur Android.</p><p>Inutile de nous envoyer des données personnelles.</p><h2>Ce que nous faisons de votre signalement</h2><p>Nous retrouvons la publicité dans le Centre d’examen des annonces de Google AdMob et nous la bloquons. Si besoin, nous bloquons aussi l’annonceur ou toute la catégorie de publicités. Et nous répondons à votre e-mail.</p><h2>La publicité dans Koselig</h2><ul><li>Uniquement des vidéos que vous choisissez de regarder contre une récompense, comme un indice ou le cadeau du jour.</li><li>Pas de bannières, pas de publicité entre les niveaux.</li><li>Le contenu des publicités est limité par la classification d’âge du jeu dans la boutique d’applications.</li><li>L’achat «&nbsp;Sans pub&nbsp;» supprime complètement la publicité.</li></ul><p>Merci de nous aider à préserver l’esprit cosy de Koselig.</p>',
+    ),
+    "it": dict(
+        a_title='Gli annunci in Koselig — Coffee Beans Studio',
+        a_desc='Come segnalare un annuncio inappropriato in Koselig e cosa facciamo con ogni segnalazione.',
+        a_h1='Gli annunci in Koselig',
+        a_sub='Hai visto nel gioco un annuncio fuori luogo? Scrivici e ce ne occupiamo noi.',
+        a_ver='Il tuo gioco: Koselig {v}, {p}',
+        a_subject='Koselig: segnalazione di un annuncio',
+        ads_html='<h2>Come segnalare un annuncio</h2><p>Scrivici a {MAIL}. Per aiutarci a trovare l’annuncio in fretta, raccontaci:</p><ul><li>cosa mostrava l’annuncio e quale app o azienda pubblicizzava;</li><li>perché ti sembra inappropriato;</li><li>quando e dove è comparso nel gioco (per esempio quando hai chiesto un aiuto o aperto il regalo del giorno);</li><li>uno screenshot, se hai fatto in tempo a farne uno.</li></ul><p>Se hai aperto questa pagina dal gioco, versione e piattaforma sono già nell’email e in cima a questa pagina. Altrimenti, dicci solo se giochi su iOS o su Android.</p><p>Non serve inviarci dati personali.</p><h2>Cosa facciamo con la tua segnalazione</h2><p>Cerchiamo l’annuncio nel Centro revisione annunci di Google AdMob e lo blocchiamo. Se serve, blocchiamo anche l’inserzionista o l’intera categoria di annunci. E rispondiamo alla tua email.</p><h2>Gli annunci in Koselig</h2><ul><li>Solo video che scegli tu di guardare in cambio di una ricompensa, come un aiuto o il regalo del giorno.</li><li>Niente banner e niente annunci tra un livello e l’altro.</li><li>Il contenuto degli annunci è limitato dalla classificazione per età del gioco nello store.</li><li>L’acquisto «Senza annunci» toglie del tutto gli annunci.</li></ul><p>Grazie per aiutarci a mantenere Koselig accogliente.</p>',
+    ),
+    "pl": dict(
+        a_title='Reklamy w Koselig — Coffee Beans Studio',
+        a_desc='Jak zgłosić niestosowną reklamę w Koselig i co robimy z każdym zgłoszeniem.',
+        a_h1='Reklamy w Koselig',
+        a_sub='Trafiła Ci się w grze reklama, która nie powinna się tam pojawić? Napisz do nas — zajmiemy się tym.',
+        a_ver='Twoja gra: Koselig {v}, {p}',
+        a_subject='Koselig: zgłoszenie reklamy',
+        ads_html='<h2>Jak zgłosić reklamę</h2><p>Napisz do nas na adres {MAIL}. Żebyśmy mogli szybko znaleźć tę reklamę, podaj:</p><ul><li>co było w reklamie i jaką aplikację lub firmę reklamowano;</li><li>dlaczego uważasz ją za niestosowną;</li><li>kiedy i gdzie w grze się pojawiła (np. po prośbie o podpowiedź albo przy prezencie dnia);</li><li>zrzut ekranu, jeśli udało się go zrobić.</li></ul><p>Jeśli ta strona została otwarta z gry, wersja i platforma są już w wiadomości i widać je u góry strony. Jeśli nie — napisz tylko, czy grasz na iOS, czy na Androidzie.</p><p>Nie trzeba przysyłać danych osobowych.</p><h2>Co robimy ze zgłoszeniem</h2><p>Odszukujemy tę reklamę w Centrum weryfikacji reklam Google AdMob i ją blokujemy. W razie potrzeby blokujemy też reklamodawcę albo całą kategorię reklam. I odpowiadamy na Twoją wiadomość.</p><h2>Reklamy w Koselig</h2><ul><li>Tylko filmy, które oglądasz z własnego wyboru w zamian za nagrodę, np. podpowiedź albo prezent dnia.</li><li>Bez banerów i bez reklam między poziomami.</li><li>Treść reklam jest ograniczona do kategorii wiekowej gry w sklepie.</li><li>Zakup „Bez reklam” całkowicie wyłącza reklamy.</li></ul><p>Dziękujemy, że pomagasz dbać o przytulny klimat Koselig.</p>',
+    ),
+    "ru": dict(
+        a_title='Реклама в Koselig — Coffee Beans Studio',
+        a_desc='Как пожаловаться на неуместную рекламу в Koselig и что мы делаем с каждой жалобой.',
+        a_h1='Реклама в Koselig',
+        a_sub='Увидели в игре рекламу, которой там не место? Напишите нам — мы разберёмся.',
+        a_ver='Ваша игра: Koselig {v}, {p}',
+        a_subject='Koselig: жалоба на рекламу',
+        ads_html='<h2>Как пожаловаться</h2><p>Напишите нам на {MAIL}. Чтобы мы быстро нашли это объявление, расскажите:</p><ul><li>что было в рекламе: что показывали и какое приложение или компания рекламировались;</li><li>почему она, по-вашему, неуместна;</li><li>когда и где в игре она появилась — например, когда вы попросили подсказку или открыли подарок дня;</li><li>снимок экрана, если успели его сделать.</li></ul><p>Если вы открыли эту страницу из игры, версия и платформа уже есть в письме и показаны вверху страницы. Если нет — просто напишите, на чём играете: iOS или Android.</p><p>Личные данные присылать не нужно.</p><h2>Что мы делаем с жалобой</h2><p>Мы находим это объявление в центре проверки объявлений Google AdMob и блокируем его. Если нужно, блокируем и рекламодателя или целую категорию рекламы. И отвечаем на ваше письмо.</p><h2>Реклама в Koselig</h2><ul><li>Только ролики, которые вы сами решили посмотреть ради награды — например, подсказки или подарка дня.</li><li>Баннеров и рекламы между уровнями нет.</li><li>Содержание рекламы ограничено возрастным рейтингом игры в магазине.</li><li>Покупка «Без рекламы» убирает рекламу из игры совсем.</li></ul><p>Спасибо, что помогаете сохранять уют в Koselig.</p>',
+    ),
+}
+for _l, _d in ADS.items():
+    L[_l].update(_d)

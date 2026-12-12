@@ -13,7 +13,7 @@ Referrer-Policy; ни одного style=/on*=/встроенного <script> (
 Все ссылки относительные — сайт работает и на truedba.github.io/coffeebeansstudio-site/, и на домене.
 Исключение — 404.html: GitHub отдаёт его на любой глубине, поэтому там ссылки от корня домена.
 """
-import html, json, os, re, shutil, subprocess, sys
+import html, json, os, re, shutil, subprocess, sys, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -142,6 +142,7 @@ LANGS = ["en", "es", "de", "fr", "it", "pl", "ru"]  # порядок — как 
 PAGES = {  # ключ → путь без префикса языка
     "home": "", "koselig": "koselig/", "privacy": "privacy/", "kprivacy": "koselig/privacy/",
     "terms": "terms/", "support": "support/", "delete": "koselig/delete-data/",
+    "ads": "koselig/ads/",   # «Реклама в Koselig» — жалоба на рекламу (Apple 2.5.18), открывает меню игры (#86)
 }
 # Страницы второй игры, BUGS: Arcade Salon (com.dikur.bugs) — только английский (интерфейс игры английский): без переключателя
 # языков, hreflang только en; своя шапка и подвал (ссылки на страницы BUGS, о другой игре — ни слова).
@@ -613,6 +614,27 @@ def page_bsupport(lang, R, T):
     out = page_legal(lang, R, T, T["bs_h1"], T["bs_sub"], body, "bsupport", date_iso=BUGS_DATE_ISO)
     return out.replace("</main>", f'</main>\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>', 1)
 
+def page_ads(lang, R, T):
+    """«Реклама в Koselig» (koselig/ads/): как пожаловаться на рекламу и что мы делаем с жалобой. Даты «Обновлено» нет —
+    страница не правовая. Строка версии [data-ver] скрыта; site.js показывает её и дописывает в письмо, только если адрес
+    пришёл из игры с годными ?v=<цифры через точку>&p=<ios|android> (любое другое — молча не берётся)."""
+    subj = urllib.parse.quote(T["a_subject"], safe="")
+    body = T["ads_html"].replace("{MAIL}", mail_link(R, lang, subject=subj)).replace("{R}", R)
+    ver = html.escape(T["a_ver"], quote=True)
+    return f"""<body class="legal">
+{header(lang, "ads", R, T, solid=True)}
+<main id="main" class="legal-main">
+  <header class="legal-head">
+    <h1>{T['a_h1']}</h1>
+    <p class="legal-sub">{T['a_sub']}</p>
+    <p class="legal-date" data-ver="{ver}" hidden></p>
+  </header>
+  <article class="prose legal-body">
+{body}
+  </article>
+</main>
+{footer(lang, R, T)}"""
+
 
 def page_404(R, T):
     return f"""<body class="nf">
@@ -654,6 +676,8 @@ def build_pages():
                 h = head(lang, key, T["t_title"], T["t_desc"], R, path) + page_legal(lang, R, T, T["t_h1"], T["t_sub"], T["terms_html"], key)
             elif key == "support":
                 h = head(lang, key, T["s_title"], T["s_desc"], R, path) + page_support(lang, R, T)
+            elif key == "ads":
+                h = head(lang, key, T["a_title"], T["a_desc"], R, path, og="og-koselig") + page_ads(lang, R, T)
             elif key == "delete":
                 h = head(lang, key, T["d_title"], T["d_desc"], R, path, og="og-koselig") + page_legal(lang, R, T, T["d_h1"], T["d_sub"], T["delete_html"], key)
             # header() для правовых страниц получил ключ-заглушку: переписываем ссылки языков на верную страницу

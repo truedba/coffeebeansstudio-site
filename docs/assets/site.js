@@ -12,6 +12,22 @@
     a.textContent = e;
   }
 
+  // «Реклама в Koselig» (koselig/ads/, жалоба на рекламу из игры): адрес из игры несёт ?v=1.0.18&p=android — показать строку
+  // «Ваша игра: …» и дописать её в письмо. Берём ТОЛЬКО годное: версия — цифры через точку, платформа — ios/android;
+  // остальное (и любые другие параметры) молча не используется. Текст — textContent, в разметку ничего не вставляется
+  const ver = document.querySelector('[data-ver]');
+  if (ver) {
+    const q = new URLSearchParams(location.search);
+    const v = q.get('v') || '', p = (q.get('p') || '').toLowerCase();
+    const plat = { ios: 'iOS', android: 'Android' }[p];
+    if (/^[0-9]{1,4}(\.[0-9]{1,4}){1,3}$/.test(v) && plat) {
+      const line = ver.dataset.ver.replace('{v}', v).replace('{p}', plat);
+      ver.textContent = line;
+      ver.hidden = false;
+      for (const a of document.querySelectorAll('a[data-u][data-s]')) a.href += '&body=' + encodeURIComponent(line + '\n\n');
+    }
+  }
+
   // переключатель языков (<details>): закрыть по клику мимо и по Esc — без таймеров, только по событию
   const langs = document.querySelector('[data-langs]');
   if (langs) {

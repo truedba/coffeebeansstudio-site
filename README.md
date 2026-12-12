@@ -7,7 +7,8 @@
 - Прод: https://coffeebeansstudio.eu (GitHub Pages, ветка `main`, папка `/docs`, файл `docs/CNAME`)
 - Репозиторий: https://github.com/truedba/coffeebeansstudio-site · локально `~/coffeebeansstudio-site`
 - Обязательные адреса для магазинов: `/privacy/`, `/koselig/privacy/`, `/terms/`, `/support/`, `/koselig/delete-data/`,
-  `/app-ads.txt` (строка AdMob `pub-8167533003532456`). Те же страницы на `/es/…`, `/de/…`, `/fr/…`, `/it/…`, `/pl/…`, `/ru/…` (переводы, обязывает английская).
+  `/app-ads.txt` (строка AdMob `pub-8167533003532456`).
+- `/koselig/ads/` — «Реклама в Koselig» (Apple 2.5.18, жалоба на рекламу; ветка `koselig-reklama`, 12.12, не выложена до «да» владельца): открывает ссылка меню игры «Пожаловаться на рекламу» с `?v=<версия>&p=<ios|android>`; `site.js` берёт только годные v и p, показывает строку `a_ver` и дописывает её в письмо. Тексты — `ADS` в конце `content.py`. Те же страницы на `/es/…`, `/de/…`, `/fr/…`, `/it/…`, `/pl/…`, `/ru/…` (переводы, обязывает английская).
 
 ## Сборка
 ```
