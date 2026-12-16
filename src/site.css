@@ -122,6 +122,7 @@ p{margin:0 0 1em}
 /* значок App Store (официальный файл Apple): свободное поле не меньше четверти высоты, без эффектов */
 .stores .badge{display:inline-block;line-height:0;border-radius:9px}
 .stores .badge img{height:48px;width:auto;display:block}
+.stores .badge+.badge{margin-left:12px}
 .stores .badge:focus-visible{outline:2px solid var(--candle);outline-offset:4px}
 .stores:has(.badge){margin:1.6em 0 .6em}
 .stores-sub{color:var(--linen-2);font-size:.9rem;margin:0 0 1.4em}

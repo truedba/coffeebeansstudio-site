@@ -3,7 +3,7 @@
 
   python3 build.py            страницы + картинки (картинки пересобираются, только если их нет)
   python3 build.py --pages    только страницы
-  python3 build.py --podlog   самопроверка стража: подложить 6 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
+  python3 build.py --podlog   самопроверка стража: подложить 7 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
   python3 build.py -h         справка (код 0)
 
 Коды: 0 собрано · 1 собрано, но проверка нашла нарушение · 2 не состоялось (нет исходников, неизвестный ключ).
@@ -181,8 +181,14 @@ def poly_svg(i):
 LOGO_SVG = None
 
 # Koselig в App Store (вышел 23.11.2026). Ссылка без витрины: Apple сам ведёт в магазин страны посетителя.
-# С 03.12.2026 (1.0.15) игра доступна и в ЕС-27 (DSA активен); Android — в закрытом тесте, на сайте «скоро» (hk_store_note).
+# С 03.12.2026 (1.0.15) игра доступна и в ЕС-27 (DSA активен). Android — в Google Play (eu.coffeebeansstudio.koselig; та же
+# ссылка, что в игре: game/scripts/anonsy.gd MAGAZIN.android); значок Play стоит рядом с App Store с 1.0.18 (16.12.2026).
 KOSELIG_APP_STORE = "https://apps.apple.com/app/koselig/id6834856185"
+KOSELIG_PLAY = "https://play.google.com/store/apps/details?id=eu.coffeebeansstudio.koselig"
+# Официальные значки «Get it on Google Play» (Google Play badges, play.google.com/intl/en_us/badges, 16.12.2026) —
+# src/badges/google-play-<язык>.png: PNG Google, обрезаны прозрачные поля (magick -trim) и уменьшены до высоты 144 (3× от 48).
+# Ширина при высоте 48 — из файла. Подпись alt — gp_store_alt (ровно надпись значка на языке).
+GP_W48 = {"en": 161}
 # Официальные значки «Download on the App Store» (Apple Marketing Tools, 02.12.2026) — src/badges/app-store-<язык>.svg,
 # файлы Apple без правок; ширина при высоте 40 — из viewBox каждого файла (французский шире).
 BADGE_W40 = {"fr": 126.50751}
@@ -194,10 +200,14 @@ MAIL_TEXT = f"{MAIL_U} [at] {MAIL_D} [dot] {MAIL_T}"
 
 
 def store_badge(R, lang, T):
-    """Официальный значок «Download on the App Store» высотой 48 px (Apple: не меньше 40) — главная и страница игры."""
+    """Официальные значки «Download on the App Store» (SVG Apple) и «Get it on Google Play» (PNG Google) высотой 48 px
+    (Apple: не меньше 40) — главная и страница игры."""
     bw = BADGE_W40.get(lang, 119.66407) * 1.2
+    gw = GP_W48.get(lang, 162)
     return (f'<a class="badge" href="{KOSELIG_APP_STORE}" rel="noopener">'
-            f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>')
+            f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>'
+            f'<a class="badge" href="{KOSELIG_PLAY}" rel="noopener">'
+            f'<img src="{R}assets/badges/google-play-{lang}.png" alt="{html.escape(T["gp_store_alt"])}" width="{gw}" height="48"></a>')
 
 
 def mail_link(R, lang, cls="", subject="", sup="support"):
@@ -432,7 +442,7 @@ def page_koselig(lang, R, T):
     lk = "".join(f'<li><a href="{R}{lp(lang, k)}">{n}</a></li>' for k, n in links)
     ld = {
         "@context": "https://schema.org", "@type": "VideoGame", "name": "Koselig",
-        "description": T["k_desc"], "gamePlatform": ["iOS", "iPadOS"], "genre": "Puzzle",
+        "description": T["k_desc"], "gamePlatform": ["iOS", "iPadOS", "Android"], "genre": "Puzzle",
         "inLanguage": ["en", "es", "de", "fr", "it", "pl", "ru"],
         "publisher": {"@type": "Organization", "name": "Coffee Beans Studio", "url": DOMAIN},
         "url": f"{DOMAIN}/koselig/",
@@ -725,7 +735,7 @@ def build_pages():
     (OUT / "assets" / "site.css").write_text(fonts + "\n" + (SRC / "site.css").read_text(), encoding="utf-8")
     shutil.copy(SRC / "site.js", OUT / "assets" / "site.js")
     (OUT / "assets" / "badges").mkdir(parents=True, exist_ok=True)
-    for f in (SRC / "badges").glob("*.svg"):
+    for f in [*(SRC / "badges").glob("*.svg"), *(SRC / "badges").glob("*.png")]:
         shutil.copy(f, OUT / "assets" / "badges" / f.name)
 
 
@@ -797,6 +807,28 @@ def check_security(out):
     if css.exists():
         for s in re.findall(r"url\(\s*['\"]?(https?:|//)[^)]*\)", css.read_text(encoding="utf-8")):
             bad.append(f"ВНЕШНИЙ РЕСУРС: assets/site.css: {s}")
+    # Файл анонсов игры (koselig/anonsy.json, с 1.0.18; игра: scripts/anonsy.gd — shema 1, список anonsy, ≤ 64 КБ). Источник —
+    # site/koselig/anonsy.json в репозитории игры (его проверяет тест игры test_anonsy.gd); здесь — что на сайт не уйдёт
+    # файл, который игра отбросит целиком. Битый файл игра молча игнорирует — поэтому ловим его в сборке, а не на телефоне.
+    an = out / "koselig" / "anonsy.json"
+    if an.exists():
+        why = ""
+        raw = an.read_bytes()
+        if len(raw) > 65536:
+            why = f"больше 64 КБ ({len(raw)} байт)"
+        else:
+            try:
+                d = json.loads(raw.decode("utf-8"))
+                if not isinstance(d, dict):
+                    why = "не объект"
+                elif d.get("shema") != 1:
+                    why = f"shema не 1 ({d.get('shema')!r})"
+                elif not isinstance(d.get("anonsy"), list):
+                    why = "нет списка anonsy"
+            except (ValueError, UnicodeDecodeError) as e:
+                why = f"не JSON ({str(e)[:40]})"
+        if why:
+            bad.append(f"ФАЙЛ АНОНСОВ: koselig/anonsy.json: {why}")
     for sp in (out / ".well-known" / "security.txt", out / "security.txt"):
         if not sp.exists():
             bad.append(f"НЕТ SECURITY.TXT: {sp.relative_to(out)}"); continue
@@ -811,7 +843,7 @@ def check_security(out):
 
 
 def podlog():
-    """Самопроверка стража: 6 подлогов в копию docs/, каждый обязан быть назван СВОЕЙ строкой. Код 0 — все пойманы, 1 — нет."""
+    """Самопроверка стража: 7 подлогов в копию docs/ (6 безопасности + битый файл анонсов), каждый обязан быть назван СВОЕЙ строкой. Код 0 — все пойманы, 1 — нет."""
     import tempfile
     cases = [  # (имя, правка файла → текст, ожидаемая строка причины)
         ("голый адрес",     "index.html", lambda s: s.replace("</main>", f"<p>{EMAIL}</p></main>", 1), "ГОЛЫЙ АДРЕС ПОЧТЫ: index.html: " + EMAIL),
@@ -819,6 +851,7 @@ def podlog():
         ("внешний скрипт",  "koselig/index.html", lambda s: s.replace("</body>", '<script src="https://cdn.example.com/x.js"></script></body>', 1), "ВНЕШНИЙ РЕСУРС: koselig/index.html: https://cdn.example.com/x.js"),
         ("снят CSP",        "support/index.html", lambda s: re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", s), "НЕТ CSP: support/index.html"),
         ("встроенный скрипт", "ru/index.html", lambda s: s.replace("</body>", "<script>alert(1)</script></body>", 1), "ВСТРОЕННЫЙ СКРИПТ: ru/index.html: <script>"),
+        ("битый файл анонсов", "koselig/anonsy.json", lambda s: s[: len(s) // 2], "ФАЙЛ АНОНСОВ: koselig/anonsy.json: не JSON"),
         ("security.txt просрочен", ".well-known/security.txt", lambda s: re.sub(r"Expires: \S+", "Expires: 2020-01-01T00:00:00.000Z", s), "SECURITY.TXT ПРОСРОЧЕН: .well-known/security.txt: 2020-01-01T00:00:00.000Z"),
     ]
     missed = 0
