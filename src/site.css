@@ -283,7 +283,7 @@ p{margin:0 0 1em}
 .legal-body li{margin:.35em 0}
 .legal-body li::marker{color:var(--candle)}
 .legal-body strong{color:var(--linen);font-weight:600}
-.legal-body code{font-size:.92em;background:rgba(236,227,211,.08);padding:.1em .35em;border-radius:5px}
+.legal-body code{overflow-wrap:anywhere;font-size:.92em;background:rgba(236,227,211,.08);padding:.1em .35em;border-radius:5px}
 .note{font-size:.92rem;color:var(--linen-2)!important;border-left:2px solid var(--candle);padding-left:14px}
 .mailbox{padding:28px 0 8px}
 .mailbox h2{margin-top:0!important}

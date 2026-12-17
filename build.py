@@ -24,6 +24,9 @@ SECURITY_EXPIRES = "2027-11-01T00:00:00.000Z"  # security.txt; продлева�
 sys.path.insert(0, str(ROOT))
 from content import L, EMAIL, DATE_ISO, BUGS, BUGS_DATE_ISO  # noqa: E402
 import content as _content  # noqa: E402
+import hashlib  # noqa: E402
+# метка версии стиля: Cloudflare держит assets/site.css 4 ч (max-age=14400), без метки правка CSS доходит до телефона не сразу
+CSS_V = hashlib.sha256((Path(__file__).resolve().parent / "src" / "site.css").read_bytes()).hexdigest()[:10]
 ADDRESS = getattr(_content, "ADDRESS", "")  # пусто → {ADDRESS} остаётся в тексте и check() падает
 
 ARGS = sys.argv[1:]
@@ -251,7 +254,7 @@ def head(lang, key, title, desc, R, path, og="og-studio", extra_css=""):
 <link rel="icon" type="image/png" sizes="32x32" href="{R}favicon-32.png">
 <link rel="apple-touch-icon" href="{R}apple-touch-icon.png">
 <link rel="preload" href="{R}assets/fonts/CormorantGaramond-500-{'cyrillic' if lang == 'ru' else 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{R}assets/site.css">
+<link rel="stylesheet" href="{R}assets/site.css?v={CSS_V}">
 {extra_css}
 </head>
 """
@@ -758,7 +761,7 @@ def check(out=None):
             for ref in refs:
                 if not ref or ref.startswith(("mailto", "http", "/")):
                     continue
-                tgt = (p.parent / ref).resolve()
+                tgt = (p.parent / ref.split("?", 1)[0]).resolve()   # метка ?v= (site.css) — не часть пути
                 if tgt.is_dir():
                     tgt = tgt / "index.html"
                 if not tgt.exists():
