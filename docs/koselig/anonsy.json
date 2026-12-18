@@ -1,1 +1,56 @@
-{"shema":1,"anonsy":[]}
+{
+  "shema": 1,
+  "anonsy": [
+    {
+      "id": "kot-prazdnik-1019",
+      "nuzhna_versiya": {
+        "ios": "1.0.19",
+        "android": "1.0.19"
+      },
+      "plashka_s": {
+        "android": "2026-12-19"
+      },
+      "novinki": [
+        {
+          "id": "kot",
+          "znachok": "res://assets/naklejki/vyrez/kot_pomog.png",
+          "tekst": {
+            "ru": "Новая «Помощь кота»: кот лапой сам поставит фигуру на место",
+            "en": "New “Cat's help”: the cat puts a piece in place with its paw",
+            "es": "Nueva «Ayuda del gato»: el gato coloca una pieza con su patita",
+            "de": "Neu: „Katzenhilfe“ – die Katze setzt ein Teil mit der Pfote ein",
+            "fr": "Nouveau : « L'aide du chat » – sa patte pose une pièce à sa place",
+            "it": "Nuovo «Aiuto del gatto»: con la zampa mette un pezzo al suo posto",
+            "pl": "Nowa „Pomoc kota”: kot sam łapką położy klocek na miejsce"
+          }
+        },
+        {
+          "id": "prazdnik",
+          "znachok": "res://assets/naklejki/vyrez/prazdnik.png",
+          "tekst": {
+            "ru": "Новые «Коллекции» у камина: фигуры-леденцы и венок с огоньками",
+            "en": "New “Collections” by the fire: candy-cane pieces and a twinkling wreath",
+            "es": "Nuevas «Colecciones» junto al fuego: piezas de caramelo y luces",
+            "de": "Neu: „Kollektionen“ am Kamin – Zuckerstangen und ein Lichterkranz",
+            "fr": "Nouvelles « Collections » au coin du feu : sucres d'orge et guirlande",
+            "it": "Nuove «Collezioni» accanto al camino: pezzi di zucchero e lucine",
+            "pl": "Nowe „Kolekcje” przy kominku: klocki-lizaki i wieniec ze światełkami"
+          }
+        },
+        {
+          "id": "zvyozdy",
+          "znachok": "res://assets/nb/ui/zvezda.png",
+          "tekst": {
+            "ru": "Звёзды на карте: видно, сколько собрано и где ещё добрать",
+            "en": "Stars on the map: see what you've earned and where to get more",
+            "es": "Estrellas en el mapa: mira cuántas tienes y dónde ganar más",
+            "de": "Sterne auf der Karte: Sieh, wie viele du hast und wo noch mehr geht",
+            "fr": "Étoiles sur la carte : vois combien tu en as et où en gagner plus",
+            "it": "Stelle sulla mappa: guarda quante ne hai e dove prenderne altre",
+            "pl": "Gwiazdki na mapie: zobacz, ile masz i gdzie zdobyć więcej"
+          }
+        }
+      ]
+    }
+  ]
+}
