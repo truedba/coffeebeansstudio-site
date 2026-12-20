@@ -118,4 +118,15 @@ OG-картинки: `src/og.html` + `work/og.mjs` (Playwright, Chrome) → `doc
   `google_analytics_adid_collection_enabled=false`, iOS `GOOGLE_ANALYTICS_ADID_COLLECTION_ENABLED=NO`, `…IDFV_COLLECTION_ENABLED=NO`);
   Game Center не используется (iCloud KVS работает без него); события `perf_session` (`scripts/perf.gd`, `scripts/ev_game.gd`) и
   `boot_ready` (`foundation/boot/boot.gd`, `_timings()`) названы в §4 с параметрами.
+- «Друзья» (1.0.20, §12 `#friends` политики и блок на странице удаления; сверено 20.12.2026 по ветке игры
+  `worktree-agent-ae5c0d7a14ffffbae`): клиент `game/foundation/druzya/druzya_klient.gd` (конверт 369 Б: имя, уровни, звёзды,
+  герой, время, метка блокировки — звания НЕТ; приглашение 72 ч, продлевается раз в сутки, до 10 ответов — код НЕ одноразовый;
+  запись к другу 7 дн, перевыкладывается при заходе, если старше суток; облачный слот «druzya»), экран
+  `scripts/druzya_ekran.gd` (Удалить мой профиль / Удалить из друзей / Заблокировать / Пожаловаться на имя письмом / Сменить код),
+  `scripts/igra.gd` (страны `FRIENDS_STRANY_NET` = RU,BY по витрине магазина, запасной — регион телефона; Install Referrer;
+  «Удалить мои данные» сначала предлагает удалить профиль), App Check `foundation/appcheck/appcheck_klient.gd` (Play Integrity;
+  App Attest, запасной DeviceCheck), события `scripts/ev_game.gd` `DRUZYA_SOBYTIYA` (7 событий, §4), правила
+  `docs/druzya/firestore.rules`, Firestore eur3, TTL Firestore по `istekaet` (удаление обычно ≤ 24 ч после срока). «28 дней» и
+  чистильщика больше нет — не писать. Основания: §8 — 6(1)(b) для «Друзей», 6(1)(f) для App Check и жалоб на имена.
+  Тексты 7 языков — агент-редактор, вычитка — слепые носители по одному на язык (build-integrity bld.52), 20.12.2026.
 **Включили Firebase, медиацию или новую сеть — СНАЧАЛА правка `content.py` (раздел ads/no) и дата, потом сборка игры.**
