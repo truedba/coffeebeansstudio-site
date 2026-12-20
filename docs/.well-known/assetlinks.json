@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.coffeebeansstudio.koselig",
+      "sha256_cert_fingerprints": [
+        "D7:22:46:27:84:F1:6D:73:18:A2:AE:BA:81:7C:C0:91:AD:7A:46:88:E9:26:11:00:E1:F1:89:C2:E0:87:70:9D",
+        "5C:39:84:75:10:87:A8:FE:5F:82:53:CC:95:98:81:22:9D:05:6E:48:54:7D:F2:2D:77:9F:FA:A5:DD:73:28:87"
+      ]
+    }
+  }
+]

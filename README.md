@@ -21,7 +21,7 @@
 ```
 python3 build.py          # картинки (если их нет) + страницы → docs/, в конце проверка ссылок: 0 цело · 1 битые · 2 нет исходников
 python3 build.py --pages  # только страницы
-python3 build.py --podlog # самопроверка стража: 7 подлогов в копию docs/ (6 безопасности + битый koselig/anonsy.json), каждый назван своей строкой (условие: 7 из 7)
+python3 build.py --podlog # самопроверка стража: 9 подлогов в копию docs/ (6 безопасности + битый koselig/anonsy.json + «ЧТЕНИЕ ФРАГМЕНТА» в site.js + битый AASA), каждый назван своей строкой (условие: 9 из 9)
 ```
 Стиль подключается как `assets/site.css?v=<10 знаков sha256 src/site.css>` (`CSS_V` в `build.py`): Cloudflare держит его 4 ч, метка меняется с каждой правкой CSS; проверка ссылок отбрасывает `?…`, битый путь со знаком `?v=` по-прежнему ловит (проверено 17.12).
 Неподставленный шаблон вида `{ВЕРХНИЙ_РЕГИСТР}` на любой странице — нарушение («неподставленный шаблон {ADDRESS}»). Почтовый адрес контролёра — `ADDRESS` в `content.py`: словарь «язык → адрес», страна на языке страницы (ровно как на странице разработчика в Play Console); пока он пуст, `{ADDRESS}` в политике держит сборку красной, и заглушка на сайт не уходит.
@@ -80,6 +80,22 @@ OG-картинки: `src/og.html` + `work/og.mjs` (Playwright, Chrome) → `doc
 - до переключения DNS: `PAGES_IP=185.199.108.153 node … shot http://coffeebeansstudio.eu/ out.png`;
 - Lighthouse: `npx lighthouse@12.2.1 URL --only-categories=performance,accessibility,best-practices,seo`.
 `work/` (не в git) — черновики, из которых вынесен web-shot; OG-картинки — `work/og.mjs` + `src/og.html`.
+
+## «Друзья»: приглашение `/koselig/drug/` и связь ссылок с игрой (20.12.2026, #101/#102)
+- Ссылка из игры: `https://coffeebeansstudio.eu/koselig/drug?k=КОД&d=<открытка>#s=<секрет>` (`game/scripts/druzya_ekran.gd` SSYLKA,
+  `druzya_klient.gd ssylka()`). GitHub Pages сам ведёт `/drug` → `/drug/`, строку запроса сохраняет.
+- Страница на 7 языках (`page_drug`, тексты `DRUG` в конце `content.py` — слепой UX-редактор), `noindex`, нет в `sitemap.xml`.
+  `site.js` берёт ТОЛЬКО годное: `k` — 6 знаков `23456789ABCDEFGHJKLMNPQRSTUVWXYZ` (показ `KX7-4PM`), `d` — `gnom|malchik|volk|kot|zajka|medved`
+  (иначе гномик); кнопка Play получает `&referrer=k%3D<КОД>`; английская страница переводит на язык телефона, перенося только
+  `k` и `d` (фрагмент отбрасывается); выбранный руками язык помнится в `sessionStorage` вкладки.
+- **Фрагмент (`#s=`) — секрет визитки, сайт его не читает.** Страж: `ЧТЕНИЕ ФРАГМЕНТА` (`location.hash`, `.hash`, `hashchange`
+  в любом `.html`/`.js` → код 1).
+- Открытки: `game/assets/nb/druzya/priglasheniya/pr_<d>.jpg` → `src/img/drug_<d>.jpg` → `drug_<d>-{360,600}.webp/avif` (≈30–80 КБ);
+  на странице обрезаны сверху (табличку под надпись заполняет игра).
+- `/.well-known/apple-app-site-association` (без расширения; Team ID `757H9385S9`, путь `/koselig/drug*`) и `assetlinks.json`
+  (SHA-256 ключа подписи Google Play — Android Publisher API `generatedApks.list`, и ключа загрузки — `keytool` по ключу из
+  `tools/android/aab.conf` игры) пишет `build.py` (`AASA`, `ASSETLINKS`); битый JSON — `ФАЙЛ СВЯЗИ ПРИЛОЖЕНИЯ`.
+  GitHub Pages отдаёт AASA как `application/octet-stream` — проверка у Apple: `curl https://app-site-association.cdn-apple.com/a/v1/coffeebeansstudio.eu`.
 
 ## Движение (правило владельца: живёт, только пока смотрят)
 Одно оркестрованное движение — открытие кадра на первом экране (шторки + наезд, конечные). Таймеров нет; параллакс — rAF только по

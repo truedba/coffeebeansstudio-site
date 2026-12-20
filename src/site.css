@@ -314,3 +314,26 @@ body.paused *{animation-play-state:paused!important}
 
 /* Две кнопки первого экрана главной: Koselig и BUGS (владелец 02.12.2026) */
 .hero-btns{display:flex;flex-wrap:wrap;gap:.75em}
+
+/* «Друзья»: приглашение koselig/drug/ (20.12.2026). Открытка обрезана сверху: табличку под надпись заполняет игра */
+.drug-main{padding:110px var(--gut) 90px;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.drug-cards{position:sticky;top:96px}
+.drug-card{display:none;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.drug-card.on{display:block}
+.drug-card img{width:100%;aspect-ratio:600/730;object-fit:cover;object-position:50% 0}
+.drug-text h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:.35em;hyphens:auto;overflow-wrap:break-word}
+.drug-lead{font:italic 400 1.4rem/1.35 var(--display);color:var(--candle);margin-bottom:1.4em}
+.drug-text h2{font-size:clamp(1.5rem,3vw,1.9rem);margin:1.4em 0 .5em}
+.drug-code{border:1px solid rgba(236,227,211,.18);border-radius:14px;padding:20px 22px 8px;background:rgba(236,227,211,.04)}
+.drug-code h2{margin-top:0;font:500 1.05rem/1.4 var(--text);color:var(--linen-2);letter-spacing:0}
+.drug-kod{font:500 clamp(2.4rem,8vw,3.2rem)/1.1 var(--display);letter-spacing:.08em;color:var(--cream);margin:.1em 0 .4em;user-select:all;-webkit-user-select:all;font-variant-numeric:lining-nums}
+.drug-code p{margin-bottom:.4em}
+.drug-code .drug-msg{margin:0 0 6px}
+.drug-code .btn{border:0;font-family:var(--text);font-size:1rem;cursor:pointer}
+.drug-msg{min-height:1.6em;font-size:.95rem;color:var(--sage)}
+.drug-nocode{border-left:2px solid var(--candle);padding-left:14px;color:#ded3c1}
+.drug-hint{color:#ded3c1;font-size:.98rem}
+@media (max-width:760px){
+  .drug-main{grid-template-columns:1fr;padding-top:92px}
+  .drug-cards{position:static;width:min(300px,100%);margin:0 auto}
+}

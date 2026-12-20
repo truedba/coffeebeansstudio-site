@@ -3,7 +3,7 @@
 
   python3 build.py            страницы + картинки (картинки пересобираются, только если их нет)
   python3 build.py --pages    только страницы
-  python3 build.py --podlog   самопроверка стража: подложить 7 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
+  python3 build.py --podlog   самопроверка стража: подложить 9 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
   python3 build.py -h         справка (код 0)
 
 Коды: 0 собрано · 1 собрано, но проверка нашла нарушение · 2 не состоялось (нет исходников, неизвестный ключ).
@@ -71,6 +71,11 @@ IMAGES.update({
 for i in range(1, 7):
     IMAGES[f"bshot{i}"] = (f"bshot{i}.png", [300, 600, 900], "ascii")
     IMAGES[f"bboss{i}"] = (f"bboss{i}.png", [434], "ascii")
+# «Друзья» (#101/#102): открытки-приглашения игры — game/assets/nb/druzya/priglasheniya/pr_<d>.jpg (600×1067) в репозитории
+# игры → src/img/drug_<d>.jpg. На странице кадр обрезан сверху (табличку под надпись игра заполняет сама, здесь она пустая).
+DRUG_CARDS = ["gnom", "malchik", "volk", "kot", "zajka", "medved"]   # параметр ссылки &d=; без d или чужое — гномик
+for _d in DRUG_CARDS:
+    IMAGES[f"drug_{_d}"] = (f"drug_{_d}.jpg", [360, 600], "photo")
 
 
 def run(cmd):
@@ -146,7 +151,10 @@ PAGES = {  # ключ → путь без префикса языка
     "home": "", "koselig": "koselig/", "privacy": "privacy/", "kprivacy": "koselig/privacy/",
     "terms": "terms/", "support": "support/", "delete": "koselig/delete-data/",
     "ads": "koselig/ads/",   # «Реклама в Koselig» — жалоба на рекламу (Apple 2.5.18), открывает меню игры (#86)
+    "drug": "koselig/drug/",  # приглашение «Друзья» (#101/#102): ссылка из игры …/koselig/drug?k=КОД&d=<открытка>#s=<секрет>
 }
+# Страницы, которых нет в sitemap и которые закрыты от поиска (noindex): личные ссылки с кодом друга
+NOINDEX = {"drug"}
 # Страницы второй игры, BUGS: Arcade Salon (com.dikur.bugs) — только английский (интерфейс игры английский): без переключателя
 # языков, hreflang только en; своя шапка и подвал (ссылки на страницы BUGS, о другой игре — ни слова).
 BUGS_PAGES = {"bugs": "bugs/", "bprivacy": "bugs/privacy/", "bsupport": "bugs/support/"}
@@ -649,6 +657,54 @@ def page_ads(lang, R, T):
 {footer(lang, R, T)}"""
 
 
+def page_drug(lang, R, T):
+    """Приглашение «Друзья» (koselig/drug/, #101/#102). Статичная: имени пригласившего сайт не знает (в базу не ходит).
+    site.js берёт из адреса ТОЛЬКО годное: k — 6 знаков алфавита кода игры (показ «KX7-4PM»), d — одна из DRUG_CARDS.
+    Фрагмент адреса (#s=<секрет>) НЕ читается никем на сайте — страж сборки «ЧТЕНИЕ ФРАГМЕНТА» держит это машиной.
+    Ссылка Play — с Install Referrer только из кода: …&referrer=k%3D<КОД>. На /koselig/drug/ (английская) site.js
+    переводит на язык телефона, перенося только k и d (фрагмент при этом отбрасывается)."""
+    cards = "".join(
+        f'<figure class="drug-card{" on" if d == "gnom" else ""}" data-card="{d}">'
+        f'{picture(R, f"drug_{d}", T["inv_card_alt"], "(max-width: 760px) 80vw, 360px")}</figure>'
+        for d in DRUG_CARDS)
+    return f"""<body class="legal drug" data-drug="{lang}">
+{header(lang, "drug", R, T, solid=True)}
+<main id="main" class="drug-main">
+  <div class="drug-cards">{cards}</div>
+  <div class="drug-text">
+    <h1>{T['inv_h1']}</h1>
+    <p class="drug-lead">{T['inv_lead']}</p>
+    <section class="drug-code" data-code-box hidden>
+      <h2>{T['inv_code_h']}</h2>
+      <p class="drug-kod" data-code-text></p>
+      <p><button class="btn" type="button" data-copy>{T['inv_copy']}</button></p>
+      <p class="drug-msg" data-copy-msg data-ok="{html.escape(T['inv_copied'], quote=True)}" data-fail="{html.escape(T['inv_copy_fail'], quote=True)}" aria-live="polite"></p>
+    </section>
+    <p class="drug-nocode" data-nocode hidden>{T['inv_nocode']}</p>
+    <h2>{T['inv_stores_h']}</h2>
+    <p class="stores">{store_badge(R, lang, T)}</p>
+    <p class="drug-hint">{T['inv_ios']}</p>
+    <p class="drug-hint">{T['inv_android']}</p>
+  </div>
+</main>
+{footer(lang, R, T)}"""
+
+
+# Связь ссылок с приложением (#101/#102): /.well-known/ — iOS Universal Links и Android App Links для /koselig/drug*.
+# Team ID — game/export_presets.cfg (application/app_store_team_id). Отпечатки SHA-256 (20.12.2026, только чтение):
+# ключ подписи Google Play — Android Publisher API generatedApks.list (versionCode 21); ключ загрузки — keytool по
+# ключу из tools/android/aab.conf игры. Отпечатки публичны по своей природе (их отдаёт сам assetlinks.json).
+APPLE_TEAM_ID = "757H9385S9"
+KOSELIG_BUNDLE = "eu.coffeebeansstudio.koselig"
+SHA_PLAY_SIGN = "D7:22:46:27:84:F1:6D:73:18:A2:AE:BA:81:7C:C0:91:AD:7A:46:88:E9:26:11:00:E1:F1:89:C2:E0:87:70:9D"
+SHA_UPLOAD = "5C:39:84:75:10:87:A8:FE:5F:82:53:CC:95:98:81:22:9D:05:6E:48:54:7D:F2:2D:77:9F:FA:A5:DD:73:28:87"
+AASA = {"applinks": {"details": [{"appIDs": [f"{APPLE_TEAM_ID}.{KOSELIG_BUNDLE}"],
+                                  "components": [{"/": "/koselig/drug*", "comment": "Koselig friend invite"}]}]}}
+ASSETLINKS = [{"relation": ["delegate_permission/common.handle_all_urls"],
+               "target": {"namespace": "android_app", "package_name": KOSELIG_BUNDLE,
+                          "sha256_cert_fingerprints": [SHA_PLAY_SIGN, SHA_UPLOAD]}}]
+
+
 def page_404(R, T):
     return f"""<body class="nf">
 <main id="main" class="nf-main">
@@ -691,12 +747,16 @@ def build_pages():
                 h = head(lang, key, T["s_title"], T["s_desc"], R, path) + page_support(lang, R, T)
             elif key == "ads":
                 h = head(lang, key, T["a_title"], T["a_desc"], R, path, og="og-koselig") + page_ads(lang, R, T)
+            elif key == "drug":
+                h = head(lang, key, T["inv_title"], T["inv_desc"], R, path, og="og-koselig") + page_drug(lang, R, T)
             elif key == "delete":
                 h = head(lang, key, T["d_title"], T["d_desc"], R, path, og="og-koselig") + page_legal(lang, R, T, T["d_h1"], T["d_sub"], T["delete_html"], key)
             # header() для правовых страниц получил ключ-заглушку: переписываем ссылки языков на верную страницу
             h = fix_lang_links(h, lang, key, R)
+            if key in NOINDEX:
+                h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"', 1)
             write(path, h)
-            if key != "privacy":
+            if key != "privacy" and key not in NOINDEX:
                 urls.append(f"{DOMAIN}/{path}")
     # BUGS: Arcade Salon — только английский; тексты L["en"] + BUGS (BUGS перекрывает дату)
     T = {**L["en"], **BUGS}
@@ -727,6 +787,9 @@ def build_pages():
     (OUT / ".well-known").mkdir(exist_ok=True)
     (OUT / ".well-known" / "security.txt").write_text(sec, encoding="utf-8")
     (OUT / "security.txt").write_text(sec, encoding="utf-8")
+    # Universal Links / App Links: без расширения у AASA (так требует Apple); .nojekyll ниже — Jekyll не трогает .well-known
+    (OUT / ".well-known" / "apple-app-site-association").write_text(json.dumps(AASA, indent=2) + "\n", encoding="utf-8")
+    (OUT / ".well-known" / "assetlinks.json").write_text(json.dumps(ASSETLINKS, indent=2) + "\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     (OUT / "site.webmanifest").write_text(json.dumps({"name": "Coffee Beans Studio", "short_name": "Coffee Beans", "icons": [{"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}], "theme_color": "#1b2530", "background_color": "#1b2530", "display": "browser"}), encoding="utf-8")
     # css/js/шрифты
@@ -832,6 +895,23 @@ def check_security(out):
                 why = f"не JSON ({str(e)[:40]})"
         if why:
             bad.append(f"ФАЙЛ АНОНСОВ: koselig/anonsy.json: {why}")
+    # Фрагмент адреса приглашения (#s=<секрет> «Друзей») — секрет визитки друга: ни скрипт сайта, ни страницы его не читают
+    # (не location.hash, не .hash, не hashchange) — иначе его можно увезти в Referer, адрес Play или куда угодно (20.12.2026)
+    for p in sorted([*out.rglob("*.html"), *out.rglob("*.js")]):
+        for s in sorted(set(re.findall(r"location\.hash|\.hash\b|hashchange", p.read_text(encoding="utf-8")))):
+            bad.append(f"ЧТЕНИЕ ФРАГМЕНТА: {p.relative_to(out)}: {s}")
+    # Файлы связи приложения (Universal Links / App Links): битый JSON — ссылки молча открывают сайт вместо игры
+    for name, need in (("apple-app-site-association", f"{APPLE_TEAM_ID}.{KOSELIG_BUNDLE}"), ("assetlinks.json", KOSELIG_BUNDLE)):
+        fp = out / ".well-known" / name
+        try:
+            raw = fp.read_text(encoding="utf-8"); json.loads(raw)
+            why = "" if need in raw and "__" not in raw else "нет приложения или незаполненный отпечаток"
+        except FileNotFoundError:
+            why = "нет файла"
+        except ValueError as e:
+            why = f"не JSON ({str(e)[:40]})"
+        if why:
+            bad.append(f"ФАЙЛ СВЯЗИ ПРИЛОЖЕНИЯ: .well-known/{name}: {why}")
     for sp in (out / ".well-known" / "security.txt", out / "security.txt"):
         if not sp.exists():
             bad.append(f"НЕТ SECURITY.TXT: {sp.relative_to(out)}"); continue
@@ -846,7 +926,7 @@ def check_security(out):
 
 
 def podlog():
-    """Самопроверка стража: 7 подлогов в копию docs/ (6 безопасности + битый файл анонсов), каждый обязан быть назван СВОЕЙ строкой. Код 0 — все пойманы, 1 — нет."""
+    """Самопроверка стража: 9 подлогов в копию docs/ (6 безопасности + битый файл анонсов + чтение фрагмента + битый AASA), каждый обязан быть назван СВОЕЙ строкой. Код 0 — все пойманы, 1 — нет."""
     import tempfile
     cases = [  # (имя, правка файла → текст, ожидаемая строка причины)
         ("голый адрес",     "index.html", lambda s: s.replace("</main>", f"<p>{EMAIL}</p></main>", 1), "ГОЛЫЙ АДРЕС ПОЧТЫ: index.html: " + EMAIL),
@@ -855,6 +935,8 @@ def podlog():
         ("снят CSP",        "support/index.html", lambda s: re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", s), "НЕТ CSP: support/index.html"),
         ("встроенный скрипт", "ru/index.html", lambda s: s.replace("</body>", "<script>alert(1)</script></body>", 1), "ВСТРОЕННЫЙ СКРИПТ: ru/index.html: <script>"),
         ("битый файл анонсов", "koselig/anonsy.json", lambda s: s[: len(s) // 2], "ФАЙЛ АНОНСОВ: koselig/anonsy.json: не JSON"),
+        ("скрипт читает фрагмент", "assets/site.js", lambda s: s + "\nconst s = location.hash;\n", "ЧТЕНИЕ ФРАГМЕНТА: assets/site.js: location.hash"),
+        ("битый AASA", ".well-known/apple-app-site-association", lambda s: s[: len(s) // 2], "ФАЙЛ СВЯЗИ ПРИЛОЖЕНИЯ: .well-known/apple-app-site-association: не JSON"),
         ("security.txt просрочен", ".well-known/security.txt", lambda s: re.sub(r"Expires: \S+", "Expires: 2020-01-01T00:00:00.000Z", s), "SECURITY.TXT ПРОСРОЧЕН: .well-known/security.txt: 2020-01-01T00:00:00.000Z"),
     ]
     missed = 0

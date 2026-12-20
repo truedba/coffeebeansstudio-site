@@ -2396,3 +2396,115 @@ ADS = {
 }
 for _l, _d in ADS.items():
     L[_l].update(_d)
+
+# Страница приглашения «Друзья» /koselig/drug/ (20.12.2026, #101/#102): строки — слепой UX-редактор (агент, 7 языков, тон на «ты»),
+# названия экранов игры дословно из game/assets/i18n/teksty.csv (DRUZ_TITLE, DRUZ_EST_KOD). Имени пригласившего страница не знает.
+DRUG = {
+ "ru": {
+  "inv_title": "Приглашение в Koselig",
+  "inv_desc": "Уютная деревянная головоломка про то, как донести ёлку домой. Поставь игру и добавь друга по коду — посмотрим, кто пройдёт дальше.",
+  "inv_h1": "Тебя позвали в Koselig",
+  "inv_lead": "Уютная головоломка: укладывай фигуры в лоток и помоги мальчику донести ёлку домой. Кто из вас пройдёт дальше?",
+  "inv_stores_h": "Сначала поставь игру",
+  "inv_code_h": "Код друга, который тебя позвал",
+  "inv_copy": "Скопировать код",
+  "inv_copied": "Скопировано",
+  "inv_copy_fail": "Не получилось. Выдели код и скопируй его.",
+  "inv_ios": "iPhone: после установки нажми ту же ссылку ещё раз. Или открой «Друзья» → «У меня есть код» и введи код.",
+  "inv_android": "Android: поставь игру по кнопке Google Play — она сама узнает код. Потом открой «Друзья».",
+  "inv_nocode": "В ссылке нет кода. Попроси друга прислать ссылку ещё раз.",
+  "inv_card_alt": "Открытка-приглашение в Koselig"
+ },
+ "en": {
+  "inv_title": "Invitation to Koselig",
+  "inv_desc": "A cozy wooden puzzle about carrying a tree home. Install the game and add your friend by code to see who gets further.",
+  "inv_h1": "You’ve been invited to Koselig",
+  "inv_lead": "A cozy puzzle: fit pieces into a wooden tray and help a boy carry his tree home. Who will get further?",
+  "inv_stores_h": "First, get the game",
+  "inv_code_h": "Code from the friend who invited you",
+  "inv_copy": "Copy code",
+  "inv_copied": "Copied",
+  "inv_copy_fail": "Couldn’t copy. Select the code and copy it yourself.",
+  "inv_ios": "iPhone: after installing, tap the same link again. Or open “Friends” → “I have a code” and enter the code.",
+  "inv_android": "Android: install with the Google Play button and the game will pick up the code. Then open “Friends”.",
+  "inv_nocode": "There’s no code in this link. Ask your friend to send the link again.",
+  "inv_card_alt": "Invitation card for Koselig"
+ },
+ "es": {
+  "inv_title": "Invitación a Koselig",
+  "inv_desc": "Un acogedor rompecabezas de madera: lleva el árbol a casa. Instala el juego y añade a tu amigo con su código para ver quién llega más lejos.",
+  "inv_h1": "Te han invitado a Koselig",
+  "inv_lead": "Encaja piezas en una bandeja de madera y ayuda a un niño a llevar el árbol a casa. ¿Quién llegará más lejos?",
+  "inv_stores_h": "Primero, instala el juego",
+  "inv_code_h": "Código del amigo que te invitó",
+  "inv_copy": "Copiar código",
+  "inv_copied": "Copiado",
+  "inv_copy_fail": "No se pudo copiar. Selecciona el código y cópialo tú.",
+  "inv_ios": "iPhone: tras instalarlo, toca otra vez el mismo enlace. O abre «Amigos» → «Tengo un código» e introduce el código.",
+  "inv_android": "Android: instálalo con el botón de Google Play y el juego reconocerá el código. Luego abre «Amigos».",
+  "inv_nocode": "El enlace no tiene código. Pide a tu amigo que te lo envíe otra vez.",
+  "inv_card_alt": "Postal de invitación a Koselig"
+ },
+ "de": {
+  "inv_title": "Einladung zu Koselig",
+  "inv_desc": "Ein gemütliches Holzpuzzle: Bring den Baum nach Hause. Installiere das Spiel und füge deinen Freund per Code hinzu – wer kommt weiter?",
+  "inv_h1": "Du bist zu Koselig eingeladen",
+  "inv_lead": "Lege Teile in ein Holztablett und hilf einem Jungen, den Baum heimzutragen. Wer von euch kommt weiter?",
+  "inv_stores_h": "Zuerst das Spiel installieren",
+  "inv_code_h": "Code des Freundes, der dich einlädt",
+  "inv_copy": "Code kopieren",
+  "inv_copied": "Kopiert",
+  "inv_copy_fail": "Kopieren ging nicht. Markiere den Code und kopiere ihn.",
+  "inv_ios": "iPhone: Tippe nach der Installation noch einmal auf denselben Link. Oder öffne „Freunde“ → „Ich habe einen Code“.",
+  "inv_android": "Android: Installiere über den Google-Play-Button – das Spiel erkennt den Code selbst. Dann öffne „Freunde“.",
+  "inv_nocode": "Im Link fehlt der Code. Bitte deinen Freund, ihn noch einmal zu schicken.",
+  "inv_card_alt": "Einladungskarte für Koselig"
+ },
+ "fr": {
+  "inv_title": "Invitation à Koselig",
+  "inv_desc": "Un puzzle en bois tout doux : ramène le sapin à la maison. Installe le jeu et ajoute ton ami avec son code pour voir qui ira le plus loin.",
+  "inv_h1": "On t’invite dans Koselig",
+  "inv_lead": "Place les pièces dans un plateau en bois et aide un garçon à ramener son sapin. Qui ira le plus loin ?",
+  "inv_stores_h": "D’abord, installe le jeu",
+  "inv_code_h": "Code de l’ami qui t’invite",
+  "inv_copy": "Copier le code",
+  "inv_copied": "Copié",
+  "inv_copy_fail": "Copie impossible. Sélectionne le code et copie-le toi-même.",
+  "inv_ios": "iPhone : après l’installation, touche à nouveau le même lien. Ou ouvre « Amis » → « J’ai un code ».",
+  "inv_android": "Android : installe le jeu avec le bouton Google Play, il reconnaîtra le code. Puis ouvre « Amis ».",
+  "inv_nocode": "Ce lien n’a pas de code. Demande à ton ami de te le renvoyer.",
+  "inv_card_alt": "Carte d’invitation à Koselig"
+ },
+ "it": {
+  "inv_title": "Invito a Koselig",
+  "inv_desc": "Un rompicapo di legno accogliente: porta l’albero a casa. Installa il gioco e aggiungi il tuo amico con il codice per vedere chi va più lontano.",
+  "inv_h1": "Ti hanno invitato a Koselig",
+  "inv_lead": "Sistema i pezzi in un vassoio di legno e aiuta un bambino a portare l’albero a casa. Chi va più lontano?",
+  "inv_stores_h": "Prima installa il gioco",
+  "inv_code_h": "Codice dell’amico che ti ha invitato",
+  "inv_copy": "Copia codice",
+  "inv_copied": "Copiato",
+  "inv_copy_fail": "Copia non riuscita. Seleziona il codice e copialo tu.",
+  "inv_ios": "iPhone: dopo l’installazione tocca di nuovo lo stesso link. Oppure apri «Amici» → «Ho un codice» e inserisci il codice.",
+  "inv_android": "Android: installa il gioco con il pulsante Google Play e riconoscerà il codice. Poi apri «Amici».",
+  "inv_nocode": "Nel link manca il codice. Chiedi al tuo amico di inviarlo di nuovo.",
+  "inv_card_alt": "Cartolina d’invito a Koselig"
+ },
+ "pl": {
+  "inv_title": "Zaproszenie do Koselig",
+  "inv_desc": "Przytulna drewniana łamigłówka: zanieś choinkę do domu. Zainstaluj grę i dodaj znajomego kodem — zobaczcie, kto zajdzie dalej.",
+  "inv_h1": "Zaproszono cię do Koselig",
+  "inv_lead": "Układaj klocki w drewnianej tacy i pomóż chłopcu donieść choinkę do domu. Kto z was zajdzie dalej?",
+  "inv_stores_h": "Najpierw zainstaluj grę",
+  "inv_code_h": "Kod znajomego, który cię zaprosił",
+  "inv_copy": "Kopiuj kod",
+  "inv_copied": "Skopiowano",
+  "inv_copy_fail": "Nie udało się. Zaznacz kod i skopiuj go ręcznie.",
+  "inv_ios": "iPhone: po instalacji stuknij ten sam link jeszcze raz. Albo otwórz „Znajomi” → „Mam kod” i wpisz kod.",
+  "inv_android": "Android: zainstaluj grę przyciskiem Google Play — sama rozpozna kod. Potem otwórz „Znajomi”.",
+  "inv_nocode": "W linku nie ma kodu. Poproś znajomego, żeby wysłał go jeszcze raz.",
+  "inv_card_alt": "Kartka z zaproszeniem do Koselig"
+ }
+}
+for _l, _d in DRUG.items():
+    L[_l].update(_d)

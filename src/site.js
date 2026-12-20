@@ -28,6 +28,56 @@
     }
   }
 
+  // «Друзья»: приглашение koselig/drug/ (ссылка из игры …/drug?k=КОД&d=<открытка>#s=<секрет>). Берём ТОЛЬКО годное из
+  // строки запроса: k — 6 знаков алфавита кода игры, d — одна из шести открыток. Фрагмент адреса (секрет) здесь не читается
+  // НИКОГДА — страж сборки «ЧТЕНИЕ ФРАГМЕНТА» валит сборку на любое обращение к нему. Текст — только textContent.
+  const drug = document.body.dataset.drug;
+  if (drug) {
+    const q = new URLSearchParams(location.search);
+    const k = (q.get('k') || '').toUpperCase().replace(/-/g, '');
+    const kod = /^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/.test(k) ? k : '';
+    const d = ['gnom', 'malchik', 'volk', 'kot', 'zajka', 'medved'].includes(q.get('d')) ? q.get('d') : 'gnom';
+    const keep = new URLSearchParams();
+    if (kod) keep.set('k', kod);
+    if (d !== 'gnom') keep.set('d', d);
+    const tail = keep.toString() ? '?' + keep.toString() : '';
+    const langLinks = [...document.querySelectorAll('[data-langs] a[hreflang]')];
+    // английская /koselig/drug/ — адрес из игры для всех: переводим на язык телефона (если игрок сам не выбрал язык),
+    // перенося только k и d; фрагмент при этом отбрасывается (в адресную строку языковой страницы секрет не попадает)
+    let chosen = '';
+    try { chosen = sessionStorage.getItem('drug-lang') || ''; } catch (e) { /* хранилище закрыто — не помним выбор */ }
+    if (drug === 'en' && !chosen) {
+      const want = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase());
+      const hit = want.map((l) => langLinks.find((a) => a.hreflang === l)).find(Boolean);
+      if (hit && hit.hreflang !== 'en') { location.replace(hit.href + tail); return; }
+    }
+    for (const a of langLinks) {
+      a.href += tail;
+      a.addEventListener('click', () => { try { sessionStorage.setItem('drug-lang', a.hreflang); } catch (e) { /* без памяти */ } });
+    }
+    for (const f of document.querySelectorAll('[data-card]')) f.classList.toggle('on', f.dataset.card === d);
+    const box = document.querySelector('[data-code-box]');
+    if (kod) {
+      document.querySelector('[data-code-text]').textContent = kod.slice(0, 3) + '-' + kod.slice(3);
+      box.hidden = false;
+      const play = document.querySelector('a.badge[href*="play.google.com"]');
+      if (play) play.href += '&referrer=' + encodeURIComponent('k=' + kod);
+      const msg = document.querySelector('[data-copy-msg]');
+      document.querySelector('[data-copy]').addEventListener('click', () => {
+        const sel = () => {   // запасной путь: выделить код, чтобы человек скопировал сам
+          const r = document.createRange(); r.selectNodeContents(document.querySelector('[data-code-text]'));
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          msg.textContent = msg.dataset.fail;
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(kod).then(() => { msg.textContent = msg.dataset.ok; }, sel);
+        } else sel();
+      });
+    } else {
+      document.querySelector('[data-nocode]').hidden = false;
+    }
+  }
+
   // переключатель языков (<details>): закрыть по клику мимо и по Esc — без таймеров, только по событию
   const langs = document.querySelector('[data-langs]');
   if (langs) {

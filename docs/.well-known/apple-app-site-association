@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "757H9385S9.eu.coffeebeansstudio.koselig"
+        ],
+        "components": [
+          {
+            "/": "/koselig/drug*",
+            "comment": "Koselig friend invite"
+          }
+        ]
+      }
+    ]
+  }
+}
