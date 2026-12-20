@@ -37,7 +37,7 @@ L["en"] = dict(
     ch2_cta="About the game",
     hb_sub="A retro CRT space shooter",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Two space shooters in one glowing terminal: 300 waves and 100 bosses drawn in ASCII characters.",
-    hb_note="Coming soon to the App Store · in English",
+    hb_note="iPhone and iPad · in English",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'Up to three stars on every tray',
@@ -341,7 +341,7 @@ L["ru"] = dict(
     ch2_cta="Об игре",
     hb_sub="Ретро-космический шутер на экране ЭЛТ",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Два космических шутера в одном светящемся терминале: 300 волн и 100 боссов, нарисованных символами ASCII.",
-    hb_note="Скоро в App Store · на английском",
+    hb_note="iPhone и iPad · на английском",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'До трёх звёзд за каждый лоток',
@@ -630,7 +630,7 @@ L["pl"] = dict(
     ch2_cta="O grze",
     hb_sub="Retro kosmiczna strzelanka w stylu CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Dwie kosmiczne strzelanki w jednym świecącym terminalu: 300 fal i 100 bossów narysowanych znakami ASCII.",
-    hb_note="Wkrótce w App Store · po angielsku",
+    hb_note="iPhone i iPad · po angielsku",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'Do trzech gwiazdek za każdą tackę',
@@ -920,7 +920,7 @@ L["es"] = dict(
     ch2_cta="Sobre el juego",
     hb_sub="Un shooter espacial retro en pantalla CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Dos shooters espaciales en un mismo terminal luminoso: 300 oleadas y 100 jefes dibujados con caracteres ASCII.",
-    hb_note="Próximamente en la App Store · en inglés",
+    hb_note="iPhone y iPad · en inglés",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'Hasta tres estrellas en cada bandeja',
@@ -1227,7 +1227,7 @@ L["de"] = dict(
     ch2_cta="Mehr zum Spiel",
     hb_sub="Ein Retro-Weltraumshooter im CRT-Look",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Zwei Weltraumshooter in einem leuchtenden Terminal: 300 Wellen und 100 Bossgegner aus ASCII-Zeichen.",
-    hb_note="Bald im App Store · auf Englisch",
+    hb_note="iPhone und iPad · auf Englisch",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'Bis zu drei Sterne für jeden Rahmen',
@@ -1534,7 +1534,7 @@ L["fr"] = dict(
     ch2_cta="À propos du jeu",
     hb_sub="Un shoot’em up spatial rétro sur écran CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Deux shoot’em up spatiaux dans un même terminal lumineux : 300 vagues et 100 boss dessinés en caractères ASCII.",
-    hb_note="Bientôt sur l’App Store · en anglais",
+    hb_note="iPhone et iPad · en anglais",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'Jusqu’à trois étoiles par plateau',
@@ -1841,7 +1841,7 @@ L["it"] = dict(
     ch2_cta="Tutto sul gioco",
     hb_sub="Uno sparatutto spaziale retrò su schermo CRT",  # блок BUGS на главной (игра на английском; страница /bugs/ — только английская)
     hb_p="Due sparatutto spaziali in un unico terminale luminoso: 300 ondate e 100 boss disegnati con caratteri ASCII.",
-    hb_note="Presto su App Store · in inglese",
+    hb_note="iPhone e iPad · in inglese",
     # главная 02.12.2026: Koselig вышел (App Store 1.0.14), список и «Новое» — из карточки App Store 1.0.14
     hk_feats=[
         'Fino a tre stelle per ogni vassoio',
@@ -2284,11 +2284,11 @@ BUGS = dict(
     b_kicker="A game by Coffee Beans Studio",
     b_h1="BUGS", b_h1_sub="Arcade Salon",
     b_lead="Two space shooters in one glowing CRT terminal. Every alien swarm and every boss is drawn in living ASCII characters.",
-    b_soon="Coming soon to the App Store",
+    b_soon="iPhone and iPad · in English",
     b_modes_h="Two shooters, one salon",
     b_modes=[
-        ("bmode_classic", "Classic", "Hold the line against twelve invader formations, swooping wasps, scout UFOs and crumbling bunkers.",
-         "Classic mode: rows of ASCII invaders under a UFO"),
+        ("bmode_classic", "Classic", "Hold the line against twelve alien formations, swooping wasps, scout UFOs and crumbling bunkers.",
+         "Classic mode: rows of ASCII aliens under a UFO"),
         ("bmode_arena", "360° Arena", "Fly freely across the whole grid, flank the shield wardens from behind, clear the mines and break the turret nodes before the sector overloads.",
          "360° Arena: a turret node destroyed, the message NODE DOWN"),
     ],

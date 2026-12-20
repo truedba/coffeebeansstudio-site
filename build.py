@@ -200,6 +200,9 @@ KOSELIG_PLAY = "https://play.google.com/store/apps/details?id=eu.coffeebeansstud
 # src/badges/google-play-<язык>.png: PNG Google, обрезаны прозрачные поля (magick -trim) и уменьшены до высоты 144 (3× от 48).
 # Ширина при высоте 48 — из файла. Подпись alt — gp_store_alt (ровно надпись значка на языке).
 GP_W48 = {"en": 161}
+# BUGS вышел в App Store 20.12.2026 — значок вместо «Coming soon». В Google Play его ещё нет:
+# закрытый тест, публичной карточки не будет до выхода в рабочую версию, поэтому значка Play у BUGS нет.
+BUGS_APP_STORE = "https://apps.apple.com/app/bugs-arcade-salon/id6841664160"
 # Официальные значки «Download on the App Store» (Apple Marketing Tools, 02.12.2026) — src/badges/app-store-<язык>.svg,
 # файлы Apple без правок; ширина при высоте 40 — из viewBox каждого файла (французский шире).
 BADGE_W40 = {"fr": 126.50751}
@@ -210,15 +213,18 @@ MAIL_U, MAIL_D, MAIL_T = EMAIL.split("@")[0], EMAIL.split("@")[1].rsplit(".", 1)
 MAIL_TEXT = f"{MAIL_U} [at] {MAIL_D} [dot] {MAIL_T}"
 
 
-def store_badge(R, lang, T):
+def store_badge(R, lang, T, app_store=None, play=KOSELIG_PLAY):
     """Официальные значки «Download on the App Store» (SVG Apple) и «Get it on Google Play» (PNG Google) высотой 48 px
-    (Apple: не меньше 40) — главная и страница игры."""
+    (Apple: не меньше 40) — главная и страница игры. По умолчанию ведут на Koselig; BUGS передаёт свой адрес
+    App Store и play=None: в Google Play его пока нет."""
     bw = BADGE_W40.get(lang, 119.66407) * 1.2
     gw = GP_W48.get(lang, 162)
-    return (f'<a class="badge" href="{KOSELIG_APP_STORE}" rel="noopener">'
-            f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>'
-            f'<a class="badge" href="{KOSELIG_PLAY}" rel="noopener">'
-            f'<img src="{R}assets/badges/google-play-{lang}.png" alt="{html.escape(T["gp_store_alt"])}" width="{gw}" height="48"></a>')
+    znachki = (f'<a class="badge" href="{app_store or KOSELIG_APP_STORE}" rel="noopener">'
+               f'<img src="{R}assets/badges/app-store-{lang}.svg" alt="{html.escape(T["hk_store_alt"])}" width="{bw:.0f}" height="48"></a>')
+    if play:
+        znachki += (f'<a class="badge" href="{play}" rel="noopener">'
+                    f'<img src="{R}assets/badges/google-play-{lang}.png" alt="{html.escape(T["gp_store_alt"])}" width="{gw}" height="48"></a>')
+    return znachki
 
 
 def mail_link(R, lang, cls="", subject="", sup="support"):
@@ -411,7 +417,8 @@ def page_home(lang, R, T):
       <h2 id="gb-h" class="game-title" lang="en">BUGS</h2>
       <p class="game-sub">{T['hb_sub']}</p>
       <p>{T['hb_p']}</p>
-      <p class="stores">{T['hb_note']}</p>
+      <p class="stores">{store_badge(R, lang, T, BUGS_APP_STORE, play=None)}</p>
+      <p class="stores-sub">{T['hb_note']}</p>
       <a class="btn" href="{R}{lp(lang, 'bugs')}" hreflang="en">{T['ch2_cta']}</a>
     </div>
   </div>
@@ -537,7 +544,8 @@ def page_bugs(lang, R, T):
     <p class="kicker">{T['b_kicker']}</p>
     <h1>{T['b_h1']} <span>{T['b_h1_sub']}</span></h1>
     <p class="lead">{T['b_lead']}</p>
-    <p class="stores-note">{T['b_soon']}</p>
+    <p class="stores">{store_badge(R, lang, T, BUGS_APP_STORE, play=None)}</p>
+    <p class="stores-sub">{T['b_soon']}</p>
   </div>
 </section>
 
