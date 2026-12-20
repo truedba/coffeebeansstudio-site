@@ -331,6 +331,12 @@ body.paused *{animation-play-state:paused!important}
 .drug-code .drug-msg{margin:0 0 6px}
 .drug-code .btn{border:0;font-family:var(--text);font-size:1rem;cursor:pointer}
 .drug-msg{min-height:1.6em;font-size:.95rem;color:var(--sage)}
+/* iPhone: «Скопировать приглашение и скачать» — главная кнопка (20.12); «Скопировать код» — тихая, контуром */
+.drug-ios[hidden]{display:none}
+.drug-code .btn-ios{white-space:normal;text-align:left;line-height:1.3}
+.drug-note{font-size:.92rem;color:#ded3c1}
+.drug-code .btn-quiet{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(236,227,211,.45)}
+.drug-code .btn-quiet:hover{color:var(--cream);box-shadow:inset 0 0 0 1px var(--candle)}
 .drug-nocode{border-left:2px solid var(--candle);padding-left:14px;color:#ded3c1}
 .drug-hint{color:#ded3c1;font-size:.98rem}
 @media (max-width:760px){

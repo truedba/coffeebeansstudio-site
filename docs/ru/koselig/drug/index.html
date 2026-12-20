@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="preload" href="../../../assets/fonts/CormorantGaramond-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=79170f9b32">
+<link rel="stylesheet" href="../../../assets/site.css?v=4449cb29b1">
 </head>
 <body class="legal drug" data-drug="ru">
 <a class="skip" href="#main">К содержанию</a>
@@ -44,13 +44,18 @@
     <section class="drug-code" data-code-box hidden>
       <h2>Код друга, который тебя позвал</h2>
       <p class="drug-kod" data-code-text></p>
-      <p><button class="btn" type="button" data-copy>Скопировать код</button></p>
+      <div class="drug-ios" data-ios-box>
+        <p><button class="btn btn-ios" type="button" data-copy-go>Скопировать приглашение и скачать</button></p>
+        <p class="drug-note">Приглашение скопируется. Поставь игру, открой её и нажми «Вставить приглашение».</p>
+        <p class="drug-msg" data-go-msg data-ok="Приглашение скопировано. Открываем App Store…" data-fail="Не получилось скопировать. Запиши код и скачай игру кнопкой ниже." aria-live="polite"></p>
+      </div>
+      <p><button class="btn btn-quiet" type="button" data-copy>Скопировать код</button></p>
       <p class="drug-msg" data-copy-msg data-ok="Скопировано" data-fail="Не получилось. Выдели код и скопируй его." aria-live="polite"></p>
     </section>
     <p class="drug-nocode" data-nocode hidden>В ссылке нет кода. Попроси друга прислать ссылку ещё раз.</p>
     <h2>Сначала поставь игру</h2>
     <p class="stores"><a class="badge" href="https://apps.apple.com/app/koselig/id6834856185" rel="noopener"><img src="../../../assets/badges/app-store-ru.svg" alt="Загрузите в App Store" width="144" height="48"></a><a class="badge" href="https://play.google.com/store/apps/details?id=eu.coffeebeansstudio.koselig" rel="noopener"><img src="../../../assets/badges/google-play-ru.png" alt="Скачать из Google Play" width="162" height="48"></a></p>
-    <p class="drug-hint">iPhone: после установки нажми ту же ссылку ещё раз. Или открой «Друзья» → «У меня есть код» и введи код.</p>
+    <p class="drug-hint">На iPhone: открой игру и нажми «Вставить приглашение». Не вышло — нажми эту ссылку ещё раз или открой «Друзья» → «У меня есть код» и введи код.</p>
     <p class="drug-hint">Android: поставь игру по кнопке Google Play — она сама узнает код. Потом открой «Друзья».</p>
   </div>
 </main>

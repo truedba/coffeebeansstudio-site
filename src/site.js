@@ -62,6 +62,20 @@
       box.hidden = false;
       const play = document.querySelector('a.badge[href*="play.google.com"]');
       if (play) play.href += '&referrer=' + encodeURIComponent('k=' + kod);
+      // iPhone (владелец 20.12): «Скопировать приглашение и скачать» — по нажатию друга ссылка-приглашение (k и d из
+      // строки запроса, фрагмента нет) уходит в буфер, сообщение видно, потом открывается App Store; в игре — «Вставить
+      // приглашение». Не скопировалось — App Store не открываем: остаются код и значки. Android — блок скрыт (Install Referrer)
+      const iosBox = document.querySelector('[data-ios-box]');
+      if (/Android/i.test(navigator.userAgent)) iosBox.hidden = true;
+      const priglashenie = 'https://coffeebeansstudio.eu/koselig/drug?' + keep.toString();
+      const gmsg = document.querySelector('[data-go-msg]');
+      const store = document.querySelector('a.badge[href*="apps.apple.com"]');
+      document.querySelector('[data-copy-go]').addEventListener('click', () => {
+        const fail = () => { gmsg.textContent = gmsg.dataset.fail; };
+        const ok = () => { gmsg.textContent = gmsg.dataset.ok; if (store) setTimeout(() => { location.href = store.href; }, 900); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(priglashenie).then(ok, fail);
+        else fail();
+      });
       const msg = document.querySelector('[data-copy-msg]');
       document.querySelector('[data-copy]').addEventListener('click', () => {
         const sel = () => {   // запасной путь: выделить код, чтобы человек скопировал сам
