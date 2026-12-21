@@ -125,7 +125,7 @@ OG-картинки: `src/og.html` + `work/og.mjs` (Playwright, Chrome) → `doc
   `scripts/druzya_ekran.gd` (Удалить мой профиль / Удалить из друзей / Заблокировать / Пожаловаться на имя письмом / Сменить код),
   `scripts/igra.gd` (страны `FRIENDS_STRANY_NET` = RU,BY по витрине магазина, запасной — регион телефона; Install Referrer;
   «Удалить мои данные» сначала предлагает удалить профиль), App Check `foundation/appcheck/appcheck_klient.gd` (Play Integrity;
-  App Attest, запасной DeviceCheck), события `scripts/ev_game.gd` `DRUZYA_SOBYTIYA` (7 событий, §4), правила
+  App Attest, запасной DeviceCheck), события `scripts/ev_game.gd` `DRUZYA_SOBYTIYA` (9 событий, §4: +friend_blocked/friend_unblocked, main 21.12.2026; буфер обмена — только по «Вставить», `druzya_ekran.gd` clipboard_get, §12), правила
   `docs/druzya/firestore.rules`, Firestore eur3, TTL Firestore по `istekaet` (удаление обычно ≤ 24 ч после срока). «28 дней» и
   чистильщика больше нет — не писать. Основания: §8 — 6(1)(b) для «Друзей», 6(1)(f) для App Check и жалоб на имена.
   Тексты 7 языков — агент-редактор, вычитка — слепые носители по одному на язык (build-integrity bld.52), 20.12.2026.
