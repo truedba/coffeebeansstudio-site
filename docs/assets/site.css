@@ -494,6 +494,9 @@ body.paused *{animation-play-state:paused!important}
 .drug-code .drug-msg{margin:0 0 6px}
 .drug-code .btn{border:0;font-family:var(--text);font-size:1rem;cursor:pointer}
 .drug-msg{min-height:1.6em;font-size:.95rem;color:var(--sage)}
+/* Android (21.12): «Открываем Google Play…» — 0.8 с перед переходом; код и значки остаются запасным путём */
+.drug-play{font-size:1rem;color:var(--sage);margin:0 0 .6em}
+.drug-play[hidden]{display:none}
 /* iPhone: «Скопировать приглашение и скачать» — главная кнопка (20.12); «Скопировать код» — тихая, контуром */
 .drug-ios[hidden]{display:none}
 .drug-code .btn-ios{white-space:normal;text-align:left;line-height:1.3}

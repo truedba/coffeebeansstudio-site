@@ -62,11 +62,24 @@
       box.hidden = false;
       const play = document.querySelector('a.badge[href*="play.google.com"]');
       if (play) play.href += '&referrer=' + encodeURIComponent('k=' + kod);
+      const android = /Android/i.test(navigator.userAgent);
+      // Android (владелец 21.12): сам переводит в Google Play — та же ссылка с &referrer=k%3D<КОД> — через 0.8 с с надписью
+      // «Открываем Google Play…»; код и значки остаются на странице запасным путём. Один раз за вкладку на код
+      // (sessionStorage): «Назад» из Play не уводит снова. Хранилище закрыто — не переводим (нечем отличить возврат).
+      // iPhone и компьютер — никогда: страж сборки «РЕДИРЕКТ В PLAY НЕ ТОЛЬКО ДЛЯ ANDROID»
+      if (android && play) {
+        let uzhe = true;
+        try { uzhe = sessionStorage.getItem('drug-play') === kod; sessionStorage.setItem('drug-play', kod); } catch (e) { uzhe = true; }
+        if (!uzhe) {
+          document.querySelector('[data-play-msg]').hidden = false;
+          setTimeout(() => { location.href = play.href; }, 800);
+        }
+      }
       // iPhone (владелец 20.12): «Скопировать приглашение и скачать» — по нажатию друга ссылка-приглашение (k и d из
       // строки запроса, фрагмента нет) уходит в буфер, сообщение видно, потом открывается App Store; в игре — «Вставить
       // приглашение». Не скопировалось — App Store не открываем: остаются код и значки. Android — блок скрыт (Install Referrer)
       const iosBox = document.querySelector('[data-ios-box]');
-      if (/Android/i.test(navigator.userAgent)) iosBox.hidden = true;
+      if (android) iosBox.hidden = true;
       const priglashenie = 'https://coffeebeansstudio.eu/koselig/drug?' + keep.toString();
       const gmsg = document.querySelector('[data-go-msg]');
       const store = document.querySelector('a.badge[href*="apps.apple.com"]');

@@ -3,7 +3,7 @@
 
   python3 build.py            страницы + картинки (картинки пересобираются, только если их нет)
   python3 build.py --pages    только страницы
-  python3 build.py --podlog   самопроверка стража: подложить 10 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
+  python3 build.py --podlog   самопроверка стража: подложить 11 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
   python3 build.py -h         справка (код 0)
 
 Коды: 0 собрано · 1 собрано, но проверка нашла нарушение · 2 не состоялось (нет исходников, неизвестный ключ).
@@ -681,6 +681,7 @@ def page_drug(lang, R, T):
     <section class="drug-code" data-code-box hidden>
       <h2>{T['inv_code_h']}</h2>
       <p class="drug-kod" data-code-text></p>
+      <p class="drug-play" data-play-msg hidden aria-live="polite">{T['inv_android_go']}</p>
       <div class="drug-ios" data-ios-box>
         <p><button class="btn btn-ios" type="button" data-copy-go>{T['inv_ios_btn']}</button></p>
         <p class="drug-note">{T['inv_ios_note']}</p>
@@ -918,6 +919,18 @@ def check_security(out):
             seg = js[i:m.start()] if i >= 0 else ""
             if i < 0 or not re.match(r"addEventListener\(\s*['\"]click['\"]", seg) or seg.count("{") <= seg.count("}"):
                 bad.append(f"КОПИЯ БЕЗ НАЖАТИЯ: {p.relative_to(out)}: строка {js.count(chr(10), 0, m.start()) + 1}")
+    # Переход в Google Play без нажатия — ТОЛЬКО на Android (владелец 21.12): переход на play (location.href/assign/replace)
+    # ровно один и лежит внутри ещё открытого блока if (android…), где android — признак по navigator.userAgent
+    js_put = out / "assets" / "site.js"
+    js = js_put.read_text(encoding="utf-8") if js_put.exists() else ""
+    perehody = list(re.finditer(r"location\.(?:href\s*=|assign\(|replace\()\s*play\b", js))
+    if len(perehody) != 1:
+        bad.append(f"РЕДИРЕКТ В PLAY ПРОПАЛ ИЛИ ЗАДВОЕН: assets/site.js: переходов {len(perehody)}, ждали 1")
+    for m in perehody:
+        j = js.rfind("if (android", 0, m.start())
+        seg = js[j:m.start()] if j >= 0 else ""
+        if j < 0 or seg.count("{") <= seg.count("}") or "const android = /Android/i.test(navigator.userAgent)" not in js:
+            bad.append(f"РЕДИРЕКТ В PLAY НЕ ТОЛЬКО ДЛЯ ANDROID: assets/site.js: строка {js.count(chr(10), 0, m.start()) + 1}")
     # Файлы связи приложения (Universal Links / App Links): битый JSON — ссылки молча открывают сайт вместо игры
     for name, need in (("apple-app-site-association", f"{APPLE_TEAM_ID}.{KOSELIG_BUNDLE}"), ("assetlinks.json", KOSELIG_BUNDLE)):
         fp = out / ".well-known" / name
@@ -955,6 +968,7 @@ def podlog():
         ("битый файл анонсов", "koselig/anonsy.json", lambda s: s[: len(s) // 2], "ФАЙЛ АНОНСОВ: koselig/anonsy.json: не JSON"),
         ("скрипт читает фрагмент", "assets/site.js", lambda s: s + "\nconst s = location.hash;\n", "ЧТЕНИЕ ФРАГМЕНТА: assets/site.js: location.hash"),
         ("копия без нажатия", "assets/site.js", lambda s: s.replace("    if (kod) {\n", "    if (kod) {\n      navigator.clipboard.writeText(kod);\n", 1), "КОПИЯ БЕЗ НАЖАТИЯ: assets/site.js"),
+        ("переход в Play всем", "assets/site.js", lambda s: s.replace("if (android && play) {", "if (play) {", 1), "РЕДИРЕКТ В PLAY НЕ ТОЛЬКО ДЛЯ ANDROID: assets/site.js"),
         ("битый AASA", ".well-known/apple-app-site-association", lambda s: s[: len(s) // 2], "ФАЙЛ СВЯЗИ ПРИЛОЖЕНИЯ: .well-known/apple-app-site-association: не JSON"),
         ("security.txt просрочен", ".well-known/security.txt", lambda s: re.sub(r"Expires: \S+", "Expires: 2020-01-01T00:00:00.000Z", s), "SECURITY.TXT ПРОСРОЧЕН: .well-known/security.txt: 2020-01-01T00:00:00.000Z"),
     ]

@@ -2415,6 +2415,7 @@ DRUG = {
   "inv_ios_note": "Приглашение скопируется. Поставь игру, открой её и нажми «Вставить приглашение».",
   "inv_ios_copied": "Приглашение скопировано. Открываем App Store…",
   "inv_ios_fail": "Не получилось скопировать. Запиши код и скачай игру кнопкой ниже.",
+  "inv_android_go": "Открываем Google Play…",
   "inv_android": "Android: поставь игру по кнопке Google Play — она сама узнает код. Потом открой «Друзья».",
   "inv_nocode": "В ссылке нет кода. Попроси друга прислать ссылку ещё раз.",
   "inv_card_alt": "Открытка-приглашение в Koselig"
@@ -2434,6 +2435,7 @@ DRUG = {
   "inv_ios_note": "This copies the invite. After installing, open the game and tap “Paste invite”.",
   "inv_ios_copied": "Invite copied! Opening the App Store…",
   "inv_ios_fail": "Couldn’t copy the invite. Write down the code, then get the game with the button below.",
+  "inv_android_go": "Opening Google Play…",
   "inv_android": "Android: install with the Google Play button and the game will pick up the code. Then open “Friends”.",
   "inv_nocode": "There’s no code in this link. Ask your friend to send the link again.",
   "inv_card_alt": "Invitation card for Koselig"
@@ -2453,6 +2455,7 @@ DRUG = {
   "inv_ios_note": "Copiaremos la invitación. Cuando instales el juego, ábrelo y toca «Pegar invitación».",
   "inv_ios_copied": "Invitación copiada. Abriendo el App Store…",
   "inv_ios_fail": "No se pudo copiar. Apunta el código y descarga el juego con el botón de abajo.",
+  "inv_android_go": "Abriendo Google Play…",
   "inv_android": "Android: instálalo con el botón de Google Play y el juego reconocerá el código. Luego abre «Amigos».",
   "inv_nocode": "El enlace no tiene código. Pide a tu amigo que te lo envíe otra vez.",
   "inv_card_alt": "Postal de invitación a Koselig"
@@ -2472,6 +2475,7 @@ DRUG = {
   "inv_ios_note": "Wir kopieren die Einladung. Wenn das Spiel installiert ist, öffne es und tippe auf „Einladung einfügen“.",
   "inv_ios_copied": "Einladung kopiert. Der App Store öffnet sich …",
   "inv_ios_fail": "Kopieren hat nicht geklappt. Merk dir den Code und lade das Spiel über den Button unten.",
+  "inv_android_go": "Google Play öffnet sich …",
   "inv_android": "Android: Installiere über den Google-Play-Button – das Spiel erkennt den Code selbst. Dann öffne „Freunde“.",
   "inv_nocode": "Im Link fehlt der Code. Bitte deinen Freund, ihn noch einmal zu schicken.",
   "inv_card_alt": "Einladungskarte für Koselig"
@@ -2491,6 +2495,7 @@ DRUG = {
   "inv_ios_note": "L’invitation va être copiée. Une fois le jeu installé, ouvre-le et touche « Coller l’invitation ».",
   "inv_ios_copied": "Invitation copiée. Ouverture de l’App Store…",
   "inv_ios_fail": "La copie n’a pas marché. Retiens le code et télécharge le jeu avec le bouton ci-dessous.",
+  "inv_android_go": "Ouverture de Google Play…",
   "inv_android": "Android : installe le jeu avec le bouton Google Play, il reconnaîtra le code. Puis ouvre « Amis ».",
   "inv_nocode": "Ce lien n’a pas de code. Demande à ton ami de te le renvoyer.",
   "inv_card_alt": "Carte d’invitation à Koselig"
@@ -2510,6 +2515,7 @@ DRUG = {
   "inv_ios_note": "Copieremo l’invito. Dopo aver installato il gioco, aprilo e tocca «Incolla l’invito».",
   "inv_ios_copied": "Invito copiato. Apriamo l’App Store…",
   "inv_ios_fail": "Copia non riuscita. Ricorda il codice e scarica il gioco con il pulsante qui sotto.",
+  "inv_android_go": "Apriamo Google Play…",
   "inv_android": "Android: installa il gioco con il pulsante Google Play e riconoscerà il codice. Poi apri «Amici».",
   "inv_nocode": "Nel link manca il codice. Chiedi al tuo amico di inviarlo di nuovo.",
   "inv_card_alt": "Cartolina d’invito a Koselig"
@@ -2529,6 +2535,7 @@ DRUG = {
   "inv_ios_note": "Skopiujemy zaproszenie. Gdy zainstalujesz grę, otwórz ją i stuknij „Wklej zaproszenie”.",
   "inv_ios_copied": "Zaproszenie skopiowane. Otwieramy App Store…",
   "inv_ios_fail": "Nie udało się skopiować. Zapamiętaj kod i pobierz grę przyciskiem poniżej.",
+  "inv_android_go": "Otwieramy Google Play…",
   "inv_android": "Android: zainstaluj grę przyciskiem Google Play — sama rozpozna kod. Potem otwórz „Znajomi”.",
   "inv_nocode": "W linku nie ma kodu. Poproś znajomego, żeby wysłał go jeszcze raz.",
   "inv_card_alt": "Kartka z zaproszeniem do Koselig"
