@@ -813,6 +813,11 @@ def build_pages():
     (OUT / "assets" / "badges").mkdir(parents=True, exist_ok=True)
     for f in [*(SRC / "badges").glob("*.svg"), *(SRC / "badges").glob("*.png")]:
         shutil.copy(f, OUT / "assets" / "badges" / f.name)
+    # стиль «Друзей» игры (владелец 21.12 выбрал «Грифель и мел», Nano Banana): рамка открытки и доска блока кода на
+    # /koselig/drug/ — те же детали, что в игре (game/assets/nb/druzya_stil/b, уменьшены до 600 px, webp с альфой)
+    (OUT / "assets" / "stil").mkdir(parents=True, exist_ok=True)
+    for f in (SRC / "stil").glob("*.webp"):
+        shutil.copy(f, OUT / "assets" / "stil" / f.name)
 
 
 def fix_lang_links(h, lang, key, R):
