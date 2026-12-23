@@ -669,7 +669,8 @@ def page_drug(lang, R, T):
     """Приглашение «Друзья» (koselig/drug/, #101/#102). Статичная: имени пригласившего сайт не знает (в базу не ходит).
     site.js берёт из адреса ТОЛЬКО годное: k — 6 знаков алфавита кода игры (показ «KX7-4PM»), d — одна из DRUG_CARDS.
     Фрагмент адреса (#s=<секрет>) НЕ читается никем на сайте — страж сборки «ЧТЕНИЕ ФРАГМЕНТА» держит это машиной.
-    iPhone (владелец 20.12, «друзья — приглашение без игры»): «Скопировать приглашение и скачать» — по НАЖАТИЮ друга в
+    Две ветки (владелец 23.12): «Игры ещё нет?» — скачать, «Игра уже есть?» — только код.
+    iPhone (владелец 20.12, «друзья — приглашение без игры»): «Скачать и скопировать приглашение» — по НАЖАТИЮ друга в
     буфер уходит ссылка-приглашение из годных k и d (БЕЗ фрагмента: его сайт не читает), затем открывается App Store; в
     игре на карте — «Вставить приглашение». Не скопировалось — App Store не открывается, остаются код и значки. На
     Android блок скрыт (код доносит Install Referrer). Страж «КОПИЯ БЕЗ НАЖАТИЯ»: буфер пишется только в click.
@@ -691,12 +692,17 @@ def page_drug(lang, R, T):
       <p class="drug-kod" data-code-text></p>
       <p class="drug-play" data-play-msg hidden aria-live="polite">{T['inv_android_go']}</p>
       <div class="drug-ios" data-ios-box>
+        <h3>{T['inv_net_h']}</h3>
         <p><button class="btn btn-ios" type="button" data-copy-go>{T['inv_ios_btn']}</button></p>
         <p class="drug-note">{T['inv_ios_note']}</p>
         <p class="drug-msg" data-go-msg data-ok="{html.escape(T['inv_ios_copied'], quote=True)}" data-fail="{html.escape(T['inv_ios_fail'], quote=True)}" aria-live="polite"></p>
       </div>
+      <div class="drug-est">
+      <h3>{T['inv_est_h']}</h3>
       <p><button class="btn btn-quiet" type="button" data-copy>{T['inv_copy']}</button></p>
+      <p class="drug-note">{T['inv_est_note']}</p>
       <p class="drug-msg" data-copy-msg data-ok="{html.escape(T['inv_copied'], quote=True)}" data-fail="{html.escape(T['inv_copy_fail'], quote=True)}" aria-live="polite"></p>
+      </div>
     </section>
     <p class="drug-nocode" data-nocode hidden>{T['inv_nocode']}</p>
     <h2>{T['inv_stores_h']}</h2>
