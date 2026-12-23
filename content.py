@@ -2131,20 +2131,21 @@ L["it"] = dict(
 # Вторая игра студии — com.dikur.bugs. Страницы /bugs/privacy/ и /bugs/support/ (их адреса стоят в App Store Connect).
 # Политика (02.12.2026, слова владельца: «не хватает того, что требует ст. 13 GDPR… Сделай для bugs») — по образцу политики Koselig
 # (основания по целям, сроки хранения, право на жалобу в надзорный орган, почтовый адрес контролёра ADDRESS). Исходный черновик владельца —
-# ~/invaders/docs/выпуск/privacy-en.md (01.12.2026). Факты сверены со сборкой ~/invaders/bugs: export_presets.cfg — plugins/FirebaseAnalytics=false,
-# в ios/Podfile.lock Firebase нет, GoogleService-Info.plist нет → аналитики и Crashlytics в сборке нет, диагностика — только SDK AdMob;
+# ~/invaders/docs/выпуск/privacy-en.md (01.12.2026). Факты сверены со сборкой BUGS-12 (1.0.8) 23.12.2026: в бинаре есть Firebase Analytics,
+# Crashlytics и Remote Config (последний игрой не зовётся); сбор выключен в Info.plist и включается ads_manager.gd:_apply_privacy_consent() по целям TCF
+# (privacy_consent.gd: аналитика 1,7,8,9,10 · сбои 1,10). Прежняя политика от 02.12 писала «Firebase нет» — это устарело, исправлено 23.12;
 # scripts/store.gd — сохранение user://bugs.json и локальный журнал user://telemetry.jsonl (≤64 КБ, никуда не уходит);
 # scripts/ads_manager.gd — UMP → ATT → запуск SDK, initialize(child=false, рейтинг «T» на iOS); scripts/main.gd — кнопка PRIV только при
 # is_privacy_options_required().
 # Жалоба — одной фразой, без названия органа, адреса и ссылок (владелец 02.12.2026: «Просто сообщи что он может пожаловаться в надзорный орган, зачем контакты?»).
 # Интерфейс игры английский, поэтому страницы только на английском: переключателя языков на них нет.
-BUGS_DATE_ISO = "2026-12-02"
+BUGS_DATE_ISO = "2026-12-23"
 BUGS = dict(
-    date="2 December 2026",
+    date="23 December 2026",
     b_name="BUGS: Arcade Salon",
     b_nav_privacy="Privacy", b_nav_support="Support",
     bp_title="Privacy Policy — BUGS: Arcade Salon",
-    bp_desc="How BUGS: Arcade Salon handles your data: progress stays on your device, ads by Google AdMob after the consent step, no accounts, no analytics, no servers of our own. Legal bases, retention and your rights under the GDPR.",
+    bp_desc="How BUGS: Arcade Salon handles your data: progress stays on your device, ads by Google AdMob, game statistics and crash reports by Google Firebase after the consent step, no accounts, no servers of our own. Legal bases, retention and your rights under the GDPR.",
     bp_h1="Privacy Policy",
     bp_sub="BUGS: Arcade Salon · <code>com.dikur.bugs</code>",
     bprivacy_html="""
@@ -2156,20 +2157,21 @@ BUGS = dict(
 <h2 id="short">In short</h2>
 <ul>
 <li>There are <strong>no accounts</strong> and no sign-in. We never ask for your name, email or phone number.</li>
-<li>Your progress and settings are <strong>stored only on your device</strong>. We have no servers of our own for the game and do not receive this data.</li>
+<li>Your progress and settings are <strong>stored only on your device</strong>. We have no servers of our own for the game and do not receive this file.</li>
 <li>The game shows ads from <strong>Google AdMob</strong>: an optional rewarded video lets you retry a wave, and interstitial ads may appear between waves. Google processes device data and identifiers for this.</li>
 <li>Where the law requires it (for example in the EEA, the UK and Switzerland), you are asked for <strong>consent</strong> through Google’s consent form before ads are requested. On iPhone and iPad, Apple’s <strong>tracking prompt (ATT)</strong> asks before the advertising identifier can be used.</li>
-<li>BUGS has <strong>no analytics or crash reporting of its own</strong> and no in-app purchases. We do not sell personal data.</li>
+<li>To fix and balance the game we use <strong>Google Firebase</strong>: game statistics and crash reports. Where consent is required, they are on <strong>only if you agree</strong> (section 4).</li>
+<li>BUGS has no in-app purchases. We do not sell personal data.</li>
 </ul>
 
 <h2 id="device">1. Data stored on your device</h2>
 <p>BUGS saves the following in a file on your iPhone or iPad (<code>user://bugs.json</code>) so you can continue where you left off:</p>
 <ul>
-<li>game progress for both modes: high scores, gold earned in battle, unlocked Salon Floors, ship upgrades and Codex discoveries;</li>
+<li>game progress for both modes: high scores, gold earned in battle, unlocked Salon Floors, ship upgrades, Codex discoveries, experience points and rank, medals, and the date and number of daily gifts opened;</li>
 <li>settings: sound, music, haptics, screen palette and scanlines.</li>
 </ul>
-<p>Next to it, the game keeps a small log of game events (for example a wave cleared, an upgrade bought with gold, an ad shown) in <code>user://telemetry.jsonl</code>, limited to 64 KB. It is never sent to us or to anyone else.</p>
-<p>Your advertising consent choice is stored on the device by Google’s consent SDK. All of this stays on your device and is deleted when you delete the app. Like other app data, it may be included in your own device backup (iCloud Backup or a computer), which we cannot access.</p>
+<p>Next to it, the game keeps a small log of game events (for example a wave cleared, an upgrade bought with gold, an ad shown) in <code>user://telemetry.jsonl</code>, limited to 64 KB. This file is never sent to us or to anyone else; the statistics described in section 4 are separate from it.</p>
+<p>Your consent choice is stored on the device by Google’s consent SDK. All of this stays on your device and is deleted when you delete the app. Like other app data, it may be included in your own device backup (iCloud Backup or a computer), which we cannot access.</p>
 
 <h2 id="ads">2. Advertising: Google AdMob</h2>
 <p>BUGS uses the <strong>Google Mobile Ads SDK</strong> (Google AdMob) to show rewarded videos and interstitial ads. The SDK starts only after the consent step at launch (section 3). To have an ad ready, the app may load one in the background, so Google may receive data from your device <strong>even if you never see an ad</strong>.</p>
@@ -2192,11 +2194,24 @@ BUGS = dict(
 
 <h2 id="consent">3. Your consent and how to change it</h2>
 <p>In regions where consent is required (for example the EEA, the UK and Switzerland), BUGS shows Google’s consent form (User Messaging Platform, IAB TCF v2) before ads are requested. You can accept, refuse or choose purposes.</p>
-<p>You can change or withdraw your choice at any time with the <strong><code>PRIV</code> button</strong> in the settings row of the title screen: it opens Google’s consent form again. The <code>PRIV</code> button appears only where a consent choice is required. Deleting and reinstalling the app also resets your choice.</p>
+<p>You can change or withdraw your choice at any time with the <strong><code>PRIV</code> button</strong> in the settings row of the title screen: it opens Google’s consent form again. The same choice also controls game statistics and crash reports (section 4). The <code>PRIV</code> button appears only where a consent choice is required. Deleting and reinstalling the app also resets your choice.</p>
 <p><strong>App Tracking Transparency.</strong> On iPhone and iPad, BUGS asks once, through Apple’s system prompt, for permission to track before ads are loaded. If you allow it, Google may use the IDFA to personalise and measure ads. If you refuse, the IDFA is not available to the app or to Google, and the game works the same. You can change this at any time in <em>Settings › Privacy &amp; Security › Tracking</em>, and limit Apple’s own ads in <em>Settings › Privacy &amp; Security › Apple Advertising</em>.</p>
 
-<h2 id="diagnostics">4. Analytics and crash diagnostics</h2>
-<p>BUGS has <strong>no analytics or crash reporting service of its own</strong>: the app does not include Google Firebase or any other analytics SDK, and we receive no statistics about how you play. The only diagnostic data that leaves your device is the ads SDK data described in section 2, which Google collects for ad delivery. If we ever add analytics or crash reports, we will update this policy first.</p>
+<h2 id="diagnostics">4. Game statistics and crash reports: Google Firebase</h2>
+<p>BUGS uses <strong>Google Analytics for Firebase</strong> and <strong>Firebase Crashlytics</strong> (Google). We use them to see where the game is too hard or too easy, whether the daily gift and the ads work, and to find and fix crashes.</p>
+<p><strong>When they are on.</strong> Both are switched off when the app is installed and stay off until the consent step at the first launch is over; later launches use the choice you already made. Where Google’s consent form applies (the EEA, the UK and Switzerland), statistics are turned on only if you agree to IAB TCF purposes 1, 7, 8, 9 and 10 (storing information on your device, measuring ads and content, understanding audiences, improving services), and crash reports only if you agree to purposes 1 and 10. If you refuse, or if the consent step cannot be completed, they stay off and the game works the same. If you withdraw your choice with the <code>PRIV</code> button, they are switched off again. In other regions they are turned on after the consent step on the basis of our legitimate interest (section 7); the game has no separate switch for them there.</p>
+<p><strong>What Analytics receives:</strong></p>
+<ul>
+<li>an app-instance identifier generated by Firebase, not linked to your name or email;</li>
+<li>events about the game: a wave started, cleared or left (mode, wave number, time played, score or gold earned); the daily gift shown, opened or skipped, its odds viewed, and the prize; the coin run finished and the gold collected; a new rank and your experience points; a medal earned;</li>
+<li>events about ads: an ad shown (where and on which wave), a reward given, an ad that failed to load, expired or got stuck and the error code, how the consent step ended, your tracking-permission status, and the revenue AdMob reports for the ad;</li>
+<li>the app version and the number of the play session;</li>
+<li>data the Firebase SDK adds by itself: first launch, session start, time in the game, app update, device model, operating system, language and approximate location (country or city).</li>
+</ul>
+<p>Analytics in BUGS does <strong>not</strong> collect the advertising identifier (IDFA) or the identifier for vendors (IDFV): both are turned off for it. The ads SDK may still use them as described in sections 2 and 3.</p>
+<p><strong>What Crashlytics receives</strong> after a crash: the technical state of the app, the stack trace, the device model, the operating system version and a Crashlytics installation identifier.</p>
+<p>The app also contains the <strong>Firebase Remote Config</strong> component, but the game does not use it: it does not download settings with it. Firebase components use a Firebase installation identifier to tell one installation of the app from another.</p>
+<p>Google processes this data on our behalf. See <a href="https://firebase.google.com/support/privacy" rel="noopener">Privacy and security in Firebase</a>.</p>
 
 <h2 id="no">5. What we do not do</h2>
 <ul>
@@ -2206,24 +2221,26 @@ BUGS = dict(
 <li>No notifications.</li>
 <li>We do not sell personal data and we do not use it for anything except what is described here.</li>
 </ul>
-<p>The game works offline; it uses the internet only for ads and the consent form.</p>
+<p>The game works offline; it uses the internet only for ads, the consent form and, when they are on, game statistics and crash reports.</p>
 
 <h2 id="children">6. Children</h2>
 <p>BUGS is a general-audience arcade game. It is not intended for children under 16 — in Poland, 16 is the age from which you can consent to the processing of your data yourself — and it is not part of a children’s category. Ads in BUGS are not configured as child-directed. We do not knowingly collect personal information from children under 16. If you believe a child has provided us with personal data, contact us and we will delete it.</p>
 
 <h2 id="legal">7. Legal bases (GDPR)</h2>
 <ul>
-<li><strong>Consent</strong> (Art. 6(1)(a) GDPR; for storing or accessing information on your device, also Art. 5(3) of the ePrivacy Directive) — personalised advertising and storing or accessing information on your device where consent is required. On iPhone and iPad, use of the IDFA also requires your permission in Apple’s tracking prompt.</li>
+<li><strong>Consent</strong> (Art. 6(1)(a) GDPR; for storing or accessing information on your device, also Art. 5(3) of the ePrivacy Directive) — personalised advertising and storing or accessing information on your device where consent is required; in the EEA, the UK and Switzerland, also game statistics and crash reports. On iPhone and iPad, use of the IDFA also requires your permission in Apple’s tracking prompt.</li>
 <li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — showing non-personalised or limited ads to fund the game, ad measurement, frequency capping, fraud prevention and the diagnostic data the ads SDK needs to work. You can object at any time (section 9).</li>
+<li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — outside the EEA, the UK and Switzerland, game statistics and crash reports to fix and improve the game.</li>
 <li><strong>Contract</strong> (Art. 6(1)(b)) — keeping your progress and settings on your device so that the game works as you expect. This storage is strictly necessary for the game you asked for; the data stays on your device, and we do not receive it.</li>
 <li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — answering your emails and solving your requests.</li>
 </ul>
-<p>Google acts as an independent controller for the data it collects through its ads SDK. Google may process data outside the European Economic Area; these transfers rely on the EU–US Data Privacy Framework and on Google’s standard contractual clauses.</p>
+<p>Google acts as an independent controller for the data it collects through its ads SDK, and as our processor for Firebase statistics and crash reports. Google may process data outside the European Economic Area; these transfers rely on the EU–US Data Privacy Framework and on Google’s standard contractual clauses.</p>
 
 <h2 id="retention">8. How long data is kept</h2>
 <ul>
 <li>Data on your device (progress, settings, the event log and your consent choice) stays there until you delete the app or change your choice.</li>
 <li>Data collected by Google for ads is kept according to <a href="https://policies.google.com/technologies/retention" rel="noopener">Google’s retention policy</a>.</li>
+<li>Statistics about an individual installation are deleted automatically no later than 14 months after it was last used, and crash reports after 90 days. Totals that do not relate to any one player may be kept longer.</li>
 <li>If you write to us, we keep your email only as long as needed to answer and solve your request, and then delete it; you can ask us to delete it earlier.</li>
 </ul>
 <p>We keep no other data about you.</p>
@@ -2239,14 +2256,15 @@ BUGS = dict(
 <li><strong>object</strong> to processing based on legitimate interests (Art. 21);</li>
 <li><strong>withdraw your consent</strong> at any time, without affecting processing before the withdrawal (Art. 7(3)) — with the <code>PRIV</code> button or in iOS tracking settings (section 3).</li>
 </ul>
-<p>We do not hold game data on servers. To delete everything the game stores, delete the app. Because BUGS has no accounts, we usually cannot tell which advertising data belongs to you (Article 11 GDPR); requests about advertising data can be made to Google through the links in section 2. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month.</p>
+<p>We have no game servers of our own. To delete everything the game stores on your device, delete the app; this also stops statistics and crash reports. Because BUGS has no accounts, we usually cannot tell which statistics, crash reports or advertising data belong to you (Article 11 GDPR), and those already sent are deleted automatically as described in section 8; requests about advertising data can be made to Google through the links in section 2. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month.</p>
 <p>You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 
 <h2 id="website">10. This website</h2>
 <p>coffeebeansstudio.eu is a static website with no cookies, no analytics and no third-party fonts or scripts. How its hosting (GitHub Pages) and domain name service (Cloudflare) handle server logs is described in section 11 of the <a href="{R}koselig/privacy/#website">studio’s privacy policy</a>.</p>
 
 <h2 id="changes">11. Changes</h2>
-<p>If the app starts doing something new with data — for example a new ad network, analytics or crash reports — we will update this page before the change reaches the app, and change the date below.</p>
+<p>If the app starts doing something new with data — for example a new ad network — we will update this page before the change reaches the app, and change the date below.</p>
+<p><strong>23 December 2026 — correction.</strong> The previous version of this page said that BUGS includes no analytics or crash reporting. That was out of date: the app already included Google Firebase. Section 4 now describes it.</p>
 """,
     bs_title="Support — BUGS: Arcade Salon",
     bs_desc="Help with BUGS: Arcade Salon: ad consent, deleting your data, reporting a bug. No account, no purchases, works offline.",
@@ -2268,11 +2286,11 @@ BUGS = dict(
         ("How do I change my ad consent?",
          "On the title screen, tap <code>PRIV</code> in the settings row. It opens Google’s consent form again, where you can change or withdraw your choice. <code>PRIV</code> appears where a consent choice is required (the EEA, the UK and Switzerland). On iPhone and iPad you can also turn tracking off in <em>Settings › Privacy &amp; Security › Tracking</em>."),
         ("How do I delete my data?",
-         "Delete the app. BUGS has no account and no servers of our own: your scores, Codex and settings live only in the game’s file on your device, and deleting the app removes them. Data that Google AdMob processes for ads is covered by Google’s policies; you can withdraw ad consent with <code>PRIV</code> at any time. If you have written to us, ask and we will delete our email correspondence."),
+         "Delete the app. BUGS has no account and no servers of our own: your scores, ranks, Codex and settings live only in the game’s file on your device, and deleting the app removes them. Data that Google AdMob processes for ads is covered by Google’s policies. Game statistics and crash reports (Google Firebase) are not linked to your name and are deleted automatically; the <a href=\"{R}bugs/privacy/#diagnostics\">privacy policy</a> says when they are on. Where <code>PRIV</code> is shown, you can withdraw your consent with it at any time. If you have written to us, ask and we will delete our email correspondence."),
         ("How do I report a bug?",
          "Email us and include your device model (for example, iPhone 15), your iOS version (<em>Settings › General › About</em>) and what happened just before the problem. A screenshot or a screen recording helps a lot."),
         ("Do I need an account or an internet connection?",
-         "No. There is no sign-in, and the game works offline."),
+         "No. There is no sign-in, and the game works offline. The internet is used only for ads, the consent form and, when they are on, game statistics and crash reports."),
         ("Are there in-app purchases?",
          "No. BUGS has no in-app purchases."),
     ],
