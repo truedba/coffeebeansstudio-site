@@ -327,7 +327,7 @@ body.paused *{animation-play-state:paused!important}
 .drug-text h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:.35em;hyphens:auto;overflow-wrap:break-word}
 .drug-lead{font:italic 400 1.4rem/1.35 var(--display);color:var(--candle);margin-bottom:1.4em}
 .drug-text h2{font-size:clamp(1.5rem,3vw,1.9rem);margin:1.4em 0 .5em}
-.drug-code{border:26px solid transparent;border-image:url(stil/drug_doska_b.webp) 72 fill round;padding:22px 10px 4px;background:none}
+.drug-code{border:26px solid transparent;border-image:url(stil/drug_doska_b.webp) 72 fill round;padding:52px 10px 30px;background:none}
 .drug-code h2{margin-top:0;font:500 1.05rem/1.4 var(--text);color:var(--linen-2);letter-spacing:0}
 .drug-kod{font:500 clamp(2.4rem,8vw,3.2rem)/1.1 var(--display);letter-spacing:.08em;color:var(--cream);margin:.1em 0 .4em;user-select:all;-webkit-user-select:all;font-variant-numeric:lining-nums}
 .drug-code p{margin-bottom:.4em}
