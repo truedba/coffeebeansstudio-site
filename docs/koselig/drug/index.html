@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/CormorantGaramond-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=79170f9b32">
+<link rel="stylesheet" href="../../assets/site.css?v=c23987704d">
 </head>
 <body class="legal drug" data-drug="en">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,13 +44,19 @@
     <section class="drug-code" data-code-box hidden>
       <h2>Code from the friend who invited you</h2>
       <p class="drug-kod" data-code-text></p>
-      <p><button class="btn" type="button" data-copy>Copy code</button></p>
+      <p class="drug-play" data-play-msg hidden aria-live="polite">Opening Google Play…</p>
+      <div class="drug-ios" data-ios-box>
+        <p><button class="btn btn-ios" type="button" data-copy-go>Copy invite & get the game</button></p>
+        <p class="drug-note">This copies the invite. After installing, open the game and tap “Paste invite”.</p>
+        <p class="drug-msg" data-go-msg data-ok="Invite copied! Opening the App Store…" data-fail="Couldn’t copy the invite. Write down the code, then get the game with the button below." aria-live="polite"></p>
+      </div>
+      <p><button class="btn btn-quiet" type="button" data-copy>Copy code</button></p>
       <p class="drug-msg" data-copy-msg data-ok="Copied" data-fail="Couldn’t copy. Select the code and copy it yourself." aria-live="polite"></p>
     </section>
     <p class="drug-nocode" data-nocode hidden>There’s no code in this link. Ask your friend to send the link again.</p>
     <h2>First, get the game</h2>
     <p class="stores"><a class="badge" href="https://apps.apple.com/app/koselig/id6834856185" rel="noopener"><img src="../../assets/badges/app-store-en.svg" alt="Download on the App Store" width="144" height="48"></a><a class="badge" href="https://play.google.com/store/apps/details?id=eu.coffeebeansstudio.koselig" rel="noopener"><img src="../../assets/badges/google-play-en.png" alt="Get it on Google Play" width="161" height="48"></a></p>
-    <p class="drug-hint">iPhone: after installing, tap the same link again. Or open “Friends” → “I have a code” and enter the code.</p>
+    <p class="drug-hint">iPhone: open the game and tap “Paste invite”. Didn’t work? Tap this link again, or go to “Friends” → “I have a code”.</p>
     <p class="drug-hint">Android: install with the Google Play button and the game will pick up the code. Then open “Friends”.</p>
   </div>
 </main>

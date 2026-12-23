@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="preload" href="../../../assets/fonts/CormorantGaramond-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=79170f9b32">
+<link rel="stylesheet" href="../../../assets/site.css?v=c23987704d">
 </head>
 <body class="legal drug" data-drug="de">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -44,13 +44,19 @@
     <section class="drug-code" data-code-box hidden>
       <h2>Code des Freundes, der dich einlädt</h2>
       <p class="drug-kod" data-code-text></p>
-      <p><button class="btn" type="button" data-copy>Code kopieren</button></p>
+      <p class="drug-play" data-play-msg hidden aria-live="polite">Google Play öffnet sich …</p>
+      <div class="drug-ios" data-ios-box>
+        <p><button class="btn btn-ios" type="button" data-copy-go>Einladung kopieren & herunterladen</button></p>
+        <p class="drug-note">Wir kopieren die Einladung. Wenn das Spiel installiert ist, öffne es und tippe auf „Einladung einfügen“.</p>
+        <p class="drug-msg" data-go-msg data-ok="Einladung kopiert. Der App Store öffnet sich …" data-fail="Kopieren hat nicht geklappt. Merk dir den Code und lade das Spiel über den Button unten." aria-live="polite"></p>
+      </div>
+      <p><button class="btn btn-quiet" type="button" data-copy>Code kopieren</button></p>
       <p class="drug-msg" data-copy-msg data-ok="Kopiert" data-fail="Kopieren ging nicht. Markiere den Code und kopiere ihn." aria-live="polite"></p>
     </section>
     <p class="drug-nocode" data-nocode hidden>Im Link fehlt der Code. Bitte deinen Freund, ihn noch einmal zu schicken.</p>
     <h2>Zuerst das Spiel installieren</h2>
     <p class="stores"><a class="badge" href="https://apps.apple.com/app/koselig/id6834856185" rel="noopener"><img src="../../../assets/badges/app-store-de.svg" alt="Laden im App Store" width="144" height="48"></a><a class="badge" href="https://play.google.com/store/apps/details?id=eu.coffeebeansstudio.koselig" rel="noopener"><img src="../../../assets/badges/google-play-de.png" alt="Jetzt bei Google Play" width="162" height="48"></a></p>
-    <p class="drug-hint">iPhone: Tippe nach der Installation noch einmal auf denselben Link. Oder öffne „Freunde“ → „Ich habe einen Code“.</p>
+    <p class="drug-hint">iPhone: Öffne das Spiel und tippe auf „Einladung einfügen“. Klappt das nicht, tippe noch einmal auf diesen Link oder öffne „Freunde“ → „Ich habe einen Code“.</p>
     <p class="drug-hint">Android: Installiere über den Google-Play-Button – das Spiel erkennt den Code selbst. Dann öffne „Freunde“.</p>
   </div>
 </main>

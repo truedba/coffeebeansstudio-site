@@ -3,7 +3,7 @@
 
   python3 build.py            страницы + картинки (картинки пересобираются, только если их нет)
   python3 build.py --pages    только страницы
-  python3 build.py --podlog   самопроверка стража: подложить 9 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
+  python3 build.py --podlog   самопроверка стража: подложить 11 нарушений в копию docs/ и убедиться, что каждое названо своей строкой
   python3 build.py -h         справка (код 0)
 
 Коды: 0 собрано · 1 собрано, но проверка нашла нарушение · 2 не состоялось (нет исходников, неизвестный ключ).
@@ -669,6 +669,10 @@ def page_drug(lang, R, T):
     """Приглашение «Друзья» (koselig/drug/, #101/#102). Статичная: имени пригласившего сайт не знает (в базу не ходит).
     site.js берёт из адреса ТОЛЬКО годное: k — 6 знаков алфавита кода игры (показ «KX7-4PM»), d — одна из DRUG_CARDS.
     Фрагмент адреса (#s=<секрет>) НЕ читается никем на сайте — страж сборки «ЧТЕНИЕ ФРАГМЕНТА» держит это машиной.
+    iPhone (владелец 20.12, «друзья — приглашение без игры»): «Скопировать приглашение и скачать» — по НАЖАТИЮ друга в
+    буфер уходит ссылка-приглашение из годных k и d (БЕЗ фрагмента: его сайт не читает), затем открывается App Store; в
+    игре на карте — «Вставить приглашение». Не скопировалось — App Store не открывается, остаются код и значки. На
+    Android блок скрыт (код доносит Install Referrer). Страж «КОПИЯ БЕЗ НАЖАТИЯ»: буфер пишется только в click.
     Ссылка Play — с Install Referrer только из кода: …&referrer=k%3D<КОД>. На /koselig/drug/ (английская) site.js
     переводит на язык телефона, перенося только k и d (фрагмент при этом отбрасывается)."""
     cards = "".join(
@@ -685,7 +689,13 @@ def page_drug(lang, R, T):
     <section class="drug-code" data-code-box hidden>
       <h2>{T['inv_code_h']}</h2>
       <p class="drug-kod" data-code-text></p>
-      <p><button class="btn" type="button" data-copy>{T['inv_copy']}</button></p>
+      <p class="drug-play" data-play-msg hidden aria-live="polite">{T['inv_android_go']}</p>
+      <div class="drug-ios" data-ios-box>
+        <p><button class="btn btn-ios" type="button" data-copy-go>{T['inv_ios_btn']}</button></p>
+        <p class="drug-note">{T['inv_ios_note']}</p>
+        <p class="drug-msg" data-go-msg data-ok="{html.escape(T['inv_ios_copied'], quote=True)}" data-fail="{html.escape(T['inv_ios_fail'], quote=True)}" aria-live="polite"></p>
+      </div>
+      <p><button class="btn btn-quiet" type="button" data-copy>{T['inv_copy']}</button></p>
       <p class="drug-msg" data-copy-msg data-ok="{html.escape(T['inv_copied'], quote=True)}" data-fail="{html.escape(T['inv_copy_fail'], quote=True)}" aria-live="polite"></p>
     </section>
     <p class="drug-nocode" data-nocode hidden>{T['inv_nocode']}</p>
@@ -811,6 +821,11 @@ def build_pages():
     (OUT / "assets" / "badges").mkdir(parents=True, exist_ok=True)
     for f in [*(SRC / "badges").glob("*.svg"), *(SRC / "badges").glob("*.png")]:
         shutil.copy(f, OUT / "assets" / "badges" / f.name)
+    # стиль «Друзей» игры (владелец 21.12 выбрал «Грифель и мел», Nano Banana): рамка открытки и доска блока кода на
+    # /koselig/drug/ — те же детали, что в игре (game/assets/nb/druzya_stil/b, уменьшены до 600 px, webp с альфой)
+    (OUT / "assets" / "stil").mkdir(parents=True, exist_ok=True)
+    for f in (SRC / "stil").glob("*.webp"):
+        shutil.copy(f, OUT / "assets" / "stil" / f.name)
 
 
 def fix_lang_links(h, lang, key, R):
@@ -908,6 +923,27 @@ def check_security(out):
     for p in sorted([*out.rglob("*.html"), *out.rglob("*.js")]):
         for s in sorted(set(re.findall(r"location\.hash|\.hash\b|hashchange", p.read_text(encoding="utf-8")))):
             bad.append(f"ЧТЕНИЕ ФРАГМЕНТА: {p.relative_to(out)}: {s}")
+    # Буфер обмена пишется ТОЛЬКО по нажатию (владелец 20.12: «без молчаливого копирования»): каждый writeText( в скрипте
+    # сайта лежит внутри обработчика addEventListener('click', …), который к этому месту ещё не закрыт
+    for p in sorted(out.rglob("*.js")):
+        js = p.read_text(encoding="utf-8")
+        for m in re.finditer(r"writeText\(", js):
+            i = js.rfind("addEventListener(", 0, m.start())
+            seg = js[i:m.start()] if i >= 0 else ""
+            if i < 0 or not re.match(r"addEventListener\(\s*['\"]click['\"]", seg) or seg.count("{") <= seg.count("}"):
+                bad.append(f"КОПИЯ БЕЗ НАЖАТИЯ: {p.relative_to(out)}: строка {js.count(chr(10), 0, m.start()) + 1}")
+    # Переход в Google Play без нажатия — ТОЛЬКО на Android (владелец 21.12): переход на play (location.href/assign/replace)
+    # ровно один и лежит внутри ещё открытого блока if (android…), где android — признак по navigator.userAgent
+    js_put = out / "assets" / "site.js"
+    js = js_put.read_text(encoding="utf-8") if js_put.exists() else ""
+    perehody = list(re.finditer(r"location\.(?:href\s*=|assign\(|replace\()\s*play\b", js))
+    if len(perehody) != 1:
+        bad.append(f"РЕДИРЕКТ В PLAY ПРОПАЛ ИЛИ ЗАДВОЕН: assets/site.js: переходов {len(perehody)}, ждали 1")
+    for m in perehody:
+        j = js.rfind("if (android", 0, m.start())
+        seg = js[j:m.start()] if j >= 0 else ""
+        if j < 0 or seg.count("{") <= seg.count("}") or "const android = /Android/i.test(navigator.userAgent)" not in js:
+            bad.append(f"РЕДИРЕКТ В PLAY НЕ ТОЛЬКО ДЛЯ ANDROID: assets/site.js: строка {js.count(chr(10), 0, m.start()) + 1}")
     # Файлы связи приложения (Universal Links / App Links): битый JSON — ссылки молча открывают сайт вместо игры
     for name, need in (("apple-app-site-association", f"{APPLE_TEAM_ID}.{KOSELIG_BUNDLE}"), ("assetlinks.json", KOSELIG_BUNDLE)):
         fp = out / ".well-known" / name
@@ -944,6 +980,8 @@ def podlog():
         ("встроенный скрипт", "ru/index.html", lambda s: s.replace("</body>", "<script>alert(1)</script></body>", 1), "ВСТРОЕННЫЙ СКРИПТ: ru/index.html: <script>"),
         ("битый файл анонсов", "koselig/anonsy.json", lambda s: s[: len(s) // 2], "ФАЙЛ АНОНСОВ: koselig/anonsy.json: не JSON"),
         ("скрипт читает фрагмент", "assets/site.js", lambda s: s + "\nconst s = location.hash;\n", "ЧТЕНИЕ ФРАГМЕНТА: assets/site.js: location.hash"),
+        ("копия без нажатия", "assets/site.js", lambda s: s.replace("    if (kod) {\n", "    if (kod) {\n      navigator.clipboard.writeText(kod);\n", 1), "КОПИЯ БЕЗ НАЖАТИЯ: assets/site.js"),
+        ("переход в Play всем", "assets/site.js", lambda s: s.replace("if (android && play) {", "if (play) {", 1), "РЕДИРЕКТ В PLAY НЕ ТОЛЬКО ДЛЯ ANDROID: assets/site.js"),
         ("битый AASA", ".well-known/apple-app-site-association", lambda s: s[: len(s) // 2], "ФАЙЛ СВЯЗИ ПРИЛОЖЕНИЯ: .well-known/apple-app-site-association: не JSON"),
         ("security.txt просрочен", ".well-known/security.txt", lambda s: re.sub(r"Expires: \S+", "Expires: 2020-01-01T00:00:00.000Z", s), "SECURITY.TXT ПРОСРОЧЕН: .well-known/security.txt: 2020-01-01T00:00:00.000Z"),
     ]
