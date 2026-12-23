@@ -117,7 +117,7 @@ L["en"] = dict(
 <li>Where the law requires it (for example in the EEA, the UK and Switzerland), you are asked for <strong>consent</strong> through Google’s consent form before personalised ads are shown.</li>
 <li>The optional <strong>“Full version, no ads”</strong> purchase is handled by Apple or Google. We never see your payment details.</li>
 <li>Koselig uses <strong>Google Firebase</strong> for game statistics, crash reports and game settings. Until the consent step is done, the game sends nothing to Firebase. In the EEA, the UK and Switzerland Firebase is used only with your consent; elsewhere you can turn statistics and crash reports off. The separate <em>Statistics</em> switch in <em>Settings</em> works everywhere, and your choice there comes first. Statistics do not include your name, email or contacts. We do not sell personal data.</li>
-<li><strong>Friends</strong> is optional and stays off until you create a profile, and it needs no account. What you share with friends is end-to-end encrypted, stored in the EU and kept for 72 hours (your invitation) or 7 days (your records). Friends is not available in Russia and Belarus. Details are in <a href="#friends">section 12</a>.</li>
+<li><strong>Friends</strong> is optional and stays off until you create a profile, and it needs no account. What you share with friends is end-to-end encrypted, stored in the EU and kept for 72 hours (your invitation) or 7 days (your records). Details are in <a href="#friends">section 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Data stored on your device</h2>
@@ -242,7 +242,7 @@ L["en"] = dict(
 <li><em>Change code</em>: the old code and its links stop working at once; your friends stay.</li>
 </ul>
 <p>Please note: what a friend’s phone has already received (your most recent name, levels, stars and hero) stays on that phone until they remove you themselves. We cannot reach other people’s phones. The record your friend’s game writes for you stays on the server encrypted, and nobody can read it any more, because your phone has forgotten the key. It is deleted 7 days after your friend’s game stops updating it (for example, when they remove you or stop playing).</p>
-<p><strong>Countries.</strong> <em>Friends</em> is not available in Russia and Belarus: the game shows no button and sends no requests. The game uses the country of your App Store or Google Play account, or, if it cannot tell, your phone’s region. Your IP address is not used for this.</p>
+<p><strong>Countries.</strong> <em>Friends</em> is not available in some countries: there the game shows no button and sends no requests. The game uses the country of your App Store or Google Play account, or, if it cannot tell, your phone’s region. Your IP address is not used for this.</p>
 
 <h2 id="changes">13. Changes</h2>
 <p>If the app starts doing something new with data — for example a new ad network or analytics — we will update this page before the change reaches the app, and change the date below.</p>
@@ -463,7 +463,7 @@ L["ru"] = dict(
 <li>Где этого требует закон (например, ЕЭЗ, Великобритания, Швейцария), перед персонализированной рекламой у вас спрашивают <strong>согласие</strong> через форму Google.</li>
 <li>Необязательную покупку <strong>«Полная версия без рекламы»</strong> проводят Apple или Google. Платёжных данных мы не видим.</li>
 <li>Koselig использует <strong>Google Firebase</strong> для игровой статистики, отчётов о сбоях и настроек игры. Пока окно согласия не отработало, игра ничего не отправляет в Firebase. В ЕЭЗ, Великобритании и Швейцарии Firebase работает только с вашего согласия, в остальных странах статистику и отчёты о сбоях можно выключить. Отдельный переключатель <em>Статистика</em> в <em>Настройках</em> работает везде, и ваш выбор там главнее. В статистике нет вашего имени, почты и контактов. Мы не продаём персональные данные.</li>
-<li><strong>«Друзья»</strong> — по желанию: функция выключена, пока вы сами не создадите профиль, и аккаунтов по-прежнему нет. То, что вы показываете друзьям, защищено сквозным шифрованием, хранится в ЕС и живёт 72 часа (приглашение) или 7 дней (записи). В России и Беларуси «Друзей» нет. Подробнее — в <a href="#friends">разделе 12</a>.</li>
+<li><strong>«Друзья»</strong> — по желанию: функция выключена, пока вы сами не создадите профиль, и аккаунтов по-прежнему нет. То, что вы показываете друзьям, защищено сквозным шифрованием, хранится в ЕС и живёт 72 часа (приглашение) или 7 дней (записи). Подробнее — в <a href="#friends">разделе 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Данные на вашем устройстве</h2>
@@ -588,7 +588,7 @@ L["ru"] = dict(
 <li><em>Сменить код</em>: старый код и ссылки с ним сразу перестают работать; друзья остаются.</li>
 </ul>
 <p>Важно знать: то, что телефон друга уже получил (ваше последнее имя, уровни, звёзды и героя), остаётся на его телефоне, пока он сам вас не удалит, — доступа к чужому телефону у нас нет. Запись, которую игра друга пишет для вас, остаётся на сервере зашифрованной, и прочитать её больше не может никто: ключа на вашем телефоне уже нет. Она удалится через 7 дней после того, как игра друга перестанет её обновлять (например, когда он вас удалит или перестанет играть).</p>
-<p><strong>Страны.</strong> В России и Беларуси «Друзей» нет: ни кнопки, ни запросов. Страну игра берёт по стране вашего аккаунта App Store или Google Play, а если её не узнать — по региону телефона. IP-адрес для этого не используется.</p>
+<p><strong>Страны.</strong> В некоторых странах «Друзей» нет: ни кнопки, ни запросов. Страну игра берёт по стране вашего аккаунта App Store или Google Play, а если её не узнать — по региону телефона. IP-адрес для этого не используется.</p>
 
 <h2 id="changes">13. Изменения</h2>
 <p>Если приложение начнёт делать с данными что-то новое — например, появится другая рекламная сеть или аналитика, — мы обновим эту страницу до того, как изменение попадёт в приложение, и поменяем дату ниже.</p>
@@ -796,7 +796,7 @@ L["pl"] = dict(
 <li>Tam, gdzie wymaga tego prawo (np. w EOG, Wielkiej Brytanii i Szwajcarii), przed reklamami spersonalizowanymi prosimy o <strong>zgodę</strong> w formularzu Google.</li>
 <li>Opcjonalny zakup <strong>„Pełna wersja bez reklam”</strong> obsługuje Apple lub Google. Nie widzimy Twoich danych płatniczych.</li>
 <li>Koselig korzysta z <strong>Google Firebase</strong> do statystyk gry, raportów awarii i ustawień gry. Dopóki krok zgody się nie zakończy, gra nic nie wysyła do Firebase. W EOG, Wielkiej Brytanii i Szwajcarii Firebase działa tylko za Twoją zgodą, w pozostałych krajach statystyki i raporty awarii możesz wyłączyć. Osobny przełącznik <em>Statystyki</em> w <em>Ustawieniach</em> działa wszędzie, a Twój wybór ma tam pierwszeństwo. Statystyki nie zawierają Twojego imienia, e-maila ani kontaktów. Nie sprzedajemy danych osobowych.</li>
-<li><strong>„Znajomi”</strong> to funkcja dobrowolna: jest wyłączona, dopóki nie utworzysz profilu, i nie wymaga zakładania konta. To, co udostępniasz znajomym, jest szyfrowane end-to-end i przechowywane w UE: Twoje zaproszenie przez 72 godziny, Twoje wpisy przez 7 dni. „Znajomych” nie ma w Rosji i na Białorusi. Szczegóły w <a href="#friends">sekcji 12</a>.</li>
+<li><strong>„Znajomi”</strong> to funkcja dobrowolna: jest wyłączona, dopóki nie utworzysz profilu, i nie wymaga zakładania konta. To, co udostępniasz znajomym, jest szyfrowane end-to-end i przechowywane w UE: Twoje zaproszenie przez 72 godziny, Twoje wpisy przez 7 dni. Szczegóły w <a href="#friends">sekcji 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Dane na Twoim urządzeniu</h2>
@@ -921,7 +921,7 @@ L["pl"] = dict(
 <li><em>Zmień kod</em>: stary kod i linki z nim od razu przestają działać; znajomi zostają.</li>
 </ul>
 <p>Mówiąc uczciwie: to, co telefon znajomego już otrzymał (Twoje ostatnie imię, poziomy, gwiazdki i bohatera), zostaje na jego telefonie, dopóki ta osoba sama Cię nie usunie — do cudzych telefonów nie sięgamy. Wpis, który gra znajomego zapisuje dla Ciebie, zostaje na serwerze zaszyfrowany i nikt nie może go już odczytać, bo Twój telefon zapomniał klucz. Zostanie usunięty 7 dni po tym, jak gra znajomego przestanie go aktualizować (np. gdy znajomy Cię usunie albo przestanie grać).</p>
-<p><strong>Kraje.</strong> „Znajomych” nie ma w Rosji i na Białorusi: gra nie pokazuje przycisku i nie wysyła zapytań. Kraj jest ustalany na podstawie kraju Twojego konta App Store lub Google Play, a jeśli to niemożliwe — na podstawie regionu ustawionego w telefonie. Adres IP nie jest do tego używany.</p>
+<p><strong>Kraje.</strong> W niektórych krajach „Znajomych” nie ma: gra nie pokazuje przycisku i nie wysyła zapytań. Kraj jest ustalany na podstawie kraju Twojego konta App Store lub Google Play, a jeśli to niemożliwe — na podstawie regionu ustawionego w telefonie. Adres IP nie jest do tego używany.</p>
 
 <h2 id="changes">13. Zmiany</h2>
 <p>Jeśli aplikacja zacznie robić z danymi coś nowego — np. pojawi się inna sieć reklamowa lub analityka — zaktualizujemy tę stronę, zanim zmiana trafi do aplikacji, i zmienimy datę poniżej.</p>
@@ -1133,7 +1133,7 @@ L["es"] = dict(
 <li>Donde la ley lo exige (por ejemplo, en el EEE, el Reino Unido y Suiza), se te pide el <strong>consentimiento</strong> mediante el formulario de consentimiento de Google antes de mostrarte anuncios personalizados.</li>
 <li>La compra opcional <strong>«Versión completa sin anuncios»</strong> la gestionan Apple o Google. Nunca vemos tus datos de pago.</li>
 <li>Koselig usa <strong>Google Firebase</strong> para las estadísticas del juego, los informes de fallos y los ajustes del juego. Hasta que termina el paso de consentimiento, el juego no envía nada a Firebase. En el EEE, el Reino Unido y Suiza, Firebase solo se usa con tu consentimiento; en el resto del mundo puedes desactivar las estadísticas y los informes de fallos. El interruptor independiente <em>Estadísticas</em> de <em>Ajustes</em> funciona en todas partes, y tu elección ahí tiene prioridad. Las estadísticas no incluyen tu nombre, tu correo electrónico ni tus contactos. No vendemos datos personales.</li>
-<li><strong>Amigos</strong> es opcional: está desactivado hasta que crees un perfil, y sigue sin haber cuentas. Lo que compartes con tus amigos va cifrado de extremo a extremo, se guarda en la UE y se conserva 72 horas (tu invitación) o 7 días (tus registros). <em>Amigos</em> no está disponible en Rusia ni en Bielorrusia. Tienes los detalles en la <a href="#friends">sección 12</a>.</li>
+<li><strong>Amigos</strong> es opcional: está desactivado hasta que crees un perfil, y sigue sin haber cuentas. Lo que compartes con tus amigos va cifrado de extremo a extremo, se guarda en la UE y se conserva 72 horas (tu invitación) o 7 días (tus registros). Tienes los detalles en la <a href="#friends">sección 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Datos guardados en tu dispositivo</h2>
@@ -1258,7 +1258,7 @@ L["es"] = dict(
 <li><em>Cambiar mi código</em>: el código antiguo y sus enlaces dejan de funcionar al instante; tus amigos se quedan.</li>
 </ul>
 <p>Para ser sinceros: lo que el teléfono de un amigo ya ha recibido (tu último nombre, niveles, estrellas y héroe) se queda en ese teléfono hasta que él mismo te quite de sus amigos; no podemos llegar a teléfonos ajenos. El registro que el juego de tu amigo escribe para ti se queda cifrado en el servidor, y ya nadie puede leerlo, porque tu teléfono ha olvidado la clave. Se borra 7 días después de que el juego de tu amigo deje de actualizarlo (por ejemplo, cuando te quite de sus amigos o deje de jugar).</p>
-<p><strong>Países.</strong> <em>Amigos</em> no está disponible en Rusia ni en Bielorrusia: no aparece el botón ni se envía ninguna solicitud. El juego se guía por el país de tu cuenta de App Store o Google Play y, si no puede saberlo, por la región de tu teléfono. Tu dirección IP no se usa para esto.</p>
+<p><strong>Países.</strong> <em>Amigos</em> no está disponible en algunos países: allí no aparece el botón ni se envía ninguna solicitud. El juego se guía por el país de tu cuenta de App Store o Google Play y, si no puede saberlo, por la región de tu teléfono. Tu dirección IP no se usa para esto.</p>
 
 <h2 id="changes">13. Cambios</h2>
 <p>Si la aplicación empieza a hacer algo nuevo con los datos —por ejemplo, una nueva red publicitaria o analítica—, actualizaremos esta página antes de que el cambio llegue a la aplicación y cambiaremos la fecha que figura abajo.</p>
@@ -1484,7 +1484,7 @@ L["de"] = dict(
 <li>Wo das Gesetz es verlangt (zum Beispiel im EWR, im Vereinigten Königreich und in der Schweiz), wirst du über das Einwilligungsformular von Google um deine <strong>Einwilligung</strong> gebeten, bevor personalisierte Werbung angezeigt wird.</li>
 <li>Den optionalen Kauf <strong>„Vollversion ohne Werbung“</strong> wickeln Apple oder Google ab. Deine Zahlungsdaten sehen wir nie.</li>
 <li>Koselig nutzt <strong>Google Firebase</strong> für Spielstatistik, Absturzberichte und Spieleinstellungen. Bis der Einwilligungsschritt abgeschlossen ist, sendet das Spiel nichts an Firebase. Im EWR, im Vereinigten Königreich und in der Schweiz wird Firebase nur mit deiner Einwilligung genutzt; anderswo kannst du Statistik und Absturzberichte ausschalten. Der eigene Schalter <em>Statistik</em> in den <em>Einstellungen</em> funktioniert überall, und deine Wahl dort hat Vorrang. Die Statistik enthält weder deinen Namen noch deine E-Mail-Adresse oder Kontakte. Wir verkaufen keine personenbezogenen Daten.</li>
-<li>Die Funktion <strong>„Freunde“</strong> ist freiwillig und bleibt aus, bis du ein Profil anlegst; Konten gibt es weiterhin nicht. Was du mit deinen Freunden teilst, ist Ende-zu-Ende-verschlüsselt, liegt in der EU und bleibt dort 72 Stunden (deine Einladung) oder 7 Tage (deine Einträge). In Russland und Belarus gibt es „Freunde“ nicht. Mehr dazu in <a href="#friends">Abschnitt 12</a>.</li>
+<li>Die Funktion <strong>„Freunde“</strong> ist freiwillig und bleibt aus, bis du ein Profil anlegst; Konten gibt es weiterhin nicht. Was du mit deinen Freunden teilst, ist Ende-zu-Ende-verschlüsselt, liegt in der EU und bleibt dort 72 Stunden (deine Einladung) oder 7 Tage (deine Einträge). Mehr dazu in <a href="#friends">Abschnitt 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Daten auf deinem Gerät</h2>
@@ -1609,7 +1609,7 @@ L["de"] = dict(
 <li><em>Code ändern</em>: Der alte Code und seine Links funktionieren sofort nicht mehr; deine Freunde bleiben.</li>
 </ul>
 <p>Ehrlich gesagt: Was das Telefon eines Freundes schon bekommen hat (dein letzter Name, Level, Sterne und Held), bleibt dort, bis er dich selbst entfernt – an fremde Telefone kommen wir nicht heran. Der Eintrag, den das Spiel deines Freundes für dich schreibt, bleibt verschlüsselt auf dem Server, und niemand kann ihn mehr lesen, weil dein Telefon den Schlüssel vergessen hat. Er wird gelöscht, sobald das Spiel deines Freundes ihn 7 Tage lang nicht mehr aktualisiert hat (zum Beispiel, wenn er dich entfernt oder nicht mehr spielt).</p>
-<p><strong>Länder.</strong> In Russland und Belarus gibt es „Freunde“ nicht: weder die Schaltfläche noch Anfragen an den Server. Das Spiel richtet sich nach dem Land deines App-Store- oder Google-Play-Kontos und, wenn es das nicht erkennen kann, nach der Region deines Telefons. Deine IP-Adresse wird dafür nicht genutzt.</p>
+<p><strong>Länder.</strong> In einigen Ländern gibt es „Freunde“ nicht: weder die Schaltfläche noch Anfragen an den Server. Das Spiel richtet sich nach dem Land deines App-Store- oder Google-Play-Kontos und, wenn es das nicht erkennen kann, nach der Region deines Telefons. Deine IP-Adresse wird dafür nicht genutzt.</p>
 
 <h2 id="changes">13. Änderungen</h2>
 <p>Sollte die App künftig etwas Neues mit Daten tun – etwa ein neues Werbenetzwerk oder Analysedienste nutzen –, aktualisieren wir diese Seite, bevor die Änderung in der App ankommt, und ändern das Datum unten.</p>
@@ -1835,7 +1835,7 @@ L["fr"] = dict(
 <li>Lorsque la loi l’exige (par exemple dans l’EEE, au Royaume-Uni et en Suisse), votre <strong>consentement</strong> vous est demandé via le formulaire de consentement de Google avant l’affichage de publicités personnalisées.</li>
 <li>L’achat facultatif <strong>« Version complète sans pub »</strong> est géré par Apple ou Google. Nous ne voyons jamais vos informations de paiement.</li>
 <li>Koselig utilise <strong>Google Firebase</strong> pour les statistiques du jeu, les rapports de plantage et les réglages du jeu. Tant que l’étape du consentement n’est pas terminée, le jeu n’envoie rien à Firebase. Dans l’EEE, au Royaume-Uni et en Suisse, Firebase n’est utilisé qu’avec votre consentement ; ailleurs, vous pouvez désactiver les statistiques et les rapports de plantage. L’interrupteur distinct <em>Statistiques</em> dans les <em>Réglages</em> fonctionne partout, et votre choix y est prioritaire. Les statistiques ne contiennent ni votre nom, ni votre adresse e-mail, ni vos contacts. Nous ne vendons pas de données personnelles.</li>
-<li>La fonction <strong>Amis</strong> est facultative et reste désactivée tant que vous n’avez pas créé de profil, et ne nécessite aucun compte. Ce que vous partagez avec vos amis est chiffré de bout en bout, stocké dans l’UE et conservé 72 heures (votre invitation) ou 7 jours (vos enregistrements). <em>Amis</em> n’est pas disponible en Russie ni en Biélorussie. Tous les détails à la <a href="#friends">section 12</a>.</li>
+<li>La fonction <strong>Amis</strong> est facultative et reste désactivée tant que vous n’avez pas créé de profil, et ne nécessite aucun compte. Ce que vous partagez avec vos amis est chiffré de bout en bout, stocké dans l’UE et conservé 72 heures (votre invitation) ou 7 jours (vos enregistrements). Tous les détails à la <a href="#friends">section 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Données stockées sur votre appareil</h2>
@@ -1960,7 +1960,7 @@ L["fr"] = dict(
 <li><em>Changer de code</em> : l’ancien code et ses liens cessent aussitôt de fonctionner ; vos amis restent.</li>
 </ul>
 <p>En toute transparence : ce que le téléphone d’un ami a déjà reçu (votre dernier pseudo, vos niveaux, vos étoiles et votre héros) reste sur ce téléphone jusqu’à ce qu’il vous retire lui-même ; nous ne pouvons pas atteindre le téléphone d’autrui. L’enregistrement que le jeu de votre ami écrit pour vous reste chiffré sur le serveur, et plus personne ne peut le lire, car votre téléphone a oublié la clé. Il est supprimé 7 jours après que le jeu de votre ami a cessé de le mettre à jour (par exemple quand il vous retire ou arrête de jouer).</p>
-<p><strong>Pays.</strong> <em>Amis</em> n’est pas disponible en Russie ni en Biélorussie : ni bouton, ni requêtes. Le jeu se fie au pays de votre compte App Store ou Google Play et, s’il ne peut pas le savoir, à la région de votre téléphone. Votre adresse IP n’est pas utilisée pour cela.</p>
+<p><strong>Pays.</strong> <em>Amis</em> n’est pas disponible dans certains pays : ni bouton, ni requêtes. Le jeu se fie au pays de votre compte App Store ou Google Play et, s’il ne peut pas le savoir, à la région de votre téléphone. Votre adresse IP n’est pas utilisée pour cela.</p>
 
 <h2 id="changes">13. Modifications</h2>
 <p>Si l’application se met à faire quelque chose de nouveau avec les données — par exemple un nouveau réseau publicitaire ou un outil d’analyse —, nous mettrons cette page à jour avant que le changement n’arrive dans l’application, et nous modifierons la date ci-dessous.</p>
@@ -2186,7 +2186,7 @@ L["it"] = dict(
 <li>Dove la legge lo richiede (ad esempio nel SEE, nel Regno Unito e in Svizzera), prima di mostrarti annunci personalizzati ti viene chiesto il <strong>consenso</strong> tramite il modulo di Google.</li>
 <li>L’acquisto facoltativo <strong>«Versione completa senza annunci»</strong> è gestito da Apple o da Google. Non vediamo mai i tuoi dati di pagamento.</li>
 <li>Koselig usa <strong>Google Firebase</strong> per le statistiche di gioco, le segnalazioni degli arresti anomali e le impostazioni del gioco. Finché la fase del consenso non è conclusa, il gioco non invia nulla a Firebase. Nel SEE, nel Regno Unito e in Svizzera Firebase si usa solo con il tuo consenso; altrove puoi disattivare statistiche e segnalazioni degli arresti anomali. L’interruttore separato <em>Statistiche</em> nelle <em>Impostazioni</em> funziona ovunque, e la tua scelta lì ha la precedenza. Le statistiche non contengono il tuo nome, la tua email o i tuoi contatti. Non vendiamo dati personali.</li>
-<li><strong>Amici</strong> è facoltativo e resta spento finché non crei un profilo; e non serve comunque nessun account. Quello che condividi con gli amici è cifrato end-to-end, conservato nell’UE e tenuto per 72 ore (il tuo invito) o 7 giorni (i tuoi record). <em>Amici</em> non è disponibile in Russia e in Bielorussia. Tutti i dettagli sono nella <a href="#friends">sezione 12</a>.</li>
+<li><strong>Amici</strong> è facoltativo e resta spento finché non crei un profilo; e non serve comunque nessun account. Quello che condividi con gli amici è cifrato end-to-end, conservato nell’UE e tenuto per 72 ore (il tuo invito) o 7 giorni (i tuoi record). Tutti i dettagli sono nella <a href="#friends">sezione 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Dati salvati sul tuo dispositivo</h2>
@@ -2311,7 +2311,7 @@ L["it"] = dict(
 <li><em>Cambia codice</em>: il vecchio codice e i suoi link smettono subito di funzionare; i tuoi amici restano.</li>
 </ul>
 <p>In tutta onestà: ciò che il telefono di un amico ha già ricevuto (il tuo ultimo nome, livelli, stelle ed eroe) resta su quel telefono finché non è lui a rimuoverti; non possiamo arrivare ai telefoni degli altri. Il record che il gioco del tuo amico scrive per te resta cifrato sul server, e nessuno può più leggerlo, perché il tuo telefono ha dimenticato la chiave. Viene eliminato 7 giorni dopo che il gioco del tuo amico smette di aggiornarlo (per esempio quando ti rimuove o smette di giocare).</p>
-<p><strong>Paesi.</strong> <em>Amici</em> non è disponibile in Russia e in Bielorussia: il pulsante non compare e il gioco non invia richieste. Il gioco si basa sul Paese del tuo account App Store o Google Play e, se non riesce a saperlo, sulla regione del telefono. L’indirizzo IP non viene usato per questo.</p>
+<p><strong>Paesi.</strong> <em>Amici</em> non è disponibile in alcuni Paesi: lì il pulsante non compare e il gioco non invia richieste. Il gioco si basa sul Paese del tuo account App Store o Google Play e, se non riesce a saperlo, sulla regione del telefono. L’indirizzo IP non viene usato per questo.</p>
 
 <h2 id="changes">13. Modifiche</h2>
 <p>Se l’app inizierà a fare qualcosa di nuovo con i dati — ad esempio una nuova rete pubblicitaria o strumenti di analisi — aggiorneremo questa pagina prima che la modifica arrivi nell’app e cambieremo la data qui sotto.</p>
