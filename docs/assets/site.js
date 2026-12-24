@@ -28,7 +28,7 @@
     }
   }
 
-  // «Друзья»: приглашение koselig/drug/ (ссылка из игры …/drug?k=КОД&d=<открытка>#s=<секрет>). Берём ТОЛЬКО годное из
+  // «Друзья»: приглашение koselig/friend/ (ссылка из игры …/friend?k=КОД&d=<открытка>#s=<секрет>). Берём ТОЛЬКО годное из
   // строки запроса: k — 6 знаков алфавита кода игры, d — одна из шести открыток. Фрагмент адреса (секрет) здесь не читается
   // НИКОГДА — страж сборки «ЧТЕНИЕ ФРАГМЕНТА» валит сборку на любое обращение к нему. Текст — только textContent.
   const drug = document.body.dataset.drug;
@@ -42,7 +42,7 @@
     if (d !== 'gnom') keep.set('d', d);
     const tail = keep.toString() ? '?' + keep.toString() : '';
     const langLinks = [...document.querySelectorAll('[data-langs] a[hreflang]')];
-    // английская /koselig/drug/ — адрес из игры для всех: переводим на язык телефона (если игрок сам не выбрал язык),
+    // английская /koselig/friend/ — адрес из игры для всех: переводим на язык телефона (если игрок сам не выбрал язык),
     // перенося только k и d; фрагмент при этом отбрасывается (в адресную строку языковой страницы секрет не попадает)
     let chosen = '';
     try { chosen = sessionStorage.getItem('drug-lang') || ''; } catch (e) { /* хранилище закрыто — не помним выбор */ }
@@ -80,7 +80,7 @@
       // приглашение». Не скопировалось — App Store не открываем: остаются код и значки. Android — блок скрыт (Install Referrer)
       const iosBox = document.querySelector('[data-ios-box]');
       if (android) iosBox.hidden = true;
-      const priglashenie = 'https://coffeebeansstudio.eu/koselig/drug?' + keep.toString();
+      const priglashenie = 'https://coffeebeansstudio.eu/koselig/friend?' + keep.toString();
       const gmsg = document.querySelector('[data-go-msg]');
       const store = document.querySelector('a.badge[href*="apps.apple.com"]');
       document.querySelector('[data-copy-go]').addEventListener('click', () => {

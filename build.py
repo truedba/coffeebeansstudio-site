@@ -151,7 +151,7 @@ PAGES = {  # ключ → путь без префикса языка
     "home": "", "koselig": "koselig/", "privacy": "privacy/", "kprivacy": "koselig/privacy/",
     "terms": "terms/", "support": "support/", "delete": "koselig/delete-data/",
     "ads": "koselig/ads/",   # «Реклама в Koselig» — жалоба на рекламу (Apple 2.5.18), открывает меню игры (#86)
-    "drug": "koselig/drug/",  # приглашение «Друзья» (#101/#102): ссылка из игры …/koselig/drug?k=КОД&d=<открытка>#s=<секрет>
+    "drug": "koselig/friend/",  # приглашение «Друзья» (#101/#102): ссылка из игры …/koselig/friend?k=КОД&d=<открытка>#s=<секрет>
 }
 # Страницы, которых нет в sitemap и которые закрыты от поиска (noindex): личные ссылки с кодом друга
 NOINDEX = {"drug"}
@@ -666,7 +666,7 @@ def page_ads(lang, R, T):
 
 
 def page_drug(lang, R, T):
-    """Приглашение «Друзья» (koselig/drug/, #101/#102). Статичная: имени пригласившего сайт не знает (в базу не ходит).
+    """Приглашение «Друзья» (koselig/friend/, #101/#102). Статичная: имени пригласившего сайт не знает (в базу не ходит).
     site.js берёт из адреса ТОЛЬКО годное: k — 6 знаков алфавита кода игры (показ «KX7-4PM»), d — одна из DRUG_CARDS.
     Фрагмент адреса (#s=<секрет>) НЕ читается никем на сайте — страж сборки «ЧТЕНИЕ ФРАГМЕНТА» держит это машиной.
     Две ветки (владелец 23.12): «Игры ещё нет?» — скачать, «Игра уже есть?» — только код.
@@ -674,7 +674,7 @@ def page_drug(lang, R, T):
     буфер уходит ссылка-приглашение из годных k и d (БЕЗ фрагмента: его сайт не читает), затем открывается App Store; в
     игре на карте — «Вставить приглашение». Не скопировалось — App Store не открывается, остаются код и значки. На
     Android блок скрыт (код доносит Install Referrer). Страж «КОПИЯ БЕЗ НАЖАТИЯ»: буфер пишется только в click.
-    Ссылка Play — с Install Referrer только из кода: …&referrer=k%3D<КОД>. На /koselig/drug/ (английская) site.js
+    Ссылка Play — с Install Referrer только из кода: …&referrer=k%3D<КОД>. На /koselig/friend/ (английская) site.js
     переводит на язык телефона, перенося только k и d (фрагмент при этом отбрасывается)."""
     cards = "".join(
         f'<figure class="drug-card{" on" if d == "gnom" else ""}" data-card="{d}">'
@@ -714,7 +714,7 @@ def page_drug(lang, R, T):
 {footer(lang, R, T)}"""
 
 
-# Связь ссылок с приложением (#101/#102): /.well-known/ — iOS Universal Links и Android App Links для /koselig/drug*.
+# Связь ссылок с приложением (#101/#102): /.well-known/ — iOS Universal Links и Android App Links для /koselig/friend*.
 # Team ID — game/export_presets.cfg (application/app_store_team_id). Отпечатки SHA-256 (20.12.2026, только чтение):
 # ключ подписи Google Play — Android Publisher API generatedApks.list (versionCode 21); ключ загрузки — keytool по
 # ключу из tools/android/aab.conf игры. Отпечатки публичны по своей природе (их отдаёт сам assetlinks.json).
@@ -723,7 +723,7 @@ KOSELIG_BUNDLE = "eu.coffeebeansstudio.koselig"
 SHA_PLAY_SIGN = "D7:22:46:27:84:F1:6D:73:18:A2:AE:BA:81:7C:C0:91:AD:7A:46:88:E9:26:11:00:E1:F1:89:C2:E0:87:70:9D"
 SHA_UPLOAD = "5C:39:84:75:10:87:A8:FE:5F:82:53:CC:95:98:81:22:9D:05:6E:48:54:7D:F2:2D:77:9F:FA:A5:DD:73:28:87"
 AASA = {"applinks": {"details": [{"appIDs": [f"{APPLE_TEAM_ID}.{KOSELIG_BUNDLE}"],
-                                  "components": [{"/": "/koselig/drug*", "comment": "Koselig friend invite"}]}]}}
+                                  "components": [{"/": "/koselig/friend*", "comment": "Koselig friend invite"}]}]}}
 ASSETLINKS = [{"relation": ["delegate_permission/common.handle_all_urls"],
                "target": {"namespace": "android_app", "package_name": KOSELIG_BUNDLE,
                           "sha256_cert_fingerprints": [SHA_PLAY_SIGN, SHA_UPLOAD]}}]
@@ -828,7 +828,7 @@ def build_pages():
     for f in [*(SRC / "badges").glob("*.svg"), *(SRC / "badges").glob("*.png")]:
         shutil.copy(f, OUT / "assets" / "badges" / f.name)
     # стиль «Друзей» игры (владелец 21.12 выбрал «Грифель и мел», Nano Banana): рамка открытки и доска блока кода на
-    # /koselig/drug/ — те же детали, что в игре (game/assets/nb/druzya_stil/b, уменьшены до 600 px, webp с альфой)
+    # /koselig/friend/ — те же детали, что в игре (game/assets/nb/druzya_stil/b, уменьшены до 600 px, webp с альфой)
     (OUT / "assets" / "stil").mkdir(parents=True, exist_ok=True)
     for f in (SRC / "stil").glob("*.webp"):
         shutil.copy(f, OUT / "assets" / "stil" / f.name)

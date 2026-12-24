@@ -7,7 +7,7 @@
         ],
         "components": [
           {
-            "/": "/koselig/drug*",
+            "/": "/koselig/friend*",
             "comment": "Koselig friend invite"
           }
         ]

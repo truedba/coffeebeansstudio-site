@@ -478,7 +478,7 @@ body.paused *{animation-play-state:paused!important}
 /* Две кнопки первого экрана главной: Koselig и BUGS (владелец 02.12.2026) */
 .hero-btns{display:flex;flex-wrap:wrap;gap:.75em}
 
-/* «Друзья»: приглашение koselig/drug/ (20.12.2026). Открытка обрезана сверху: табличку под надпись заполняет игра */
+/* «Друзья»: приглашение koselig/friend/ (20.12.2026). Открытка обрезана сверху: табличку под надпись заполняет игра */
 .drug-main{padding:110px var(--gut) 90px;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
 .drug-cards{position:sticky;top:96px}
 /* стиль «Грифель и мел» игры (владелец 21.12): открытка в сосновой раме с железными уголками, блок кода — грифельная
