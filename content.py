@@ -97,7 +97,7 @@ L["en"] = dict(
     legal_updated="Last updated",
     # privacy
     p_title="Privacy Policy — Koselig",
-    p_desc="How the Koselig game and coffeebeansstudio.eu handle your data: no sign-up, progress on your device, Google AdMob for optional rewarded videos, purchases via Apple and Google.",
+    p_desc="How the Koselig game and coffeebeansstudio.eu handle your data: no accounts, progress on your device, Google AdMob for optional rewarded videos, purchases via Apple and Google.",
     p_h1="Privacy Policy",
     p_sub="Koselig and coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -110,13 +110,13 @@ L["en"] = dict(
 
 <h2 id="short">In short</h2>
 <ul>
-<li>You never create a Koselig account and never sign in to us. For cloud saves only, at launch the game asks you to sign in to Google Play Games on Android; on iPhone it saves to your iCloud account and does not use Game Center. We never ask for your email or phone number; only if you use <em>Friends</em> do you choose a nickname, one you make up yourself; we never ask for your real name.</li>
+<li>There are <strong>no Koselig accounts</strong> and no sign-in to us. For cloud saves only, at launch the game asks you to sign in to Google Play Games on Android; on iPhone it saves to your iCloud account and does not use Game Center. We never ask for your email or phone number; only if you use <em>Friends</em> do you choose a nickname, one you make up yourself; we never ask for your real name.</li>
 <li>Your progress and settings are <strong>stored on your device</strong>; on iPhone they are also copied to your own iCloud account, and on Android to your own Google Play Games account if you are signed in to it. We do not receive them.</li>
 <li>The game shows ads <strong>only when you choose</strong> to watch a short rewarded video: for a hint or the <em>Stuck?</em> check, to skip a level, for the gift of the day or to open the next level right away. There are no banners and no interstitial ads. The ads come from <strong>Google AdMob</strong>, which processes device data and identifiers.</li>
 <li>Where the law requires it (for example in the EEA, the UK and Switzerland), you are asked for <strong>consent</strong> through Google’s consent form before personalised ads are shown.</li>
 <li>The optional <strong>“Full version, no ads”</strong> purchase is handled by Apple or Google. We never see your payment details.</li>
 <li>Koselig uses <strong>Google Firebase</strong> for game statistics, crash reports and game settings. Until the consent step is done, the game sends nothing to Firebase. In the EEA, the UK and Switzerland Firebase is used only with your consent; elsewhere you can turn statistics and crash reports off. The separate <em>Statistics</em> switch in <em>Settings</em> works everywhere, and your choice there comes first. Statistics do not include your name, email or contacts. We do not sell personal data.</li>
-<li><strong>Friends</strong> is optional and stays off until you create a profile. Since version 1.0.21, the game then gets a random number from Google Firebase Authentication, so that only your game can write your records; this number is not linked to your name, email, phone, Apple ID or Google account, and it is processed in the USA. What you share with friends is end-to-end encrypted and stored in the EU. Your records are deleted no later than 30 days after you last opened the game. Details are in <a href="#friends">section 12</a>.</li>
+<li><strong>Friends</strong> is optional and stays off until you create a profile, and it needs no account. What you share with friends is end-to-end encrypted and stored in the EU. Your records are deleted no later than 30 days after you last opened the game. Details are in <a href="#friends">section 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Data stored on your device</h2>
@@ -189,7 +189,7 @@ L["en"] = dict(
 
 <h2 id="no">6. What we do not do</h2>
 <ul>
-<li>No Koselig accounts for you to create and no sign-in to us; the only social feature is <em>Friends</em> (section 12), without chat or public rankings, which uses only an anonymous random number instead of an account; Google Play Games on Android is used only for cloud saves, and on iPhone cloud saves use iCloud without Game Center.</li>
+<li>No Koselig accounts and no sign-in to us; the only social feature is <em>Friends</em> (section 12), without accounts, chat or public rankings; Google Play Games on Android is used only for cloud saves, and on iPhone cloud saves use iCloud without Game Center.</li>
 <li>No tracking by us across other companies’ apps or websites.</li>
 <li>No access to your contacts, photos, camera, microphone or precise location.</li>
 <li>We do not sell personal data and we do not use it for anything except what is described here.</li>
@@ -303,14 +303,14 @@ L["en"] = dict(
         ('How do I turn off the notification about a new version?', 'It comes only if you allowed reminders. To turn it off, open Settings (☰) in the game and switch off <em>Reminders</em> — this also turns off the game’s other reminders. Or turn off notifications for Koselig in your phone’s settings.'),
     ],
     s_del_h="Deleting your data",
-    s_del_p="You never create a Koselig account. Progress is kept on your device and, on iPhone, in your own iCloud account; on Android, in Google Play Games if you are signed in. To delete it, delete the app and, on Android, Koselig’s data in your Play Games profile; <em>Settings → Delete my data</em> in the game opens the <a href=\"{R}koselig/delete-data/\">data deletion page</a> with all the steps, including iCloud. To stop statistics, turn off <em>Statistics</em> in Settings. Next to the <em>Statistics</em> switch, <em>Reset my statistics</em> erases the statistics and unsent crash reports kept on your device, and new statistics are no longer tied to the old ones. Statistics already sent are not linked to you and are deleted automatically after the <a href=\"{R}koselig/privacy/#retention\">retention period</a>.",
+    s_del_p="Koselig has no accounts. Progress is kept on your device and, on iPhone, in your own iCloud account; on Android, in Google Play Games if you are signed in. To delete it, delete the app and, on Android, Koselig’s data in your Play Games profile; <em>Settings → Delete my data</em> in the game opens the <a href=\"{R}koselig/delete-data/\">data deletion page</a> with all the steps, including iCloud. To stop statistics, turn off <em>Statistics</em> in Settings. Next to the <em>Statistics</em> switch, <em>Reset my statistics</em> erases the statistics and unsent crash reports kept on your device, and new statistics are no longer tied to the old ones. Statistics already sent are not linked to you and are deleted automatically after the <a href=\"{R}koselig/privacy/#retention\">retention period</a>.",
     # delete data
     d_title="Delete your data — Koselig",
     d_desc="How to delete data related to the Koselig game: the app on your phone, the iCloud and Google Play Games copies, statistics and crash reports, ad data.",
     d_h1="Delete your data",
     d_sub="Koselig by Coffee Beans Studio",
     delete_html="""
-<p>You never create a <strong>Koselig</strong> account. If you use <em>Friends</em>, since version 1.0.21 the game has an anonymous number from Google Firebase Authentication instead of an account; <em>Delete my profile</em> deletes it (see below). We do not keep your progress on our servers. If you use <em>Friends</em>, our server holds your encrypted records (one for each friend); see below how to delete them.</p>
+<p><strong>Koselig</strong> has no accounts, so there is no account to delete. If you use <em>Friends</em>, since version 1.0.21 the game has an anonymous number from Google Firebase Authentication instead of an account; <em>Delete my profile</em> deletes it (see below). We do not keep your progress on our servers. If you use <em>Friends</em>, our server holds your encrypted records (one for each friend); see below how to delete them.</p>
 
 <p>In the game, <em>Settings → Delete my data</em> opens this page. Below is where each kind of data is kept and how to delete it.</p>
 
@@ -446,7 +446,7 @@ L["ru"] = dict(
     k_links_h="Полезно знать",
     legal_updated="Обновлено",
     p_title="Политика конфиденциальности — Koselig",
-    p_desc="Как игра Koselig и сайт coffeebeansstudio.eu обращаются с данными: без регистрации, прогресс на устройстве, Google AdMob для роликов по желанию, покупки через Apple и Google.",
+    p_desc="Как игра Koselig и сайт coffeebeansstudio.eu обращаются с данными: без аккаунтов, прогресс на устройстве, Google AdMob для роликов по желанию, покупки через Apple и Google.",
     p_h1="Политика конфиденциальности",
     p_sub="Koselig и coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -460,13 +460,13 @@ L["ru"] = dict(
 
 <h2 id="short">Коротко</h2>
 <ul>
-<li><strong>Аккаунт в Koselig заводить не нужно</strong>, входа к нам нет. Только ради облачных сохранений игра при запуске предлагает войти в Google Play Games на Android; на iPhone она сохраняет прогресс в ваш iCloud и Game Center не использует. Мы не спрашиваем почту, телефон или настоящее имя; никнейм вы придумываете сами, и только если пользуетесь «Друзьями».</li>
+<li><strong>Аккаунтов Koselig нет</strong>, входа к нам тоже. Только ради облачных сохранений игра при запуске предлагает войти в Google Play Games на Android; на iPhone она сохраняет прогресс в ваш iCloud и Game Center не использует. Мы не спрашиваем почту, телефон или настоящее имя; никнейм вы придумываете сами, и только если пользуетесь «Друзьями».</li>
 <li>Прогресс и настройки <strong>хранятся на вашем устройстве</strong>; на iPhone они ещё копируются в ваш собственный iCloud, а на Android — в ваш аккаунт Google Play Games, если вы в него вошли. Мы их не получаем.</li>
 <li>Реклама — <strong>только по вашему выбору</strong>: короткий ролик за награду — за подсказку или проверку «Застрял?», за пропуск уровня, за подарок дня или чтобы сразу открыть следующий уровень. Баннеров и межстраничной рекламы нет. Ролики показывает <strong>Google AdMob</strong>, он обрабатывает данные устройства и идентификаторы.</li>
 <li>Где этого требует закон (например, ЕЭЗ, Великобритания, Швейцария), перед персонализированной рекламой у вас спрашивают <strong>согласие</strong> через форму Google.</li>
 <li>Необязательную покупку <strong>«Полная версия без рекламы»</strong> проводят Apple или Google. Платёжных данных мы не видим.</li>
 <li>Koselig использует <strong>Google Firebase</strong> для игровой статистики, отчётов о сбоях и настроек игры. Пока окно согласия не отработало, игра ничего не отправляет в Firebase. В ЕЭЗ, Великобритании и Швейцарии Firebase работает только с вашего согласия, в остальных странах статистику и отчёты о сбоях можно выключить. Отдельный переключатель <em>Статистика</em> в <em>Настройках</em> работает везде, и ваш выбор там главнее. В статистике нет вашего имени, почты и контактов. Мы не продаём персональные данные.</li>
-<li><strong>«Друзья»</strong> — по желанию: функция выключена, пока вы сами не создадите профиль. С версии 1.0.21 игра тогда получает от Google Firebase Authentication случайный номер, чтобы писать ваши записи могла только ваша игра. Номер не связан с вашим именем, почтой, телефоном, Apple ID или аккаунтом Google и обрабатывается в США. То, что вы показываете друзьям, защищено сквозным шифрованием и хранится в ЕС. Ваши записи удаляются не позже чем через 30 дней после того, как вы последний раз открывали игру. Подробнее — в <a href="#friends">разделе 12</a>.</li>
+<li><strong>«Друзья»</strong> — по желанию: функция выключена, пока вы сами не создадите профиль, и аккаунтов по-прежнему нет. То, что вы показываете друзьям, защищено сквозным шифрованием и хранится в ЕС. Ваши записи удаляются не позже чем через 30 дней после того, как вы последний раз открывали игру. Подробнее — в <a href="#friends">разделе 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Данные на вашем устройстве</h2>
@@ -539,7 +539,7 @@ L["ru"] = dict(
 
 <h2 id="no">6. Чего мы не делаем</h2>
 <ul>
-<li>Аккаунт в Koselig заводить не нужно, входа к нам нет; единственная социальная функция — «Друзья» (раздел 12), без чата и общего рейтинга; вместо аккаунта там только безымянный случайный номер; Google Play Games на Android нужен только для облачных сохранений, а на iPhone облачные сохранения идут через iCloud, без Game Center.</li>
+<li>Нет аккаунтов Koselig и входа к нам; единственная социальная функция — «Друзья» (раздел 12), без аккаунтов, чата и общего рейтинга; Google Play Games на Android нужен только для облачных сохранений, а на iPhone облачные сохранения идут через iCloud, без Game Center.</li>
 <li>Мы не отслеживаем вас в чужих приложениях и на чужих сайтах.</li>
 <li>Нет доступа к контактам, фото, камере, микрофону и точному местоположению.</li>
 <li>Мы не продаём персональные данные и не используем их ни для чего, кроме описанного здесь.</li>
@@ -644,13 +644,13 @@ L["ru"] = dict(
         ('Как выключить уведомление о новой версии?', 'Оно приходит, только если вы разрешили напоминания. Выключите переключатель <em>«Напоминания»</em> в настройках игры (☰) — вместе с ним выключатся и другие напоминания игры. Или выключите уведомления Koselig в настройках телефона.'),
     ],
     s_del_h="Удаление данных",
-    s_del_p="Аккаунт в Koselig заводить не нужно. Прогресс хранится на устройстве, а на iPhone — ещё и в вашем iCloud, на Android — в Google Play Games, если вы в него вошли. Чтобы удалить его, удалите приложение, а на Android — ещё и данные Koselig в профиле Play Games; пункт <em>Настройки → Удалить мои данные</em> в игре открывает <a href=\"{R}ru/koselig/delete-data/\">страницу об удалении данных</a> со всеми шагами, включая iCloud. Статистику выключает пункт <em>Статистика</em> в настройках. Рядом с переключателем <em>Статистика</em> есть <em>Сбросить мою статистику</em>: она стирает статистику и неотправленные отчёты о сбоях на устройстве, и новая статистика больше не связана с прежней. Уже отправленная не связана с вами и удаляется сама по <a href=\"{R}ru/koselig/privacy/#retention\">сроку хранения</a>.",
+    s_del_p="В Koselig нет аккаунтов. Прогресс хранится на устройстве, а на iPhone — ещё и в вашем iCloud, на Android — в Google Play Games, если вы в него вошли. Чтобы удалить его, удалите приложение, а на Android — ещё и данные Koselig в профиле Play Games; пункт <em>Настройки → Удалить мои данные</em> в игре открывает <a href=\"{R}ru/koselig/delete-data/\">страницу об удалении данных</a> со всеми шагами, включая iCloud. Статистику выключает пункт <em>Статистика</em> в настройках. Рядом с переключателем <em>Статистика</em> есть <em>Сбросить мою статистику</em>: она стирает статистику и неотправленные отчёты о сбоях на устройстве, и новая статистика больше не связана с прежней. Уже отправленная не связана с вами и удаляется сама по <a href=\"{R}ru/koselig/privacy/#retention\">сроку хранения</a>.",
     d_title="Удаление данных — Koselig",
     d_desc="Как удалить данные игры Koselig: приложение на телефоне, копии в iCloud и Google Play Games, статистика и отчёты о сбоях, рекламные данные.",
     d_h1="Удаление данных",
     d_sub="Koselig, Coffee Beans Studio",
     delete_html="""
-<p>Аккаунт в <strong>Koselig</strong> заводить не нужно. Если вы пользуетесь «Друзьями», с версии 1.0.21 у игры вместо аккаунта есть безымянный номер от Google Firebase Authentication; кнопка <em>Удалить мой профиль</em> стирает и его (см. ниже). Ваш прогресс на наших серверах мы не храним. Если вы пользуетесь «Друзьями», на нашем сервере хранятся зашифрованные записи «Друзей» — как их удалить, написано ниже.</p>
+<p>В <strong>Koselig</strong> нет аккаунтов, поэтому удалять аккаунт не нужно. Если вы пользуетесь «Друзьями», с версии 1.0.21 у игры вместо аккаунта есть безымянный номер от Google Firebase Authentication; кнопка <em>Удалить мой профиль</em> стирает и его (см. ниже). Ваш прогресс на наших серверах мы не храним. Если вы пользуетесь «Друзьями», на нашем сервере хранятся зашифрованные записи «Друзей» — как их удалить, написано ниже.</p>
 <p>В игре пункт <em>Настройки → Удалить мои данные</em> открывает эту страницу. Ниже — где хранится каждый вид данных и как его удалить.</p>
 
 <h2>Данные на устройстве</h2>
@@ -783,7 +783,7 @@ L["pl"] = dict(
     k_links_h="Warto wiedzieć",
     legal_updated="Ostatnia aktualizacja",
     p_title="Polityka prywatności — Koselig",
-    p_desc="Jak gra Koselig i strona coffeebeansstudio.eu traktują Twoje dane: bez zakładania konta, postęp na urządzeniu, Google AdMob dla filmów na życzenie, zakupy przez Apple i Google.",
+    p_desc="Jak gra Koselig i strona coffeebeansstudio.eu traktują Twoje dane: bez kont, postęp na urządzeniu, Google AdMob dla filmów na życzenie, zakupy przez Apple i Google.",
     p_h1="Polityka prywatności",
     p_sub="Koselig i coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -797,13 +797,13 @@ L["pl"] = dict(
 
 <h2 id="short">W skrócie</h2>
 <ul>
-<li>Nigdy nie zakładasz konta Koselig i nigdy nie logujesz się u nas. Wyłącznie na potrzeby zapisów w chmurze gra przy uruchomieniu proponuje zalogowanie do Google Play Games na Androidzie; na iPhonie zapisuje postęp w Twoim iCloud i nie korzysta z Game Center. Nie pytamy o e-mail, numer telefonu ani prawdziwe imię; nick wymyślasz samodzielnie i tylko wtedy, gdy korzystasz ze „Znajomych”.</li>
+<li><strong>Nie ma kont Koselig</strong> ani logowania u nas. Wyłącznie na potrzeby zapisów w chmurze gra przy uruchomieniu proponuje zalogowanie do Google Play Games na Androidzie; na iPhonie zapisuje postęp w Twoim iCloud i nie korzysta z Game Center. Nie pytamy o e-mail, numer telefonu ani prawdziwe imię; nick wymyślasz samodzielnie i tylko wtedy, gdy korzystasz ze „Znajomych”.</li>
 <li>Postęp i ustawienia <strong>są zapisywane na Twoim urządzeniu</strong>; na iPhonie są też kopiowane do Twojego własnego iCloud, a na Androidzie — do Twojego konta Google Play Games, jeśli zalogowano się do niego na telefonie. Nie otrzymujemy ich.</li>
 <li>Reklamy pojawiają się <strong>tylko wtedy, gdy sam wybierzesz</strong> krótki film z nagrodą: za podpowiedź lub sprawdzenie „Impas?”, za pominięcie poziomu, za prezent dnia albo żeby od razu otworzyć następny poziom. Nie ma banerów ani reklam pełnoekranowych. Reklamy dostarcza <strong>Google AdMob</strong>, który przetwarza dane urządzenia i identyfikatory.</li>
 <li>Tam, gdzie wymaga tego prawo (np. w EOG, Wielkiej Brytanii i Szwajcarii), przed reklamami spersonalizowanymi prosimy o <strong>zgodę</strong> w formularzu Google.</li>
 <li>Opcjonalny zakup <strong>„Pełna wersja bez reklam”</strong> obsługuje Apple lub Google. Nie widzimy Twoich danych płatniczych.</li>
 <li>Koselig korzysta z <strong>Google Firebase</strong> do statystyk gry, raportów awarii i ustawień gry. Dopóki krok zgody się nie zakończy, gra nic nie wysyła do Firebase. W EOG, Wielkiej Brytanii i Szwajcarii Firebase działa tylko za Twoją zgodą, w pozostałych krajach statystyki i raporty awarii możesz wyłączyć. Osobny przełącznik <em>Statystyki</em> w <em>Ustawieniach</em> działa wszędzie, a Twój wybór ma tam pierwszeństwo. Statystyki nie zawierają Twojego imienia, e-maila ani kontaktów. Nie sprzedajemy danych osobowych.</li>
-<li><strong>„Znajomi”</strong> to funkcja dobrowolna: jest wyłączona, dopóki nie utworzysz profilu. Od wersji 1.0.21 gra dostaje wtedy od Google Firebase Authentication losowy numer, aby tylko Twoja gra mogła zapisywać Twoje wpisy; ten numer nie jest powiązany z Twoim imieniem, e-mailem, numerem telefonu, Apple ID ani kontem Google i jest przetwarzany w USA. To, co udostępniasz znajomym, jest szyfrowane end-to-end i przechowywane w UE. Twoje wpisy są usuwane najpóźniej 30 dni po ostatnim uruchomieniu gry. Szczegóły w <a href="#friends">sekcji 12</a>.</li>
+<li><strong>„Znajomi”</strong> to funkcja dobrowolna: jest wyłączona, dopóki nie utworzysz profilu, i nie wymaga zakładania konta. To, co udostępniasz znajomym, jest szyfrowane end-to-end i przechowywane w UE. Twoje wpisy są usuwane najpóźniej 30 dni po ostatnim uruchomieniu gry. Szczegóły w <a href="#friends">sekcji 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Dane na Twoim urządzeniu</h2>
@@ -876,7 +876,7 @@ L["pl"] = dict(
 
 <h2 id="no">6. Czego nie robimy</h2>
 <ul>
-<li>Nie zakładasz konta Koselig i nie logujesz się u nas; jedyną funkcją społecznościową są „Znajomi” (sekcja 12), bez czatu i publicznych rankingów, a zamiast konta używają one tylko anonimowego losowego numeru; Google Play Games na Androidzie służy wyłącznie do zapisów w chmurze, a na iPhonie zapisy w chmurze trafiają do iCloud, bez Game Center.</li>
+<li>Nie ma kont Koselig ani logowania u nas; jedyną funkcją społecznościową są „Znajomi” (sekcja 12), bez kont, czatu i publicznych rankingów; Google Play Games na Androidzie służy wyłącznie do zapisów w chmurze, a na iPhonie zapisy w chmurze trafiają do iCloud, bez Game Center.</li>
 <li>Nie śledzimy Cię w aplikacjach ani na stronach innych firm.</li>
 <li>Gra nie ma dostępu do kontaktów, zdjęć, aparatu, mikrofonu ani dokładnej lokalizacji.</li>
 <li>Nie sprzedajemy danych osobowych i nie używamy ich do niczego poza tym, co tu opisano.</li>
@@ -981,13 +981,13 @@ L["pl"] = dict(
         ('Jak wyłączyć powiadomienie o nowej wersji?', 'Przychodzi tylko wtedy, gdy pozwolisz na przypomnienia. Otwórz Ustawienia gry (☰) i wyłącz <em>„Przypomnienia”</em> — wyłączą się wtedy też inne przypomnienia gry. Możesz też wyłączyć powiadomienia Koselig w ustawieniach telefonu.'),
     ],
     s_del_h="Usuwanie danych",
-    s_del_p="W Koselig nigdy nie zakładasz konta. Postęp jest zapisany na urządzeniu, a na iPhonie także w Twoim iCloud, na Androidzie — w Google Play Games, jeśli zalogowano się do tej usługi. Aby go usunąć, usuń aplikację, a na Androidzie także dane Koselig w profilu Play Games; pozycja <em>Ustawienia → Usuń moje dane</em> w grze otwiera <a href=\"{R}pl/koselig/delete-data/\">stronę o usuwaniu danych</a> ze wszystkimi krokami, także dla iCloud. Statystyki wyłącza pozycja <em>Statystyki</em> w ustawieniach. Obok przełącznika <em>Statystyki</em> jest <em>Zresetuj moje statystyki</em>: usuwa statystyki i niewysłane raporty awarii zapisane na urządzeniu, a nowe statystyki nie są już powiązane z poprzednimi. Już wysłane statystyki nie są powiązane z Tobą i są usuwane automatycznie po upływie <a href=\"{R}pl/koselig/privacy/#retention\">okresu przechowywania</a>.",
+    s_del_p="Koselig nie ma kont. Postęp jest zapisany na urządzeniu, a na iPhonie także w Twoim iCloud, na Androidzie — w Google Play Games, jeśli zalogowano się do tej usługi. Aby go usunąć, usuń aplikację, a na Androidzie także dane Koselig w profilu Play Games; pozycja <em>Ustawienia → Usuń moje dane</em> w grze otwiera <a href=\"{R}pl/koselig/delete-data/\">stronę o usuwaniu danych</a> ze wszystkimi krokami, także dla iCloud. Statystyki wyłącza pozycja <em>Statystyki</em> w ustawieniach. Obok przełącznika <em>Statystyki</em> jest <em>Zresetuj moje statystyki</em>: usuwa statystyki i niewysłane raporty awarii zapisane na urządzeniu, a nowe statystyki nie są już powiązane z poprzednimi. Już wysłane statystyki nie są powiązane z Tobą i są usuwane automatycznie po upływie <a href=\"{R}pl/koselig/privacy/#retention\">okresu przechowywania</a>.",
     d_title="Usuwanie danych — Koselig",
     d_desc="Jak usunąć dane gry Koselig: aplikacja na telefonie, kopie w iCloud i Google Play Games, statystyki i raporty awarii, dane reklamowe.",
     d_h1="Usuwanie danych",
     d_sub="Koselig, Coffee Beans Studio",
     delete_html="""
-<p>W <strong>Koselig</strong> nigdy nie zakładasz konta. Jeśli korzystasz ze „Znajomych”, od wersji 1.0.21 gra zamiast konta ma anonimowy numer z Google Firebase Authentication; <em>Usuń mój profil</em> go usuwa (zob. niżej). Nie przechowujemy Twojego postępu na naszych serwerach. Jeśli korzystasz ze „Znajomych”, na naszym serwerze są Twoje zaszyfrowane wpisy (po jednym dla każdego znajomego) — jak je usunąć, opisujemy niżej.</p>
+<p><strong>Koselig</strong> nie ma kont, więc nie ma konta do usunięcia. Jeśli korzystasz ze „Znajomych”, od wersji 1.0.21 gra zamiast konta ma anonimowy numer z Google Firebase Authentication; <em>Usuń mój profil</em> go usuwa (zob. niżej). Nie przechowujemy Twojego postępu na naszych serwerach. Jeśli korzystasz ze „Znajomych”, na naszym serwerze są Twoje zaszyfrowane wpisy (po jednym dla każdego znajomego) — jak je usunąć, opisujemy niżej.</p>
 <p>W grze pozycja <em>Ustawienia → Usuń moje dane</em> otwiera tę stronę. Poniżej opisujemy, gdzie są przechowywane poszczególne dane i jak je usunąć.</p>
 
 <h2>Dane na urządzeniu</h2>
@@ -1124,7 +1124,7 @@ L["es"] = dict(
     legal_updated="Última actualización",
     # privacy
     p_title="Política de privacidad — Koselig",
-    p_desc="Cómo tratan tus datos el juego Koselig y coffeebeansstudio.eu: sin crear cuenta, el progreso en tu dispositivo, Google AdMob para videos con recompensa opcionales y compras a través de Apple y Google.",
+    p_desc="Cómo tratan tus datos el juego Koselig y coffeebeansstudio.eu: sin cuentas, el progreso en tu dispositivo, Google AdMob para videos con recompensa opcionales y compras a través de Apple y Google.",
     p_h1="Política de privacidad",
     p_sub="Koselig y coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -1138,13 +1138,13 @@ L["es"] = dict(
 
 <h2 id="short">En resumen</h2>
 <ul>
-<li>Nunca creas una cuenta de Koselig ni inicias sesión con nosotros. Solo para el guardado en la nube, al iniciarse el juego te pide iniciar sesión en Google Play Games en Android; en iPhone guarda en tu cuenta de iCloud y no usa Game Center. Nunca te pedimos tu correo electrónico ni tu número de teléfono; si usas <em>Amigos</em>, eliges un apodo que te inventas tú, y nunca te pedimos tu nombre real.</li>
+<li><strong>No hay cuentas de Koselig</strong> ni inicio de sesión con nosotros. Solo para el guardado en la nube, al iniciarse el juego te pide iniciar sesión en Google Play Games en Android; en iPhone guarda en tu cuenta de iCloud y no usa Game Center. Nunca te pedimos tu correo electrónico ni tu número de teléfono; si usas <em>Amigos</em>, eliges un apodo que te inventas tú, y nunca te pedimos tu nombre real.</li>
 <li>Tu progreso y tus ajustes <strong>se guardan en tu dispositivo</strong>; en iPhone también se copian a tu propia cuenta de iCloud y, en Android, a tu cuenta de Google Play Games si has iniciado sesión en ella. Nosotros no los recibimos.</li>
 <li>El juego muestra anuncios <strong>solo cuando tú decides</strong> ver un video corto con recompensa: para una pista o la comprobación <em>¿Atascado?</em>, para saltar un nivel, para el regalo del día o para abrir ya el siguiente nivel; no hay banners ni anuncios intersticiales. Los anuncios los proporciona <strong>Google AdMob</strong>, que trata datos e identificadores del dispositivo.</li>
 <li>Donde la ley lo exige (por ejemplo, en el EEE, el Reino Unido y Suiza), se te pide el <strong>consentimiento</strong> mediante el formulario de consentimiento de Google antes de mostrarte anuncios personalizados.</li>
 <li>La compra opcional <strong>«Versión completa sin anuncios»</strong> la gestionan Apple o Google. Nunca vemos tus datos de pago.</li>
 <li>Koselig usa <strong>Google Firebase</strong> para las estadísticas del juego, los informes de fallos y los ajustes del juego. Hasta que termina el paso de consentimiento, el juego no envía nada a Firebase. En el EEE, el Reino Unido y Suiza, Firebase solo se usa con tu consentimiento; en el resto del mundo puedes desactivar las estadísticas y los informes de fallos. El interruptor independiente <em>Estadísticas</em> de <em>Ajustes</em> funciona en todas partes, y tu elección ahí tiene prioridad. Las estadísticas no incluyen tu nombre, tu correo electrónico ni tus contactos. No vendemos datos personales.</li>
-<li><strong>Amigos</strong> es opcional: está desactivado hasta que crees un perfil. Desde la versión 1.0.21, a partir de ese momento el juego recibe un número aleatorio de Google Firebase Authentication, para que solo tu juego pueda escribir tus registros; ese número no está vinculado a tu nombre, tu correo, tu número de teléfono, tu ID de Apple ni tu cuenta de Google, y se trata en EE. UU. Lo que compartes con tus amigos va cifrado de extremo a extremo y se guarda en la UE. Tus registros se borran como mucho 30 días después de la última vez que abriste el juego. Tienes los detalles en la <a href="#friends">sección 12</a>.</li>
+<li><strong>Amigos</strong> es opcional: está desactivado hasta que crees un perfil, y sigue sin haber cuentas. Lo que compartes con tus amigos va cifrado de extremo a extremo y se guarda en la UE. Tus registros se borran como mucho 30 días después de la última vez que abriste el juego. Tienes los detalles en la <a href="#friends">sección 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Datos guardados en tu dispositivo</h2>
@@ -1217,7 +1217,7 @@ L["es"] = dict(
 
 <h2 id="no">6. Lo que no hacemos</h2>
 <ul>
-<li>No tienes que crear ninguna cuenta de Koselig ni iniciar sesión con nosotros; la única función social es <em>Amigos</em> (sección 12), sin chat y sin clasificaciones públicas, que en lugar de una cuenta solo usa un número aleatorio anónimo; Google Play Games en Android solo se usa para el guardado en la nube, y en iPhone el guardado en la nube va por iCloud, sin Game Center.</li>
+<li>Sin cuentas de Koselig, sin inicio de sesión con nosotros; la única función social es <em>Amigos</em> (sección 12), sin cuentas, sin chat y sin clasificaciones públicas; Google Play Games en Android solo se usa para el guardado en la nube, y en iPhone el guardado en la nube va por iCloud, sin Game Center.</li>
 <li>No te rastreamos en aplicaciones ni sitios web de otras empresas.</li>
 <li>Sin acceso a tus contactos, fotos, cámara, micrófono ni ubicación precisa.</li>
 <li>No vendemos datos personales ni los usamos para nada más que lo descrito aquí.</li>
@@ -1332,14 +1332,14 @@ L["es"] = dict(
         ('¿Cómo desactivo el aviso de nueva versión?', 'Solo llega si permitiste los recordatorios. Para quitarlo, abre los Ajustes del juego (☰) y desactiva <em>Recordatorios</em>; así se desactivan también los demás recordatorios del juego. También puedes desactivar las notificaciones de Koselig en los ajustes del teléfono.'),
     ],
     s_del_h="Eliminar tus datos",
-    s_del_p="En Koselig nunca creas una cuenta. El progreso se guarda en tu dispositivo y, en iPhone, también en tu iCloud; en Android, en Google Play Games si has iniciado sesión. Para borrarlo, elimina la aplicación y, en Android, también los datos de Koselig en tu perfil de Play Games; <em>Ajustes → Borrar mis datos</em> en el juego abre la <a href=\"{R}es/koselig/delete-data/\">página sobre la eliminación de datos</a> con todos los pasos, también para iCloud. Las estadísticas se desactivan con <em>Estadísticas</em> en los ajustes. Junto al interruptor <em>Estadísticas</em>, <em>Restablecer mis estadísticas</em> borra las estadísticas y los informes de fallos sin enviar guardados en tu dispositivo, y las nuevas estadísticas ya no se vinculan con las anteriores. Las estadísticas ya enviadas no están vinculadas a ti y se eliminan solas al terminar el <a href=\"{R}es/koselig/privacy/#retention\">plazo de conservación</a>.",
+    s_del_p="Koselig no tiene cuentas. El progreso se guarda en tu dispositivo y, en iPhone, también en tu iCloud; en Android, en Google Play Games si has iniciado sesión. Para borrarlo, elimina la aplicación y, en Android, también los datos de Koselig en tu perfil de Play Games; <em>Ajustes → Borrar mis datos</em> en el juego abre la <a href=\"{R}es/koselig/delete-data/\">página sobre la eliminación de datos</a> con todos los pasos, también para iCloud. Las estadísticas se desactivan con <em>Estadísticas</em> en los ajustes. Junto al interruptor <em>Estadísticas</em>, <em>Restablecer mis estadísticas</em> borra las estadísticas y los informes de fallos sin enviar guardados en tu dispositivo, y las nuevas estadísticas ya no se vinculan con las anteriores. Las estadísticas ya enviadas no están vinculadas a ti y se eliminan solas al terminar el <a href=\"{R}es/koselig/privacy/#retention\">plazo de conservación</a>.",
     # delete data
     d_title="Eliminar tus datos — Koselig",
     d_desc="Cómo eliminar los datos del juego Koselig: la aplicación en el teléfono, las copias en iCloud y Google Play Games, las estadísticas y los informes de fallos, los datos publicitarios.",
     d_h1="Eliminar tus datos",
     d_sub="Koselig, de Coffee Beans Studio",
     delete_html="""
-<p>Nunca creas una cuenta de <strong>Koselig</strong>. Si usas <em>Amigos</em>, desde la versión 1.0.21 el juego tiene, en lugar de una cuenta, un número anónimo de Google Firebase Authentication; <em>Borrar mi perfil</em> lo borra (ver más abajo). No guardamos tu progreso en nuestros servidores. Si usas <em>Amigos</em>, nuestro servidor guarda registros cifrados (uno por cada amigo); más abajo te explicamos cómo borrarlos.</p>
+<p><strong>Koselig</strong> no tiene cuentas, así que no hay ninguna cuenta que eliminar. Si usas <em>Amigos</em>, desde la versión 1.0.21 el juego tiene, en lugar de una cuenta, un número anónimo de Google Firebase Authentication; <em>Borrar mi perfil</em> lo borra (ver más abajo). No guardamos tu progreso en nuestros servidores. Si usas <em>Amigos</em>, nuestro servidor guarda registros cifrados (uno por cada amigo); más abajo te explicamos cómo borrarlos.</p>
 
 <p>En el juego, <em>Ajustes → Borrar mis datos</em> abre esta página. A continuación te explicamos dónde se guarda cada tipo de datos y cómo eliminarlo.</p>
 
@@ -1479,7 +1479,7 @@ L["de"] = dict(
     legal_updated="Stand",
     # privacy
     p_title="Datenschutzerklärung – Koselig",
-    p_desc="Wie das Spiel Koselig und coffeebeansstudio.eu mit deinen Daten umgehen: keine Registrierung, Fortschritt auf deinem Gerät, Google AdMob für freiwillige Belohnungsvideos, Käufe über Apple und Google.",
+    p_desc="Wie das Spiel Koselig und coffeebeansstudio.eu mit deinen Daten umgehen: keine Konten, Fortschritt auf deinem Gerät, Google AdMob für freiwillige Belohnungsvideos, Käufe über Apple und Google.",
     p_h1="Datenschutzerklärung",
     p_sub="Koselig und coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -1493,13 +1493,13 @@ L["de"] = dict(
 
 <h2 id="short">Das Wichtigste in Kürze</h2>
 <ul>
-<li>Du legst nie ein Koselig-Konto an und meldest dich nie bei uns an. Nur für Cloud-Spielstände bittet dich das Spiel beim Start unter Android, dich bei Google Play Games anzumelden; auf dem iPhone speichert es in deinem iCloud und nutzt Game Center nicht. Wir fragen nie nach deiner E-Mail-Adresse, deiner Telefonnummer oder deinem echten Namen; nur wenn du „Freunde“ nutzt, denkst du dir selbst einen Spitznamen aus.</li>
+<li>Es gibt <strong>keine Koselig-Konten</strong> und keine Anmeldung bei uns. Nur für Cloud-Spielstände bittet dich das Spiel beim Start unter Android, dich bei Google Play Games anzumelden; auf dem iPhone speichert es in deinem iCloud und nutzt Game Center nicht. Wir fragen nie nach deiner E-Mail-Adresse, deiner Telefonnummer oder deinem echten Namen; nur wenn du „Freunde“ nutzt, denkst du dir selbst einen Spitznamen aus.</li>
 <li>Dein Fortschritt und deine Einstellungen werden <strong>auf deinem Gerät gespeichert</strong>; auf dem iPhone zusätzlich in deinem eigenen iCloud, unter Android in deinem Konto bei Google Play Games, wenn du dort angemeldet bist. Wir erhalten sie nicht.</li>
 <li>Das Spiel zeigt Werbung <strong>nur, wenn du dich dafür entscheidest</strong>, ein kurzes Belohnungsvideo anzusehen: für einen Tipp oder die Prüfung mit <em>Verrannt?</em>, um ein Level zu überspringen, für das Geschenk des Tages oder um das nächste Level sofort zu öffnen. Es gibt keine Banner und keine Interstitial-Anzeigen. Die Werbung stammt von <strong>Google AdMob</strong>; Google verarbeitet dabei Gerätedaten und Kennungen.</li>
 <li>Wo das Gesetz es verlangt (zum Beispiel im EWR, im Vereinigten Königreich und in der Schweiz), wirst du über das Einwilligungsformular von Google um deine <strong>Einwilligung</strong> gebeten, bevor personalisierte Werbung angezeigt wird.</li>
 <li>Den optionalen Kauf <strong>„Vollversion ohne Werbung“</strong> wickeln Apple oder Google ab. Deine Zahlungsdaten sehen wir nie.</li>
 <li>Koselig nutzt <strong>Google Firebase</strong> für Spielstatistik, Absturzberichte und Spieleinstellungen. Bis der Einwilligungsschritt abgeschlossen ist, sendet das Spiel nichts an Firebase. Im EWR, im Vereinigten Königreich und in der Schweiz wird Firebase nur mit deiner Einwilligung genutzt; anderswo kannst du Statistik und Absturzberichte ausschalten. Der eigene Schalter <em>Statistik</em> in den <em>Einstellungen</em> funktioniert überall, und deine Wahl dort hat Vorrang. Die Statistik enthält weder deinen Namen noch deine E-Mail-Adresse oder Kontakte. Wir verkaufen keine personenbezogenen Daten.</li>
-<li>Die Funktion <strong>„Freunde“</strong> ist freiwillig und bleibt aus, bis du ein Profil anlegst. Seit Version 1.0.21 bekommt das Spiel dann von Google Firebase Authentication eine Zufallsnummer, damit nur dein Spiel deine Einträge schreiben kann; diese Nummer ist nicht mit deinem Namen, deiner E-Mail, deiner Telefonnummer, deiner Apple-ID oder deinem Google-Konto verknüpft und wird in den USA verarbeitet. Was du mit deinen Freunden teilst, ist Ende-zu-Ende-verschlüsselt und liegt in der EU. Deine Einträge werden spätestens 30 Tage, nachdem du das Spiel zuletzt geöffnet hast, gelöscht. Mehr dazu in <a href="#friends">Abschnitt 12</a>.</li>
+<li>Die Funktion <strong>„Freunde“</strong> ist freiwillig und bleibt aus, bis du ein Profil anlegst; Konten gibt es weiterhin nicht. Was du mit deinen Freunden teilst, ist Ende-zu-Ende-verschlüsselt und liegt in der EU. Deine Einträge werden spätestens 30 Tage, nachdem du das Spiel zuletzt geöffnet hast, gelöscht. Mehr dazu in <a href="#friends">Abschnitt 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Daten auf deinem Gerät</h2>
@@ -1572,7 +1572,7 @@ L["de"] = dict(
 
 <h2 id="no">6. Was wir nicht tun</h2>
 <ul>
-<li>Kein Koselig-Konto, das du anlegen müsstest, keine Anmeldung bei uns; die einzige soziale Funktion ist „Freunde“ (Abschnitt 12), ohne Chat oder öffentliche Ranglisten, und statt eines Kontos nutzt sie nur eine anonyme Zufallsnummer; Google Play Games unter Android dient nur den Cloud-Spielständen, und auf dem iPhone laufen Cloud-Spielstände über iCloud, ohne Game Center.</li>
+<li>Keine Koselig-Konten, keine Anmeldung bei uns; die einzige soziale Funktion ist „Freunde“ (Abschnitt 12), ohne Konten, Chat oder öffentliche Ranglisten; Google Play Games unter Android dient nur den Cloud-Spielständen, und auf dem iPhone laufen Cloud-Spielstände über iCloud, ohne Game Center.</li>
 <li>Kein Tracking durch uns über Apps oder Websites anderer Unternehmen hinweg.</li>
 <li>Kein Zugriff auf Kontakte, Fotos, Kamera, Mikrofon oder deinen genauen Standort.</li>
 <li>Wir verkaufen keine personenbezogenen Daten und verwenden sie für nichts anderes als das hier Beschriebene.</li>
@@ -1687,14 +1687,14 @@ L["de"] = dict(
         ('Wie schalte ich die Mitteilung über eine neue Version aus?', 'Sie kommt nur, wenn du Erinnerungen erlaubt hast. Öffne dazu im Spiel die Einstellungen (☰) und schalte <em>Erinnerungen</em> aus – damit sind auch die übrigen Erinnerungen des Spiels aus. Oder schalte die Mitteilungen für Koselig in den Einstellungen deines Handys aus.'),
     ],
     s_del_h="Daten löschen",
-    s_del_p="Ein Koselig-Konto legst du nie an. Der Fortschritt liegt auf deinem Gerät und auf dem iPhone zusätzlich in deinem iCloud, unter Android in Google Play Games, wenn du dort angemeldet bist. Um ihn zu löschen, lösche die App und unter Android zusätzlich die Daten von Koselig in deinem Play-Games-Profil; <em>Einstellungen → Meine Daten löschen</em> im Spiel öffnet die <a href=\"{R}de/koselig/delete-data/\">Seite zum Löschen von Daten</a> mit allen Schritten, auch für iCloud. Die Statistik schaltest du mit <em>Statistik</em> in den Einstellungen aus. Neben dem Schalter <em>Statistik</em> löscht <em>Meine Statistik zurücksetzen</em> die Statistik und noch nicht gesendete Absturzberichte auf deinem Gerät; neue Statistik ist danach nicht mehr mit der bisherigen verknüpft. Bereits gesendete Statistik ist nicht mit dir verknüpft und wird nach Ablauf der <a href=\"{R}de/koselig/privacy/#retention\">Speicherdauer</a> automatisch gelöscht.",
+    s_del_p="Koselig hat keine Konten. Der Fortschritt liegt auf deinem Gerät und auf dem iPhone zusätzlich in deinem iCloud, unter Android in Google Play Games, wenn du dort angemeldet bist. Um ihn zu löschen, lösche die App und unter Android zusätzlich die Daten von Koselig in deinem Play-Games-Profil; <em>Einstellungen → Meine Daten löschen</em> im Spiel öffnet die <a href=\"{R}de/koselig/delete-data/\">Seite zum Löschen von Daten</a> mit allen Schritten, auch für iCloud. Die Statistik schaltest du mit <em>Statistik</em> in den Einstellungen aus. Neben dem Schalter <em>Statistik</em> löscht <em>Meine Statistik zurücksetzen</em> die Statistik und noch nicht gesendete Absturzberichte auf deinem Gerät; neue Statistik ist danach nicht mehr mit der bisherigen verknüpft. Bereits gesendete Statistik ist nicht mit dir verknüpft und wird nach Ablauf der <a href=\"{R}de/koselig/privacy/#retention\">Speicherdauer</a> automatisch gelöscht.",
     # delete data
     d_title="Deine Daten löschen – Koselig",
     d_desc="So löschst du Daten zum Spiel Koselig: die App auf dem Handy, die Kopien in iCloud und Google Play Games, Statistik und Absturzberichte, Werbedaten.",
     d_h1="Deine Daten löschen",
     d_sub="Koselig von Coffee Beans Studio",
     delete_html="""
-<p>Ein <strong>Koselig</strong>-Konto legst du nie an. Wenn du „Freunde“ nutzt, hat das Spiel seit Version 1.0.21 statt eines Kontos eine anonyme Nummer von Google Firebase Authentication; Mit <em>Mein Profil löschen</em> werden sie gelöscht (siehe unten). Deinen Fortschritt speichern wir auf keinem unserer Server. Wenn du „Freunde“ nutzt, liegen auf unserem Server verschlüsselte Einträge (einer pro Freund) – wie du sie löschst, steht weiter unten.</p>
+<p><strong>Koselig</strong> hat keine Konten – es gibt also kein Konto, das gelöscht werden müsste. Wenn du „Freunde“ nutzt, hat das Spiel seit Version 1.0.21 statt eines Kontos eine anonyme Nummer von Google Firebase Authentication; mit <em>Mein Profil löschen</em> wird sie gelöscht (siehe unten). Deinen Fortschritt speichern wir auf keinem unserer Server. Wenn du „Freunde“ nutzt, liegen auf unserem Server verschlüsselte Einträge (einer pro Freund) – wie du sie löschst, steht weiter unten.</p>
 
 <p>Im Spiel öffnet <em>Einstellungen → Meine Daten löschen</em> diese Seite. Hier steht, wo welche Daten liegen und wie du sie löschst.</p>
 
@@ -1834,7 +1834,7 @@ L["fr"] = dict(
     legal_updated="Dernière mise à jour",
     # privacy
     p_title="Politique de confidentialité — Koselig",
-    p_desc="Ce que le jeu Koselig et le site coffeebeansstudio.eu font de vos données : aucun compte à créer, progression sur votre appareil, Google AdMob pour des vidéos avec récompense facultatives, achats via Apple et Google.",
+    p_desc="Ce que le jeu Koselig et le site coffeebeansstudio.eu font de vos données : pas de compte, progression sur votre appareil, Google AdMob pour des vidéos avec récompense facultatives, achats via Apple et Google.",
     p_h1="Politique de confidentialité",
     p_sub="Koselig et coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -1848,13 +1848,13 @@ L["fr"] = dict(
 
 <h2 id="short">En bref</h2>
 <ul>
-<li>Vous ne créez jamais de compte Koselig et ne vous connectez jamais chez nous. Uniquement pour la sauvegarde dans le cloud, le jeu vous propose au lancement de vous connecter à Google Play Games sur Android ; sur iPhone, il sauvegarde dans votre iCloud et n’utilise pas Game Center. Nous ne vous demandons jamais votre adresse e-mail ni votre numéro de téléphone ; seul un pseudo, que vous inventez vous-même, vous est demandé, et uniquement si vous utilisez <em>Amis</em> ; jamais votre vrai nom.</li>
+<li>Il n’y a <strong>aucun compte Koselig</strong> et aucune connexion chez nous. Uniquement pour la sauvegarde dans le cloud, le jeu vous propose au lancement de vous connecter à Google Play Games sur Android ; sur iPhone, il sauvegarde dans votre iCloud et n’utilise pas Game Center. Nous ne vous demandons jamais votre adresse e-mail ni votre numéro de téléphone ; seul un pseudo, que vous inventez vous-même, vous est demandé, et uniquement si vous utilisez <em>Amis</em> ; jamais votre vrai nom.</li>
 <li>Votre progression et vos réglages sont <strong>enregistrés sur votre appareil</strong> ; sur iPhone, ils sont aussi copiés dans votre propre iCloud et, sur Android, dans votre compte Google Play Games si vous y êtes connecté. Nous ne les recevons pas.</li>
 <li>Le jeu n’affiche de publicité <strong>que si vous choisissez</strong> de regarder une courte vidéo avec récompense : pour un indice ou la vérification <em>Sans issue ?</em>, pour passer un niveau, pour le cadeau du jour ou pour ouvrir tout de suite le niveau suivant. Il n’y a ni bannière ni publicité interstitielle. Les publicités sont fournies par <strong>Google AdMob</strong>, qui traite des données et des identifiants de l’appareil.</li>
 <li>Lorsque la loi l’exige (par exemple dans l’EEE, au Royaume-Uni et en Suisse), votre <strong>consentement</strong> vous est demandé via le formulaire de consentement de Google avant l’affichage de publicités personnalisées.</li>
 <li>L’achat facultatif <strong>« Version complète sans pub »</strong> est géré par Apple ou Google. Nous ne voyons jamais vos informations de paiement.</li>
 <li>Koselig utilise <strong>Google Firebase</strong> pour les statistiques du jeu, les rapports de plantage et les réglages du jeu. Tant que l’étape du consentement n’est pas terminée, le jeu n’envoie rien à Firebase. Dans l’EEE, au Royaume-Uni et en Suisse, Firebase n’est utilisé qu’avec votre consentement ; ailleurs, vous pouvez désactiver les statistiques et les rapports de plantage. L’interrupteur distinct <em>Statistiques</em> dans les <em>Réglages</em> fonctionne partout, et votre choix y est prioritaire. Les statistiques ne contiennent ni votre nom, ni votre adresse e-mail, ni vos contacts. Nous ne vendons pas de données personnelles.</li>
-<li>La fonction <strong>Amis</strong> est facultative et reste désactivée tant que vous n’avez pas créé de profil. Depuis la version 1.0.21, le jeu reçoit alors de Google Firebase Authentication un numéro aléatoire, pour que seul votre jeu puisse écrire vos enregistrements ; ce numéro n’est lié ni à votre nom, ni à votre e-mail, ni à votre numéro de téléphone, ni à votre identifiant Apple, ni à votre compte Google, et il est traité aux États-Unis. Ce que vous partagez avec vos amis est chiffré de bout en bout et stocké dans l’UE. Vos enregistrements sont supprimés au plus tard 30 jours après la dernière fois que vous avez ouvert le jeu. Tous les détails à la <a href="#friends">section 12</a>.</li>
+<li>La fonction <strong>Amis</strong> est facultative et reste désactivée tant que vous n’avez pas créé de profil, et ne nécessite aucun compte. Ce que vous partagez avec vos amis est chiffré de bout en bout et stocké dans l’UE. Vos enregistrements sont supprimés au plus tard 30 jours après la dernière fois que vous avez ouvert le jeu. Tous les détails à la <a href="#friends">section 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Données stockées sur votre appareil</h2>
@@ -1927,7 +1927,7 @@ L["fr"] = dict(
 
 <h2 id="no">6. Ce que nous ne faisons pas</h2>
 <ul>
-<li>Pas de compte Koselig à créer, pas de connexion chez nous ; la seule fonction sociale est <em>Amis</em> (section 12), sans chat ni classement public, qui utilise seulement un numéro aléatoire anonyme au lieu d’un compte ; Google Play Games sur Android sert uniquement à la sauvegarde dans le cloud, et sur iPhone la sauvegarde dans le cloud passe par iCloud, sans Game Center.</li>
+<li>Pas de compte Koselig, pas de connexion chez nous ; la seule fonction sociale est <em>Amis</em> (section 12), sans compte, sans chat et sans classement public ; Google Play Games sur Android sert uniquement à la sauvegarde dans le cloud, et sur iPhone la sauvegarde dans le cloud passe par iCloud, sans Game Center.</li>
 <li>Aucun suivi de notre part dans les applications ou sites web d’autres entreprises.</li>
 <li>Aucun accès à vos contacts, à vos photos, à l’appareil photo, au micro ni à votre localisation précise.</li>
 <li>Nous ne vendons pas de données personnelles et ne les utilisons à aucune autre fin que celles décrites ici.</li>
@@ -2042,14 +2042,14 @@ L["fr"] = dict(
         ('Comment désactiver la notification de nouvelle version\xa0?', 'Elle n’arrive que si vous avez autorisé les rappels. Pour la couper, ouvrez les Réglages du jeu (☰) et désactivez <em>Rappels</em> — cela coupe aussi les autres rappels du jeu. Vous pouvez aussi désactiver les notifications de Koselig dans les réglages de votre téléphone.'),
     ],
     s_del_h="Supprimer vos données",
-    s_del_p="Avec Koselig, vous ne créez jamais de compte. La progression est conservée sur votre appareil et, sur iPhone, aussi dans votre iCloud ; sur Android, dans Google Play Games si vous y êtes connecté. Pour l’effacer, supprimez l’application et, sur Android, les données de Koselig dans votre profil Play Games ; <em>Réglages → Supprimer mes données</em> dans le jeu ouvre la <a href=\"{R}fr/koselig/delete-data/\">page sur la suppression des données</a> avec toutes les étapes, y compris pour iCloud. Les statistiques se désactivent avec <em>Statistiques</em> dans les réglages. À côté de l’interrupteur <em>Statistiques</em>, <em>Réinitialiser mes statistiques</em> efface de votre appareil les statistiques et les rapports de plantage pas encore envoyés ; les nouvelles statistiques ne sont alors plus liées aux précédentes. Les statistiques déjà envoyées ne sont pas liées à vous et sont supprimées automatiquement à la fin de la <a href=\"{R}fr/koselig/privacy/#retention\">durée de conservation</a>.",
+    s_del_p="Koselig fonctionne sans compte. La progression est conservée sur votre appareil et, sur iPhone, aussi dans votre iCloud ; sur Android, dans Google Play Games si vous y êtes connecté. Pour l’effacer, supprimez l’application et, sur Android, les données de Koselig dans votre profil Play Games ; <em>Réglages → Supprimer mes données</em> dans le jeu ouvre la <a href=\"{R}fr/koselig/delete-data/\">page sur la suppression des données</a> avec toutes les étapes, y compris pour iCloud. Les statistiques se désactivent avec <em>Statistiques</em> dans les réglages. À côté de l’interrupteur <em>Statistiques</em>, <em>Réinitialiser mes statistiques</em> efface de votre appareil les statistiques et les rapports de plantage pas encore envoyés ; les nouvelles statistiques ne sont alors plus liées aux précédentes. Les statistiques déjà envoyées ne sont pas liées à vous et sont supprimées automatiquement à la fin de la <a href=\"{R}fr/koselig/privacy/#retention\">durée de conservation</a>.",
     # delete data
     d_title="Supprimer vos données — Koselig",
     d_desc="Comment supprimer les données du jeu Koselig : l’application sur le téléphone, les copies iCloud et Google Play Games, les statistiques et les rapports de plantage, les données publicitaires.",
     d_h1="Supprimer vos données",
     d_sub="Koselig, un jeu de Coffee Beans Studio",
     delete_html="""
-<p>Vous ne créez jamais de compte <strong>Koselig</strong>. Si vous utilisez <em>Amis</em>, depuis la version 1.0.21 le jeu dispose, au lieu d’un compte, d’un numéro anonyme de Google Firebase Authentication ; <em>Supprimer mon profil</em> le supprime (voir plus bas). Nous ne conservons pas votre progression sur nos serveurs. Si vous utilisez <em>Amis</em>, notre serveur conserve des enregistrements chiffrés, un par ami : voyez plus bas comment les supprimer.</p>
+<p><strong>Koselig</strong> fonctionne sans compte : il n’y a donc aucun compte à supprimer. Si vous utilisez <em>Amis</em>, depuis la version 1.0.21 le jeu dispose, au lieu d’un compte, d’un numéro anonyme de Google Firebase Authentication ; <em>Supprimer mon profil</em> le supprime (voir plus bas). Nous ne conservons pas votre progression sur nos serveurs. Si vous utilisez <em>Amis</em>, notre serveur conserve des enregistrements chiffrés, un par ami : voyez plus bas comment les supprimer.</p>
 
 <p>Dans le jeu, <em>Réglages → Supprimer mes données</em> ouvre cette page. Vous trouverez ci-dessous où chaque type de données est conservé et comment le supprimer.</p>
 
@@ -2189,7 +2189,7 @@ L["it"] = dict(
     legal_updated="Ultimo aggiornamento",
     # privacy
     p_title="Informativa sulla privacy — Koselig",
-    p_desc="Come il gioco Koselig e coffeebeansstudio.eu trattano i tuoi dati: nessuna registrazione, progressi sul tuo dispositivo, Google AdMob per i video con premio facoltativi, acquisti tramite Apple e Google.",
+    p_desc="Come il gioco Koselig e coffeebeansstudio.eu trattano i tuoi dati: nessun account, progressi sul tuo dispositivo, Google AdMob per i video con premio facoltativi, acquisti tramite Apple e Google.",
     p_h1="Informativa sulla privacy",
     p_sub="Koselig e coffeebeansstudio.eu",
     # ИМЯ ПОКУПКИ: решено владельцем 23.12 — «Коллекционное издание» с 1.0.20. Пока в магазинах живёт 1.0.19, главным стоит
@@ -2203,13 +2203,13 @@ L["it"] = dict(
 
 <h2 id="short">In breve</h2>
 <ul>
-<li>Non crei mai un account Koselig e non devi mai effettuare l’accesso da noi. Solo per i salvataggi nel cloud, all’avvio il gioco ti chiede di accedere a Google Play Games su Android; su iPhone salva nel tuo iCloud e non usa Game Center. Non ti chiediamo mai email, numero di telefono o il tuo vero nome; solo se usi <em>Amici</em> scegli un nickname, che inventi tu.</li>
+<li><strong>Nessun account Koselig</strong> e nessun accesso presso di noi. Solo per i salvataggi nel cloud, all’avvio il gioco ti chiede di accedere a Google Play Games su Android; su iPhone salva nel tuo iCloud e non usa Game Center. Non ti chiediamo mai email, numero di telefono o il tuo vero nome; solo se usi <em>Amici</em> scegli un nickname, che inventi tu.</li>
 <li>Progressi e impostazioni sono <strong>salvati sul tuo dispositivo</strong>; su iPhone vengono anche copiati nel tuo iCloud personale e, su Android, nel tuo account Google Play Games se hai effettuato l’accesso. Noi non li riceviamo.</li>
 <li>Il gioco mostra annunci <strong>solo quando scegli tu</strong> di guardare un breve video con premio: per un aiuto o il controllo <em>Bloccato?</em>, per saltare un livello, per il regalo del giorno o per aprire subito il livello successivo. Non ci sono banner né annunci interstitial. Gli annunci sono forniti da <strong>Google AdMob</strong>, che tratta dati e identificatori del dispositivo.</li>
 <li>Dove la legge lo richiede (ad esempio nel SEE, nel Regno Unito e in Svizzera), prima di mostrarti annunci personalizzati ti viene chiesto il <strong>consenso</strong> tramite il modulo di Google.</li>
 <li>L’acquisto facoltativo <strong>«Versione completa senza annunci»</strong> è gestito da Apple o da Google. Non vediamo mai i tuoi dati di pagamento.</li>
 <li>Koselig usa <strong>Google Firebase</strong> per le statistiche di gioco, le segnalazioni degli arresti anomali e le impostazioni del gioco. Finché la fase del consenso non è conclusa, il gioco non invia nulla a Firebase. Nel SEE, nel Regno Unito e in Svizzera Firebase si usa solo con il tuo consenso; altrove puoi disattivare statistiche e segnalazioni degli arresti anomali. L’interruttore separato <em>Statistiche</em> nelle <em>Impostazioni</em> funziona ovunque, e la tua scelta lì ha la precedenza. Le statistiche non contengono il tuo nome, la tua email o i tuoi contatti. Non vendiamo dati personali.</li>
-<li><strong>Amici</strong> è facoltativo e resta spento finché non crei un profilo. Dalla versione 1.0.21, da quel momento il gioco riceve da Google Firebase Authentication un numero casuale, così solo il tuo gioco può scrivere i tuoi record; questo numero non è collegato al tuo nome, alla tua email, al tuo numero di telefono, al tuo ID Apple o al tuo account Google, ed è trattato negli Stati Uniti. Quello che condividi con gli amici è cifrato end-to-end e conservato nell’UE. I tuoi record vengono eliminati al massimo 30 giorni dopo l’ultima volta che hai aperto il gioco. Tutti i dettagli sono nella <a href="#friends">sezione 12</a>.</li>
+<li><strong>Amici</strong> è facoltativo e resta spento finché non crei un profilo; e non serve comunque nessun account. Quello che condividi con gli amici è cifrato end-to-end e conservato nell’UE. I tuoi record vengono eliminati al massimo 30 giorni dopo l’ultima volta che hai aperto il gioco. Tutti i dettagli sono nella <a href="#friends">sezione 12</a>.</li>
 </ul>
 
 <h2 id="device">1. Dati salvati sul tuo dispositivo</h2>
@@ -2282,7 +2282,7 @@ L["it"] = dict(
 
 <h2 id="no">6. Cosa non facciamo</h2>
 <ul>
-<li>Nessun account Koselig da creare, nessun accesso da noi; l’unica funzione social è <em>Amici</em> (sezione 12): non ha chat né classifiche pubbliche e, al posto di un account, usa solo un numero casuale anonimo; Google Play Games su Android serve solo per i salvataggi nel cloud, e su iPhone i salvataggi nel cloud passano da iCloud, senza Game Center.</li>
+<li>Nessun account Koselig, nessun accesso presso di noi; l’unica funzione social è <em>Amici</em> (sezione 12), senza account, chat o classifiche pubbliche; Google Play Games su Android serve solo per i salvataggi nel cloud, e su iPhone i salvataggi nel cloud passano da iCloud, senza Game Center.</li>
 <li>Nessun tracciamento da parte nostra nelle app o nei siti di altre aziende.</li>
 <li>Nessun accesso a contatti, foto, fotocamera, microfono o posizione precisa.</li>
 <li>Non vendiamo dati personali e non li usiamo per scopi diversi da quelli descritti qui.</li>
@@ -2397,14 +2397,14 @@ L["it"] = dict(
         ('Come disattivo la notifica di una nuova versione?', 'Arriva solo se hai permesso i promemoria. Per spegnerla, apri le Impostazioni del gioco (☰) e disattiva <em>Promemoria</em>: così si spengono anche gli altri promemoria del gioco. Oppure disattiva le notifiche di Koselig nelle impostazioni del telefono.'),
     ],
     s_del_h="Eliminare i tuoi dati",
-    s_del_p="Con Koselig non crei mai un account. I progressi sono salvati sul dispositivo e, su iPhone, anche nel tuo iCloud; su Android, in Google Play Games se hai effettuato l’accesso. Per cancellarli, elimina l’app e, su Android, anche i dati di Koselig nel tuo profilo Play Games; <em>Impostazioni → Elimina i miei dati</em> nel gioco apre la <a href=\"{R}it/koselig/delete-data/\">pagina sull’eliminazione dei dati</a> con tutti i passaggi, anche per iCloud. Le statistiche si disattivano con <em>Statistiche</em> nelle impostazioni. Accanto all’interruttore <em>Statistiche</em>, <em>Azzera le mie statistiche</em> cancella dal dispositivo le statistiche e le segnalazioni degli arresti anomali non ancora inviate; da lì in poi le nuove statistiche non sono più collegate alle precedenti. Le statistiche già inviate non sono collegate a te e vengono eliminate automaticamente allo scadere del <a href=\"{R}it/koselig/privacy/#retention\">periodo di conservazione</a>.",
+    s_del_p="Koselig non ha account. I progressi sono salvati sul dispositivo e, su iPhone, anche nel tuo iCloud; su Android, in Google Play Games se hai effettuato l’accesso. Per cancellarli, elimina l’app e, su Android, anche i dati di Koselig nel tuo profilo Play Games; <em>Impostazioni → Elimina i miei dati</em> nel gioco apre la <a href=\"{R}it/koselig/delete-data/\">pagina sull’eliminazione dei dati</a> con tutti i passaggi, anche per iCloud. Le statistiche si disattivano con <em>Statistiche</em> nelle impostazioni. Accanto all’interruttore <em>Statistiche</em>, <em>Azzera le mie statistiche</em> cancella dal dispositivo le statistiche e le segnalazioni degli arresti anomali non ancora inviate; da lì in poi le nuove statistiche non sono più collegate alle precedenti. Le statistiche già inviate non sono collegate a te e vengono eliminate automaticamente allo scadere del <a href=\"{R}it/koselig/privacy/#retention\">periodo di conservazione</a>.",
     # delete data
     d_title="Elimina i tuoi dati — Koselig",
     d_desc="Come eliminare i dati del gioco Koselig: l’app sul telefono, le copie in iCloud e Google Play Games, le statistiche e le segnalazioni degli arresti anomali, i dati pubblicitari.",
     d_h1="Elimina i tuoi dati",
     d_sub="Koselig di Coffee Beans Studio",
     delete_html="""
-<p>Non crei mai un account <strong>Koselig</strong>. Se usi <em>Amici</em>, dalla versione 1.0.21 il gioco ha, al posto di un account, un numero anonimo di Google Firebase Authentication; <em>Elimina il mio profilo</em> lo cancella (vedi sotto). Non conserviamo i tuoi progressi sui nostri server. Se usi <em>Amici</em>, il nostro server conserva i tuoi record cifrati (uno per ogni amico): più sotto trovi come eliminarli.</p>
+<p><strong>Koselig</strong> non ha account, quindi non c’è nessun account da eliminare. Se usi <em>Amici</em>, dalla versione 1.0.21 il gioco ha, al posto di un account, un numero anonimo di Google Firebase Authentication; <em>Elimina il mio profilo</em> lo cancella (vedi sotto). Non conserviamo i tuoi progressi sui nostri server. Se usi <em>Amici</em>, il nostro server conserva i tuoi record cifrati (uno per ogni amico): più sotto trovi come eliminarli.</p>
 
 <p>Nel gioco, <em>Impostazioni → Elimina i miei dati</em> apre questa pagina. Qui sotto trovi dove sono conservati i vari dati e come eliminarli.</p>
 
