@@ -2,6 +2,30 @@
   "shema": 1,
   "anonsy": [
     {
+      "id": "obnovis-1021-android",
+      "nuzhna_versiya": {
+        "android": "1.0.27"
+      },
+      "plashka_s": {
+        "android": "2026-12-26"
+      },
+      "novinki": [
+        {
+          "id": "zamelo",
+          "znachok": "svitok",
+          "tekst": {
+            "ru": "Обновлённый экран «Ой, замело!»: теперь с маленьким трактором",
+            "en": "“Oops, snowed in!” has a new look, with a tiny snowplow",
+            "es": "«¡Vaya, qué nevada!» estrena una quitanieves diminuta",
+            "de": "„Huch, eingeschneit!“ in neuem Look, mit einem winzigen Schneepflug",
+            "fr": "« Oh là, que de neige ! » change de look, avec un tout petit chasse-neige",
+            "it": "«Ops, che nevicata!» cambia: arriva un minuscolo spazzaneve",
+            "pl": "„Ojej, zasypało!” w nowej odsłonie, z malutkim pługiem"
+          }
+        }
+      ]
+    },
+    {
       "id": "kot-prazdnik-1019",
       "nuzhna_versiya": {
         "ios": "1.0.19",
