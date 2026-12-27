@@ -2,25 +2,38 @@
   "shema": 1,
   "anonsy": [
     {
-      "id": "obnovis-1021-android",
+      "id": "obnovis-1022-android",
       "nuzhna_versiya": {
-        "android": "1.0.27"
+        "android": "1.0.38"
       },
       "plashka_s": {
-        "android": "2026-12-26"
+        "android": "2026-12-28"
       },
       "novinki": [
         {
-          "id": "zamelo",
+          "id": "napominaniya",
+          "znachok": "podarok",
+          "tekst": {
+            "ru": "Теперь игра может спросить, напоминать ли тебе о подарках и новых уровнях",
+            "en": "Now the game may ask if you'd like reminders about gifts and new levels",
+            "es": "Puede que te preguntemos si quieres avisos de regalos y niveles nuevos",
+            "de": "Vielleicht fragt das Spiel, ob es dich an Geschenke und Level erinnern darf",
+            "fr": "Le jeu peut te proposer des rappels pour les cadeaux et les niveaux",
+            "it": "Il gioco può chiederti se vuoi promemoria su regali e nuovi livelli",
+            "pl": "Gra może zapytać, czy przypominać ci o prezentach i nowych poziomach"
+          }
+        },
+        {
+          "id": "gnom_dnem",
           "znachok": "svitok",
           "tekst": {
-            "ru": "Обновлённый экран «Ой, замело!»: теперь с маленьким трактором",
-            "en": "“Oops, snowed in!” has a new look, with a tiny snowplow",
-            "es": "«¡Vaya, qué nevada!» estrena una quitanieves diminuta",
-            "de": "„Huch, eingeschneit!“ in neuem Look, mit einem winzigen Schneepflug",
-            "fr": "« Oh là, que de neige ! » change de look, avec un tout petit chasse-neige",
-            "it": "«Ops, che nevicata!» cambia: arriva un minuscolo spazzaneve",
-            "pl": "„Ojej, zasypało!” w nowej odsłonie, z malutkim pługiem"
+            "ru": "О новой версии теперь расскажет гном, и только днём",
+            "en": "The gnome now lets you know about updates, but never at night",
+            "es": "Ahora el gnomo te avisa de las versiones nuevas, y solo de día",
+            "de": "Neue Versionen meldet jetzt der Wichtel, und zwar nur tagsüber",
+            "fr": "Le lutin t'annonce les nouvelles versions, mais jamais la nuit",
+            "it": "Ora lo gnomo ti avvisa delle nuove versioni, ma solo di giorno",
+            "pl": "Odtąd o nowych wersjach powie ci gnom, i to tylko w dzień"
           }
         }
       ]
