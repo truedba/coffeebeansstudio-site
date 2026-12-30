@@ -1866,7 +1866,7 @@ L["it"] = dict(
 # Жалоба — одной фразой, без названия органа, адреса и ссылок (владелец 02.12.2026: «Просто сообщи что он может пожаловаться в надзорный орган, зачем контакты?»).
 # Интерфейс игры английский, поэтому страницы только на английском: переключателя языков на них нет.
 BUGS_DATE_ISO = "2026-12-23"
-# Политика BUGS правлена 30.12 (Android, Meta/AppLovin на Android, 3D — минимум по слову владельца 22:06), поддержка и
+# Политика BUGS правлена 30.12 (Android, 3D — минимум по слову владельца 22:06; Meta и AppLovin убраны 30.12 — SDK уходят из Android-сборки), поддержка и
 # страница игры — нет: у политики своя дата (bp_date), чтобы «Last updated» поддержки не сдвинулся без правки.
 BUGS_PRIVACY_DATE_ISO = "2026-12-30"
 BUGS = dict(
@@ -1887,7 +1887,7 @@ BUGS = dict(
 <ul>
 <li>There are <strong>no accounts</strong> and no sign-in. We never ask for your name, email or phone number.</li>
 <li>Your progress and settings are <strong>stored only on your device</strong>. We have no servers of our own for the game and do not receive this file.</li>
-<li>The game shows ads from <strong>Google AdMob</strong>: an optional rewarded video lets you retry a wave or continue after a crash, and interstitial ads may appear between waves and missions. Google processes device data and identifiers for this. On Android, ads may also come through Meta Audience Network and AppLovin (section 2).</li>
+<li>The game shows ads from <strong>Google AdMob</strong>: an optional rewarded video lets you retry a wave or continue after a crash, and interstitial ads may appear between waves and missions. Google processes device data and identifiers for this.</li>
 <li>Where the law requires it (for example in the EEA, the UK and Switzerland), you are asked for <strong>consent</strong> through Google’s consent form before ads are requested. On iPhone and iPad, Apple’s <strong>tracking prompt (ATT)</strong> asks before the advertising identifier can be used.</li>
 <li>To fix and balance the game we use <strong>Google Firebase</strong>: game statistics and crash reports. Where consent is required, they are on <strong>only if you agree</strong> (section 4).</li>
 <li>BUGS has no in-app purchases. We do not sell personal data.</li>
@@ -1914,7 +1914,6 @@ BUGS = dict(
 <li>diagnostic data about the ads SDK: performance and crash information needed to deliver ads and keep them working.</li>
 </ul>
 <p>Google uses this data to deliver and measure ads, to limit how often you see the same ad, to prevent fraud and abuse and — <strong>only with your consent where consent is required</strong> — to personalise ads. Without consent, Google may still show non-personalised or limited ads, which still use some device data for frequency capping, measurement and fraud prevention. Ad requests are not marked as directed at children, and ad content is limited to Google’s “T” (teen) rating on iPhone and iPad and “PG” on Android.</p>
-<p><strong>On Android</strong>, AdMob may also fill ads through <strong>Meta Audience Network</strong> and <strong>AppLovin</strong>. When it does, they receive device identifiers, the IP address, device information and interactions with ads through their own SDKs, after the same consent step, and use them under their own privacy policies: <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta Privacy Policy</a>, <a href="https://legal.applovin.com/en/privacy/" rel="noopener">AppLovin Privacy Policy</a>.</p>
 <p>Learn more from Google:</p>
 <ul>
 <li><a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a></li>
@@ -1966,12 +1965,12 @@ BUGS = dict(
 <li><strong>Contract</strong> (Art. 6(1)(b)) — keeping your progress and settings on your device so that the game works as you expect. This storage is strictly necessary for the game you asked for; the data stays on your device, and we do not receive it.</li>
 <li><strong>Legitimate interests</strong> (Art. 6(1)(f)) — answering your emails and solving your requests.</li>
 </ul>
-<p>Google acts as an independent controller for the data it collects through its ads SDK, and as our processor for Firebase statistics and crash reports. On Android, Meta and AppLovin process the data they receive under their own privacy policies (section 2). Google, Meta and AppLovin may process data outside the European Economic Area; for Google, these transfers rely on the EU–US Data Privacy Framework and on Google’s standard contractual clauses.</p>
+<p>Google acts as an independent controller for the data it collects through its ads SDK, and as our processor for Firebase statistics and crash reports. Google may process data outside the European Economic Area; these transfers rely on the EU–US Data Privacy Framework and on Google’s standard contractual clauses.</p>
 
 <h2 id="retention">8. How long data is kept</h2>
 <ul>
 <li>Data on your device (progress, settings, the event log and your consent choice) stays there until you delete the app or change your choice.</li>
-<li>Data collected by Google for ads is kept according to <a href="https://policies.google.com/technologies/retention" rel="noopener">Google’s retention policy</a>; on Android, data collected by Meta and AppLovin is kept according to their policies linked in section 2.</li>
+<li>Data collected by Google for ads is kept according to <a href="https://policies.google.com/technologies/retention" rel="noopener">Google’s retention policy</a>.</li>
 <li>Statistics about an individual installation are deleted automatically no later than 14 months after it was last used, and crash reports after 90 days. Totals that do not relate to any one player may be kept longer.</li>
 <li>If you write to us, we keep your email only as long as needed to answer and solve your request, and then delete it; you can ask us to delete it earlier.</li>
 </ul>
@@ -1988,7 +1987,7 @@ BUGS = dict(
 <li><strong>object</strong> to processing based on legitimate interests (Art. 21);</li>
 <li><strong>withdraw your consent</strong> at any time, without affecting processing before the withdrawal (Art. 7(3)) — with the <code>PRIV</code> button or in iOS tracking settings (section 3).</li>
 </ul>
-<p>We have no game servers of our own. To delete everything the game stores on your device, delete the app; this also stops statistics and crash reports. Because BUGS has no accounts, we usually cannot tell which statistics, crash reports or advertising data belong to you (Article 11 GDPR), and those already sent are deleted automatically as described in section 8; requests about advertising data can be made to Google, Meta or AppLovin through the links in section 2. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month.</p>
+<p>We have no game servers of our own. To delete everything the game stores on your device, delete the app; this also stops statistics and crash reports. Because BUGS has no accounts, we usually cannot tell which statistics, crash reports or advertising data belong to you (Article 11 GDPR), and those already sent are deleted automatically as described in section 8; requests about advertising data can be made to Google through the links in section 2. You can always write to us at <a href="mailto:{EMAIL}">{EMAIL}</a>; we answer within one month.</p>
 <p>You also have the right to lodge a complaint with a data protection supervisory authority.</p>
 
 <h2 id="website">10. This website</h2>
@@ -2096,7 +2095,7 @@ BUGS_RU = dict(
 <ul>
 <li><strong>Учётных записей нет</strong>, входа нет. Мы никогда не спрашиваем ваше имя, почту или номер телефона.</li>
 <li>Ваш прогресс и настройки <strong>хранятся только на вашем устройстве</strong>. Своих серверов у игры нет, и этот файл к нам не попадает.</li>
-<li>В игре показывается реклама <strong>Google AdMob</strong>: ролик за награду по желанию позволяет переиграть волну или продолжить после крушения, а между волнами и заданиями может появиться межстраничная реклама. Для этого Google обрабатывает данные и идентификаторы устройства. На Android реклама может приходить и через Meta Audience Network и AppLovin (раздел 2).</li>
+<li>В игре показывается реклама <strong>Google AdMob</strong>: ролик за награду по желанию позволяет переиграть волну или продолжить после крушения, а между волнами и заданиями может появиться межстраничная реклама. Для этого Google обрабатывает данные и идентификаторы устройства.</li>
 <li>Где этого требует закон (например, в ЕЭЗ, Великобритании и Швейцарии), до запроса рекламы у вас спрашивают <strong>согласие</strong> через форму согласия Google. На iPhone и iPad системный <strong>запрос Apple на отслеживание (ATT)</strong> спрашивает разрешения, прежде чем можно будет использовать рекламный идентификатор.</li>
 <li>Чтобы чинить игру и настраивать её сложность, мы используем <strong>Google Firebase</strong>: статистику игры и отчёты о сбоях. Где нужно согласие, они включаются <strong>только если вы согласны</strong> (раздел 4).</li>
 <li>Покупок в BUGS нет. Мы не продаём персональные данные.</li>
@@ -2123,7 +2122,6 @@ BUGS_RU = dict(
 <li>диагностические данные рекламного SDK: производительность и сведения о сбоях, нужные, чтобы доставлять рекламу и поддерживать её работу.</li>
 </ul>
 <p>Google использует эти данные, чтобы доставлять и измерять рекламу, ограничивать частоту показа одного и того же объявления, предотвращать мошенничество и злоупотребления и — <strong>только с вашего согласия там, где оно требуется</strong>, — персонализировать рекламу. Без согласия Google всё равно может показывать неперсонализированную или ограниченную рекламу, которая тоже использует часть данных устройства для ограничения частоты, измерения и защиты от мошенничества. Рекламные запросы не помечены как направленные детям, а содержание рекламы ограничено рейтингом Google «T» (подростки) на iPhone и iPad и «PG» на Android.</p>
-<p><strong>На Android</strong> AdMob может показывать рекламу и через <strong>Meta Audience Network</strong> и <strong>AppLovin</strong>. В этом случае они получают через свои SDK идентификаторы устройства, IP-адрес, сведения об устройстве и взаимодействие с рекламой — после того же шага согласия — и используют их по своим политикам конфиденциальности: <a href="https://www.facebook.com/privacy/policy/" rel="noopener">политика конфиденциальности Meta</a>, <a href="https://legal.applovin.com/en/privacy/" rel="noopener">политика конфиденциальности AppLovin</a>.</p>
 <p>Подробнее — у Google:</p>
 <ul>
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=ru" rel="noopener">Как Google использует информацию с сайтов и из приложений, которые пользуются его сервисами</a></li>
@@ -2175,12 +2173,12 @@ BUGS_RU = dict(
 <li><strong>Договор</strong> (ст. 6(1)(b)) — хранение вашего прогресса и настроек на устройстве, чтобы игра работала так, как вы ожидаете. Это хранение строго необходимо для игры, которую вы выбрали; данные остаются на вашем устройстве, и мы их не получаем.</li>
 <li><strong>Законные интересы</strong> (ст. 6(1)(f)) — ответы на ваши письма и решение ваших вопросов.</li>
 </ul>
-<p>Google выступает самостоятельным контролёром данных, которые собирает через свой рекламный SDK, и нашим обработчиком — для статистики Firebase и отчётов о сбоях. На Android Meta и AppLovin обрабатывают полученные данные по своим политикам конфиденциальности (раздел 2). Google, Meta и AppLovin могут обрабатывать данные за пределами Европейской экономической зоны; у Google такие передачи опираются на Рамочную программу защиты данных ЕС–США (EU–US Data Privacy Framework) и стандартные договорные условия Google.</p>
+<p>Google выступает самостоятельным контролёром данных, которые собирает через свой рекламный SDK, и нашим обработчиком — для статистики Firebase и отчётов о сбоях. Google может обрабатывать данные за пределами Европейской экономической зоны; такие передачи опираются на Рамочную программу защиты данных ЕС–США (EU–US Data Privacy Framework) и стандартные договорные условия Google.</p>
 
 <h2 id="retention">8. Сколько хранятся данные</h2>
 <ul>
 <li>Данные на устройстве (прогресс, настройки, журнал событий и ваш выбор в форме согласия) хранятся там, пока вы не удалите приложение или не измените выбор.</li>
-<li>Данные, которые Google собирает для рекламы, хранятся по <a href="https://policies.google.com/technologies/retention?hl=ru" rel="noopener">правилам хранения Google</a>; на Android данные, собранные Meta и AppLovin, хранятся по их политикам по ссылкам из раздела 2.</li>
+<li>Данные, которые Google собирает для рекламы, хранятся по <a href="https://policies.google.com/technologies/retention?hl=ru" rel="noopener">правилам хранения Google</a>.</li>
 <li>Статистика по отдельной установке удаляется автоматически не позднее чем через 14 месяцев после её последнего использования, отчёты о сбоях — через 90 дней. Итоговые цифры, не относящиеся ни к одному игроку, могут храниться дольше.</li>
 <li>Если вы нам написали, мы храним ваше письмо, только пока это нужно, чтобы ответить и решить ваш вопрос, а затем удаляем; вы можете попросить удалить его раньше.</li>
 </ul>
@@ -2197,7 +2195,7 @@ BUGS_RU = dict(
 <li><strong>возразить</strong> против обработки на основании законных интересов (ст. 21);</li>
 <li><strong>отозвать согласие</strong> в любой момент, что не влияет на обработку до отзыва (ст. 7(3)), — кнопкой <code>PRIV</code> или в настройках отслеживания iOS (раздел 3).</li>
 </ul>
-<p>Своих игровых серверов у нас нет. Чтобы удалить всё, что игра хранит на устройстве, удалите приложение; это же останавливает статистику и отчёты о сбоях. Поскольку учётных записей в BUGS нет, обычно мы не можем определить, какие статистика, отчёты о сбоях или рекламные данные относятся именно к вам (ст. 11 GDPR), а уже отправленные удаляются автоматически, как описано в разделе 8; запросы о рекламных данных можно направить в Google, Meta или AppLovin по ссылкам из раздела 2. Вы всегда можете написать нам на <a href="mailto:{EMAIL}">{EMAIL}</a>; мы отвечаем в течение месяца.</p>
+<p>Своих игровых серверов у нас нет. Чтобы удалить всё, что игра хранит на устройстве, удалите приложение; это же останавливает статистику и отчёты о сбоях. Поскольку учётных записей в BUGS нет, обычно мы не можем определить, какие статистика, отчёты о сбоях или рекламные данные относятся именно к вам (ст. 11 GDPR), а уже отправленные удаляются автоматически, как описано в разделе 8; запросы о рекламных данных можно направить в Google по ссылкам из раздела 2. Вы всегда можете написать нам на <a href="mailto:{EMAIL}">{EMAIL}</a>; мы отвечаем в течение месяца.</p>
 <p>Вы также вправе подать жалобу в надзорный орган по защите данных.</p>
 
 <h2 id="website">10. Этот сайт</h2>
