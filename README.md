@@ -41,6 +41,10 @@ style=/встроенных скриптов/голых адресов/внеш�
   Тексты — `BUGS_RU` в `content.py`, языки страниц BUGS — `BUGS_LANGS` и `bugs_path()` в `build.py`. Перевёл агент, юрист не
   вычитывал. Правишь английскую политику BUGS — в том же коммите правь `BUGS_RU`. Проверка всех адресов из листинга:
   `for u in $(grep -o 'https://coffeebeansstudio[^"]*' <игра>/docs/выпуск/asc_listing_7lang.json); do curl -s -o /dev/null -w "%{http_code} $u\n" $u; done`.
+- **30.12.2026, минимум к 1.1.0** (слово владельца 22:06: «только то, что обязывает закон»): в политике en+ru добавлены
+  Android (`eu.coffeebeansstudio.bugs`, рекламный ID), Meta Audience Network и AppLovin на Android (категории данных и ссылки
+  на их политики, `bugs/addons/admob/admob_export_plugin.gd:36-37` игры), рейтинг рекламы PG на Android, 3D одной строкой в §1
+  и §4. У политики своя дата (`bp_date`, `BUGS_PRIVACY_DATE_ISO`): поддержка и страница игры не правились и дату не меняют.
 - макет страницы — Nano Banana, вариант «C» из трёх (02.12.2026): `~/lotok/art/sait_bugs/maket/bugs_maket_{a,b,c}.png`, референс — один коллаж
   «сайт + игра» `~/lotok/art/sait_bugs/ref/ref_collage.jpg`; учёт трат — `~/lotok/art/GEN-LEDGER.md`;
 - `bugs_hero.png` — кадр Nano Banana 4K `~/lotok/art/sait_bugs/maket/bugs_hero_crt.png` (на экране — настоящий босс #001 Hive Mother по вырезке из кадра магазина);

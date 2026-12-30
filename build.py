@@ -22,7 +22,7 @@ SRC = ROOT / "src"
 DOMAIN = "https://coffeebeansstudio.eu"
 SECURITY_EXPIRES = "2027-11-01T00:00:00.000Z"  # security.txt; продлевать раз в год
 sys.path.insert(0, str(ROOT))
-from content import L, EMAIL, DATE_ISO, BUGS, BUGS_RU, BUGS_DATE_ISO  # noqa: E402
+from content import L, EMAIL, DATE_ISO, BUGS, BUGS_RU, BUGS_DATE_ISO, BUGS_PRIVACY_DATE_ISO  # noqa: E402
 import content as _content  # noqa: E402
 import hashlib  # noqa: E402
 # метка версии стиля: Cloudflare держит assets/site.css 4 ч (max-age=14400), без метки правка CSS доходит до телефона не сразу
@@ -801,7 +801,7 @@ def build_pages():
         if key == "bugs":
             h = head("en", key, T["b_title"], T["b_desc"], R, path, og="og-bugs") + page_bugs("en", R, T)
         elif key == "bprivacy":
-            h = head("en", key, T["bp_title"], T["bp_desc"], R, path) + page_legal("en", R, T, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], key, date_iso=BUGS_DATE_ISO)
+            h = head("en", key, T["bp_title"], T["bp_desc"], R, path) + page_legal("en", R, {**T, "date": T["bp_date"]}, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], key, date_iso=BUGS_PRIVACY_DATE_ISO)
         else:
             h = head("en", key, T["bs_title"], T["bs_desc"], R, path) + page_bsupport("en", R, T)
         write(path, h)
@@ -810,7 +810,7 @@ def build_pages():
     T = {**L["ru"], **BUGS_RU}
     path = bugs_path("ru", "bprivacy")
     R = rel_root(path)
-    h = head("ru", "bprivacy", T["bp_title"], T["bp_desc"], R, path) + page_legal("ru", R, T, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], "bprivacy", date_iso=BUGS_DATE_ISO)
+    h = head("ru", "bprivacy", T["bp_title"], T["bp_desc"], R, path) + page_legal("ru", R, {**T, "date": T["bp_date"]}, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], "bprivacy", date_iso=BUGS_PRIVACY_DATE_ISO)
     write(path, h)
     urls.append(f"{DOMAIN}/{path}")
     # 404 — ссылки от корня
@@ -821,7 +821,7 @@ def build_pages():
     # служебные файлы
     (OUT / "app-ads.txt").write_text("google.com, pub-8167533003532456, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
-    sm = "".join(f"<url><loc>{u}</loc><lastmod>{BUGS_DATE_ISO if '/bugs/' in u else DATE_ISO}</lastmod></url>\n" for u in urls)
+    sm = "".join(f"<url><loc>{u}</loc><lastmod>{(BUGS_PRIVACY_DATE_ISO if u.endswith('/bugs/privacy/') else BUGS_DATE_ISO) if '/bugs/' in u else DATE_ISO}</lastmod></url>\n" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     (OUT / "CNAME").write_text("coffeebeansstudio.eu\n", encoding="utf-8")
     # RFC 9116: куда писать о дыре. Срок — меньше года; просрочен → check() код 1 (обновить SECURITY_EXPIRES).
