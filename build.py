@@ -22,7 +22,7 @@ SRC = ROOT / "src"
 DOMAIN = "https://coffeebeansstudio.eu"
 SECURITY_EXPIRES = "2027-11-01T00:00:00.000Z"  # security.txt; продлевать раз в год
 sys.path.insert(0, str(ROOT))
-from content import L, EMAIL, DATE_ISO, BUGS, BUGS_DATE_ISO  # noqa: E402
+from content import L, EMAIL, DATE_ISO, BUGS, BUGS_RU, BUGS_DATE_ISO  # noqa: E402
 import content as _content  # noqa: E402
 import hashlib  # noqa: E402
 # метка версии стиля: Cloudflare держит assets/site.css 4 ч (max-age=14400), без метки правка CSS доходит до телефона не сразу
@@ -159,6 +159,15 @@ NOINDEX = {"drug"}
 # языков, hreflang только en; своя шапка и подвал (ссылки на страницы BUGS, о другой игре — ни слова).
 BUGS_PAGES = {"bugs": "bugs/", "bprivacy": "bugs/privacy/", "bsupport": "bugs/support/"}
 BUGS_KEYS = set(BUGS_PAGES)
+# Политика BUGS есть и по-русски: её адрес https://coffeebeansstudio.eu/ru/bugs/privacy/ стоит в App Store Connect у русской
+# локали (docs/выпуск/asc_listing_7lang.json игры, privacy_url_ru), а страница не собиралась — 404 (замер curl 30.12.2026).
+# Остальные страницы BUGS — только английские. Ключ → языки, на которых страница есть (английская — всегда).
+BUGS_LANGS = {"bprivacy": ["en", "ru"]}
+
+
+def bugs_path(lang, key):
+    """Адрес страницы BUGS на языке lang; нет такого перевода — английский адрес."""
+    return ("" if lang == "en" or lang not in BUGS_LANGS.get(key, ["en"]) else f"{lang}/") + BUGS_PAGES[key]
 
 
 def lp(lang, key):
@@ -238,10 +247,13 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
 
 
 def head(lang, key, title, desc, R, path, og="og-studio", extra_css=""):
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{lp(l, key)}">' for l in (["en"] if key in BUGS_KEYS else LANGS))
+    if key in BUGS_KEYS:
+        alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{bugs_path(l, key)}">' for l in BUGS_LANGS.get(key, ["en"]))
+    else:
+        alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{lp(l, key)}">' for l in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/{lp("en", key)}">'
     canon_key = "kprivacy" if key == "privacy" else key
-    canonical = f"{DOMAIN}/{lp(lang, canon_key)}"
+    canonical = f"{DOMAIN}/{bugs_path(lang, key) if key in BUGS_KEYS else lp(lang, canon_key)}"
     loc = {"en": "en_GB", "es": "es_ES", "de": "de_DE", "fr": "fr_FR", "it": "it_IT", "pl": "pl_PL", "ru": "ru_RU"}[lang]
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -296,7 +308,7 @@ def header(lang, key, R, T, solid=False):
   <nav aria-label="Main">
     <a href="{R}{lp(lang, 'koselig')}">{T['nav_koselig']}</a>
     <a href="{R}{lp(lang, 'bugs')}"{' aria-current="page"' if key == 'bugs' else ''}>{T['b_nav_game']}</a>
-    <a href="{R}{lp(lang, 'bprivacy')}"{' aria-current="page"' if key == 'bprivacy' else ''}>{T['b_nav_privacy']}</a>
+    <a href="{R}{bugs_path(lang, 'bprivacy')}"{' aria-current="page"' if key == 'bprivacy' else ''}>{T['b_nav_privacy']}</a>
     <a href="{R}{lp(lang, 'bsupport')}"{' aria-current="page"' if key == 'bsupport' else ''}>{T['b_nav_support']}</a>
   </nav>
 </header>
@@ -339,7 +351,7 @@ def footer(lang, R, T, key=""):
 """
     if key in BUGS_KEYS:  # BUGS: только его страницы и почта
         links = [f'<a href="{R}{lp(lang, "bugs")}">{T["b_name"]}</a>',
-                 f'<a href="{R}{lp(lang, "bprivacy")}">{T["b_nav_privacy"]}</a>',
+                 f'<a href="{R}{bugs_path(lang, "bprivacy")}">{T["b_nav_privacy"]}</a>',
                  f'<a href="{R}{lp(lang, "bsupport")}">{T["b_nav_support"]}</a>',
                  mail_link(R, lang, sup="bsupport")]
     else:
@@ -794,6 +806,13 @@ def build_pages():
             h = head("en", key, T["bs_title"], T["bs_desc"], R, path) + page_bsupport("en", R, T)
         write(path, h)
         urls.append(f"{DOMAIN}/{path}")
+    # Русская политика BUGS (адрес из App Store Connect): тексты L["ru"] + BUGS_RU; обязывает английская — сказано на странице
+    T = {**L["ru"], **BUGS_RU}
+    path = bugs_path("ru", "bprivacy")
+    R = rel_root(path)
+    h = head("ru", "bprivacy", T["bp_title"], T["bp_desc"], R, path) + page_legal("ru", R, T, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], "bprivacy", date_iso=BUGS_DATE_ISO)
+    write(path, h)
+    urls.append(f"{DOMAIN}/{path}")
     # 404 — ссылки от корня
     T = L["en"]
     h = head("en", "home", T["nf_title"], T["nf_p"], "/", "") + page_404("/", T)

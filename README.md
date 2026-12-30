@@ -36,6 +36,11 @@ style=/встроенных скриптов/голых адресов/внеш�
 - кадры игры 1170×2084 (англ.): `SHOT_TOLKO=yazyki SHOT_YAZYKI=en … engine.sh run --resolution 1170x2532 --script tools/shot.gd` в папке `game/` репозитория игры.
 Сборка картинок пересобирает только недостающие webp/avif; исходник нужен, лишь если чего-то не хватает (копия без `src/img`, но с готовым `docs/` не падает).
 **BUGS: Arcade Salon** (`/bugs/`, `/bugs/privacy/`, `/bugs/support/` — только английский; тексты `BUGS` в `content.py`, шаблон `page_bugs`):
+- **`/ru/bugs/privacy/`** — русский перевод политики (30.12.2026): этот адрес стоит в App Store Connect у русской локали
+  (`docs/выпуск/asc_listing_7lang.json` игры, `privacy_url_ru`), а страница не собиралась — с выпуска 1.0.8 он отвечал 404.
+  Тексты — `BUGS_RU` в `content.py`, языки страниц BUGS — `BUGS_LANGS` и `bugs_path()` в `build.py`. Перевёл агент, юрист не
+  вычитывал. Правишь английскую политику BUGS — в том же коммите правь `BUGS_RU`. Проверка всех адресов из листинга:
+  `for u in $(grep -o 'https://coffeebeansstudio[^"]*' <игра>/docs/выпуск/asc_listing_7lang.json); do curl -s -o /dev/null -w "%{http_code} $u\n" $u; done`.
 - макет страницы — Nano Banana, вариант «C» из трёх (02.12.2026): `~/lotok/art/sait_bugs/maket/bugs_maket_{a,b,c}.png`, референс — один коллаж
   «сайт + игра» `~/lotok/art/sait_bugs/ref/ref_collage.jpg`; учёт трат — `~/lotok/art/GEN-LEDGER.md`;
 - `bugs_hero.png` — кадр Nano Banana 4K `~/lotok/art/sait_bugs/maket/bugs_hero_crt.png` (на экране — настоящий босс #001 Hive Mother по вырезке из кадра магазина);
