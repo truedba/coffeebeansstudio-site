@@ -157,7 +157,9 @@ PAGES = {  # ключ → путь без префикса языка
 NOINDEX = {"drug"}
 # Страницы второй игры, BUGS: Arcade Salon (com.dikur.bugs) — только английский (интерфейс игры английский): без переключателя
 # языков, hreflang только en; своя шапка и подвал (ссылки на страницы BUGS, о другой игре — ни слова).
-BUGS_PAGES = {"bugs": "bugs/", "bprivacy": "bugs/privacy/", "bsupport": "bugs/support/"}
+BUGS_PAGES = {"bugs": "bugs/", "bprivacy": "bugs/privacy/", "bsupport": "bugs/support/", "bdata": "bugs/data/"}
+# bdata (31.12.2026): лицензии данных карт 3D — OSM/ODbL, swisstopo, Copernicus 6(b)+6(c), Natural Earth — и архив нашей
+# производной базы OSM (ODbL 4.6, docs/bugs/data/bugs_map_data_odbl.zip; собирается в репозитории игры). Ссылка DATA LICENCES — с титула игры.
 BUGS_KEYS = set(BUGS_PAGES)
 # Политика BUGS есть и по-русски: её адрес https://coffeebeansstudio.eu/ru/bugs/privacy/ стоит в App Store Connect у русской
 # локали (docs/выпуск/asc_listing_7lang.json игры, privacy_url_ru), а страница не собиралась — 404 (замер curl 30.12.2026).
@@ -353,6 +355,7 @@ def footer(lang, R, T, key=""):
         links = [f'<a href="{R}{lp(lang, "bugs")}">{T["b_name"]}</a>',
                  f'<a href="{R}{bugs_path(lang, "bprivacy")}">{T["b_nav_privacy"]}</a>',
                  f'<a href="{R}{lp(lang, "bsupport")}">{T["b_nav_support"]}</a>',
+                 f'<a href="{R}{lp(lang, "bdata")}">{T["b_nav_data"]}</a>',
                  mail_link(R, lang, sup="bsupport")]
     else:
         links = [f'<a href="{R}{lp(lang, "kprivacy")}">{T["foot_legal"]}</a>',
@@ -802,6 +805,8 @@ def build_pages():
             h = head("en", key, T["b_title"], T["b_desc"], R, path, og="og-bugs") + page_bugs("en", R, T)
         elif key == "bprivacy":
             h = head("en", key, T["bp_title"], T["bp_desc"], R, path) + page_legal("en", R, {**T, "date": T["bp_date"]}, T["bp_h1"], T["bp_sub"], T["bprivacy_html"], key, date_iso=BUGS_PRIVACY_DATE_ISO)
+        elif key == "bdata":
+            h = head("en", key, T["bd_title"], T["bd_desc"], R, path) + page_legal("en", R, {**T, "date": T["bd_date"]}, T["bd_h1"], T["bd_sub"], T["bdata_html"], key, date_iso="2026-12-31")
         else:
             h = head("en", key, T["bs_title"], T["bs_desc"], R, path) + page_bsupport("en", R, T)
         write(path, h)
